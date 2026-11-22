@@ -3,508 +3,769 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eee9dc">
-  <meta name="description" content="ALD’S is the instrumental project of Brazilian artist Alex Vinicius. Explore the live project, music, press materials and booking information.">
+  <meta name="theme-color" content="#e9e4d8">
+  <meta name="description" content="ALD’S is an artistic project by Alex Vinicius exploring sound through live performance, listening experiences and audiovisual works.">
   <meta property="og:title" content="ALD’S — Alex Vinicius">
-  <meta property="og:description" content="Instrumental live project by Alex Vinicius. Music, live performances and booking enquiries.">
+  <meta property="og:description" content="Sound, live performance, listening experiences and audiovisual works.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/hero-stage.webp">
-  <title>ALD’S — Alex Vinicius | Instrumental Live Project</title>
+  <meta property="og:image" content="assets/images/ALDS%20LIVE%20(14).jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ALD’S — Alex Vinicius | Sound, Art & Listening Experiences</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121a1d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23e9e4d8' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #eee9dc;
-      --paper-deep: #e4dece;
-      --ink: #282723;
-      --muted: #746e63;
-      --clay: #956346;
-      --sand: #b59c7b;
-      --night: #101a20;
-      --blue: #0b344b;
-      --cyan: #0e7e91;
-      --amber: #d9752f;
-      --line: rgba(40,39,35,.18);
+      --paper: #e9e4d8;
+      --paper-light: #f2eee5;
+      --paper-deep: #ddd5c4;
+      --ink: #292824;
+      --muted: #756e62;
+      --clay: #946347;
+      --sand: #b59b78;
+      --night: #121a1d;
+      --night-2: #1b2425;
+      --blue: #0c3449;
+      --cyan: #087c8e;
+      --amber: #d87531;
+      --line: rgba(41,40,36,.2);
+      --line-light: rgba(233,228,216,.22);
       --serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
       --sans: 'Oswald', 'Arial Narrow', sans-serif;
       --mono: 'DM Mono', 'Courier New', monospace;
-      --page-pad: clamp(22px, 6vw, 88px);
-      --content: 1440px;
+      --pad: clamp(20px, 5.5vw, 92px);
+      --max: 1500px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
-    body::before { content: ''; position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+    figure { margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .075; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
     a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    img { display: block; max-width: 100%; }
-    .wrap { width: min(100%, var(--content)); margin-inline: auto; padding-inline: var(--page-pad); }
-    .eyebrow { font: 500 10px/1.4 var(--mono); letter-spacing: .19em; text-transform: uppercase; }
-    .section-label { display: flex; align-items: center; gap: 14px; color: var(--clay); font: 500 10px/1.4 var(--mono); letter-spacing: .17em; text-transform: uppercase; }
-    .section-label::before { content: ''; width: 32px; height: 1px; background: currentColor; }
-    .display { font: 400 clamp(42px, 7.2vw, 104px)/.95 var(--serif); letter-spacing: -.055em; }
-    .display em { font-weight: 400; }
-    .condensed { font-family: var(--sans); text-transform: uppercase; font-weight: 400; }
+    button { font: inherit; }
+    img, video { display: block; max-width: 100%; }
+    .wrap { width: min(100%, var(--max)); margin-inline: auto; padding-inline: var(--pad); }
     .mono { font-family: var(--mono); }
+    .condensed { font-family: var(--sans); text-transform: uppercase; }
+    .eyebrow, .section-index { font: 500 10px/1.6 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .section-index { display: flex; align-items: center; gap: 13px; color: var(--clay); }
+    .section-index::before { content: ''; width: 34px; height: 1px; background: currentColor; flex: 0 0 auto; }
+    .display { font: 400 clamp(42px, 7vw, 100px)/.98 var(--serif); letter-spacing: -.055em; }
+    .display em { color: var(--clay); font-weight: 400; }
+    .media { position: relative; overflow: hidden; background: #c9c1b1; }
+    .media img { width: 100%; height: 100%; object-fit: cover; }
+    .media.empty { display: flex; min-height: 220px; align-items: center; justify-content: center; background: linear-gradient(135deg,#d5cdbd,#b6a995); }
+    .media.empty::after { content: attr(data-placeholder); padding: 24px; color: #67594a; text-align: center; font: 500 10px/1.7 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 15px 20px; border: 1px solid transparent; font: 500 10px/1.2 var(--mono); letter-spacing: .13em; text-transform: uppercase; transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; cursor: pointer; }
+    .btn-dark { background: var(--ink); color: var(--paper); }
+    .btn-dark:hover { background: var(--clay); }
+    .btn-light { background: var(--paper); color: var(--ink); }
+    .btn-light:hover { background: white; transform: translateY(-2px); }
+    .btn-line { border-color: currentColor; background: transparent; }
+    .btn-line:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .arrow { font-size: 16px; transition: transform .2s; }
+    .btn:hover .arrow, a:hover .arrow { transform: translate(3px,-2px); }
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; background: var(--ink); color: var(--paper); padding: 14px 18px; font: 500 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; transition: top .2s ease; }
+    .skip-link:focus { top: 12px; }
+    :focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+    .experiences :focus-visible, .footer :focus-visible { outline-color: #d1a27e; }
 
-    /* Navigation */
-    .site-header { position: absolute; inset: 0 0 auto; z-index: 30; color: var(--paper); }
-    .nav-inner { height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(238,233,220,.27); }
-    .brand { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; min-width: 100px; }
-    .brand-kicker { font: 500 7px/1 var(--mono); letter-spacing: .16em; margin-bottom: 6px; opacity: .86; }
-    .brand-name { font: 400 32px/.9 var(--sans); letter-spacing: .12em; }
-    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
-    .nav-links a, .lang-button { color: rgba(238,233,220,.86); font: 400 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; transition: color .25s ease; }
-    .nav-links a:hover, .lang-button:hover { color: white; }
-    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    /* Header */
+    .header { position: fixed; z-index: 40; inset: 0 0 auto; color: var(--paper); background: transparent; transition: background .3s ease, box-shadow .3s ease; }
+    .header.scrolled, .header.menu-open { background: #19211f; box-shadow: 0 1px 0 rgba(233,228,216,.08); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 88px; border-bottom: 1px solid var(--line-light); }
+    .brand { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 100px; min-height: 44px; line-height: 1; }
+    .brand-kicker { margin-bottom: 6px; font: 500 8px/1 var(--mono); letter-spacing: .16em; white-space: nowrap; }
+    .brand-name { font: 400 31px/.9 var(--sans); letter-spacing: .13em; white-space: nowrap; }
+    .nav-right { display: flex; align-items: center; gap: clamp(14px,2.4vw,34px); }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px,2.2vw,30px); }
+    .nav-links a, .lang-btn { color: rgba(233,228,216,.86); font: 400 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; transition: opacity .2s; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav-links a:hover { opacity: .65; }
+    .nav-book { border-bottom: 1px solid rgba(233,228,216,.35); padding-bottom: 5px; }
     .lang-switch { display: flex; align-items: center; gap: 8px; }
-    .lang-button { border: 0; padding: 8px 0; background: none; opacity: .52; cursor: pointer; }
-    .lang-button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
-    .nav-book { padding: 13px 17px; border: 1px solid rgba(238,233,220,.68); font: 500 9px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; transition: background .25s,color .25s; }
-    .nav-book:hover { background: var(--paper); color: var(--ink); }
-    .menu-toggle { display: none; background: transparent; border: 0; color: var(--paper); cursor: pointer; padding: 8px; }
+    .lang-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 44px; border: 0; background: none; padding: 8px 0; opacity: .55; cursor: pointer; }
+    .lang-btn[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+    .nav-invite { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid rgba(233,228,216,.62); padding: 14px 16px; font: 500 10px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; transition: background .2s, color .2s; }
+    .nav-invite:hover { background: var(--paper); color: var(--ink); }
+    .menu-toggle { display: none; border: 0; color: var(--paper); background: none; font-size: 23px; cursor: pointer; }
 
     /* Hero */
-    .hero { position: relative; min-height: min(900px, 100svh); min-height: max(700px, 100svh); overflow: hidden; background: var(--night); color: var(--paper); display: flex; align-items: flex-end; }
-    .hero::before { content: ''; position: absolute; inset: 0; background: url('assets/images/hero-stage.webp') center 47%/cover no-repeat; transform: scale(1.015); animation: hero-settle 1.5s ease-out both; }
-    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,12,17,.78) 0%, rgba(5,12,17,.38) 48%, rgba(5,12,17,.1) 100%), linear-gradient(0deg, rgba(3,9,13,.68), transparent 58%); }
-    @keyframes hero-settle { from { transform: scale(1.06); opacity: .7; } to { transform: scale(1.015); opacity: 1; } }
-    .hero-content { position: relative; z-index: 2; width: 100%; padding-top: 180px; padding-bottom: clamp(58px, 10vh, 115px); display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 30px; }
-    .hero-copy { max-width: 840px; }
-    .hero-overline { display: flex; align-items: center; gap: 16px; color: #e1b28a; margin-bottom: 28px; }
-    .hero-overline::before { content: ''; width: 42px; height: 1px; background: currentColor; }
-    .hero-title { margin: 0 0 21px; font: 400 clamp(92px, 18vw, 245px)/.78 var(--sans); letter-spacing: .065em; text-transform: uppercase; color: #f0e9d9; text-shadow: 0 8px 38px rgba(0,0,0,.22); }
-    .hero-subtitle { margin: 0; font: 400 clamp(14px, 1.6vw, 19px)/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: rgba(238,233,220,.88); }
-    .hero-bottom { display: flex; align-items: center; gap: 18px; margin-top: 42px; flex-wrap: wrap; }
-    .button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 18px; background: var(--paper); color: var(--ink); padding: 17px 21px; font: 500 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; transition: background .25s, transform .25s; }
-    .button-primary:hover { background: white; transform: translateY(-2px); }
-    .button-ghost { display: inline-flex; align-items: center; gap: 12px; padding: 16px 0; color: var(--paper); font: 400 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-    .button-ghost .arrow { font-size: 17px; transition: transform .25s; }
-    .button-ghost:hover .arrow { transform: translate(4px,-2px); }
-    .hero-index { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 9px/1.5 var(--mono); letter-spacing: .18em; color: rgba(238,233,220,.65); padding-bottom: 3px; }
-    .hero-corner { position: absolute; z-index: 2; right: var(--page-pad); top: 50%; transform: translateY(-10%); color: rgba(238,233,220,.72); font: 400 9px/1.6 var(--mono); letter-spacing: .16em; writing-mode: vertical-rl; }
-    .scroll-note { position: absolute; z-index: 3; bottom: 0; right: calc(var(--page-pad) + 20px); display: flex; align-items: center; gap: 13px; color: rgba(238,233,220,.72); font: 400 8px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-    .scroll-note::after { content: ''; display: block; width: 1px; height: 63px; background: rgba(238,233,220,.58); }
+    .hero { min-height: min(920px,100svh); min-height: max(690px,100svh); position: relative; display: flex; align-items: flex-end; overflow: hidden; background: var(--night); color: var(--paper); }
+    .hero-media { position: absolute; inset: 0; }
+    .hero-media img { opacity: .8; object-position: center 46%; }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,rgba(5,11,14,.78),rgba(5,11,14,.24) 65%,rgba(5,11,14,.1)),linear-gradient(0deg,rgba(4,8,10,.68),transparent 62%); }
+    .hero-content { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 30px; padding-top: 180px; padding-bottom: clamp(64px,10vh,116px); }
+    .hero-copy { max-width: 940px; }
+    .hero-overline { display: flex; align-items: center; gap: 14px; margin-bottom: 27px; color: #d6ae84; }
+    .hero-overline::before { content: ''; width: 40px; height: 1px; background: currentColor; flex: 0 0 auto; }
+    .hero-title { margin: 0 0 28px; color: var(--paper-light); font: 400 clamp(88px,17vw,235px)/.78 var(--sans); letter-spacing: .055em; text-shadow: 0 5px 35px rgba(0,0,0,.18); }
+    .hero-statement { max-width: 690px; margin: 0; font: 400 clamp(26px,4.2vw,55px)/1.07 var(--serif); letter-spacing: -.035em; }
+    .hero-statement em { color: #d9a879; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; color: rgba(233,228,216,.76); font: 400 10px/1.6 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 38px; }
+    .hero-index { padding-bottom: 4px; writing-mode: vertical-rl; transform: rotate(180deg); color: rgba(233,228,216,.6); font: 400 9px var(--mono); letter-spacing: .17em; }
+    .hero-scroll { position: absolute; z-index: 3; bottom: 0; right: calc(var(--pad) + 12px); display: flex; align-items: center; gap: 12px; color: rgba(233,228,216,.7); font: 400 9px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .hero-scroll::after { content: ''; width: 1px; height: 60px; background: rgba(233,228,216,.5); }
 
     /* Intro */
-    .intro { padding-block: clamp(96px, 13vw, 180px); position: relative; }
-    .intro-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 8vw; align-items: start; }
-    .intro-aside { padding-top: 10px; }
-    .intro-aside .small-title { margin: 30px 0 0; font: 400 13px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); max-width: 210px; }
-    .intro-main h2 { margin: 0; max-width: 900px; font: 400 clamp(38px, 5.5vw, 76px)/1.05 var(--serif); letter-spacing: -.045em; }
+    .intro { padding-block: clamp(100px,14vw,185px); }
+    .intro-grid { display: grid; grid-template-columns: .62fr 1.38fr; gap: 8vw; align-items: start; }
+    .intro-side { padding-top: 8px; }
+    .intro-side p { margin: 27px 0 0; max-width: 220px; color: var(--muted); font: 400 11px/1.8 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+    .intro-main h2 { margin: 0; max-width: 930px; font: 400 clamp(42px,6.2vw,86px)/1.03 var(--serif); letter-spacing: -.05em; }
     .intro-main h2 em { color: var(--clay); }
-    .intro-main p { max-width: 630px; margin: 34px 0 0 auto; color: #5e5a52; font-size: 15px; line-height: 1.9; }
-    .about-portrait { margin-top: 58px; display: grid; grid-template-columns: .7fr 1.3fr; align-items: end; gap: 28px; max-width: 760px; margin-left: auto; }
-    .portrait-caption { display: flex; flex-direction: column; gap: 9px; color: var(--muted); font: 400 8px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; padding-bottom: 8px; }
-    .about-portrait img { width: 100%; max-height: 340px; object-fit: cover; object-position: center 48%; filter: saturate(.82); }
-    .intro-stats { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); margin-top: 78px; padding-top: 25px; gap: 18px; }
-    .stat strong { display: block; font: 400 clamp(36px, 5vw, 58px)/1 var(--serif); color: var(--clay); }
-    .stat span { display: block; margin-top: 9px; color: var(--muted); font: 400 9px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-    .source-note { display: block; margin-top: 15px; font: 400 9px/1.5 var(--mono); color: #898174; }
+    .intro-main p { max-width: 620px; margin: 32px 0 0 auto; color: #5f5a50; font-size: 16px; line-height: 1.85; }
+    .intro-rule { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 85px; padding-top: 23px; border-top: 1px solid var(--line); }
+    .intro-rule span { display: block; color: var(--clay); font: 400 26px var(--serif); }
+    .intro-rule small { display: block; margin-top: 8px; color: var(--muted); font: 400 10px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 
-    /* Live */
-    .live { background: var(--night); color: var(--paper); padding-block: clamp(85px, 10vw, 145px); position: relative; overflow: hidden; }
-    .live::before { content: ''; position: absolute; width: 50vw; height: 50vw; right: -18vw; top: -18vw; background: radial-gradient(circle, rgba(14,126,145,.16), transparent 68%); pointer-events: none; }
-    .live-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 55px; }
-    .live-head .section-label { color: #d99a68; }
-    .live-head h2 { margin: 25px 0 0; font: 400 clamp(48px, 8vw, 105px)/.9 var(--serif); letter-spacing: -.055em; }
-    .live-head p { max-width: 300px; margin: 0 0 5px; color: rgba(238,233,220,.62); font: 400 12px/1.8 var(--mono); }
-    .live-feature { display: grid; grid-template-columns: 1.4fr .6fr; min-height: 520px; border: 1px solid rgba(238,233,220,.2); }
-    .live-image { min-height: 480px; position: relative; overflow: hidden; }
-    .live-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; filter: saturate(.88); transition: transform .8s cubic-bezier(.2,.6,.2,1); }
-    .live-feature:hover .live-image img { transform: scale(1.025); }
-    .image-caption { position: absolute; left: 24px; bottom: 23px; color: rgba(238,233,220,.85); font: 400 9px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
-    .live-copy { padding: clamp(28px,4vw,58px); display: flex; flex-direction: column; justify-content: space-between; background: #152229; }
-    .live-copy .index { color: #d99a68; font: 400 10px var(--mono); letter-spacing: .16em; }
-    .live-copy h3 { margin: 36px 0 20px; font: 400 clamp(31px, 3.5vw, 47px)/1.02 var(--serif); letter-spacing: -.04em; }
-    .live-copy p { margin: 0; color: rgba(238,233,220,.68); font-size: 13px; line-height: 1.85; }
-    .live-copy .text-link { margin-top: 44px; color: #e8b48a; }
-    .text-link { display: inline-flex; align-items: center; gap: 14px; font: 500 9px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
-    .text-link span { font-size: 16px; transition: transform .2s; }
-    .text-link:hover span { transform: translate(4px,-2px); }
-    .live-gallery { display: grid; grid-template-columns: 1.05fr .95fr .68fr; gap: 13px; margin-top: 13px; }
-    .gallery-item { height: clamp(175px, 22vw, 295px); overflow: hidden; background: #1c2b32; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-    .gallery-item:hover img { transform: scale(1.04); }
-    .live-footnote { margin-top: 25px; max-width: 720px; color: rgba(238,233,220,.48); font: 400 9px/1.7 var(--mono); }
+    /* Experiences */
+    .experiences { padding-block: clamp(90px,11vw,150px); color: var(--paper); background: var(--night); position: relative; overflow: hidden; }
+    .experiences::before { content: ''; position: absolute; width: 58vw; height: 58vw; right: -25vw; top: -25vw; background: radial-gradient(circle,rgba(5,108,130,.2),transparent 65%); pointer-events: none; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 52px; position: relative; }
+    .section-head .section-index { color: #c38c64; }
+    .section-head h2 { margin: 19px 0 0; font: 400 clamp(48px,7vw,94px)/.94 var(--serif); letter-spacing: -.055em; }
+    .section-head p { max-width: 360px; margin: 0 0 5px; color: rgba(233,228,216,.72); font-size: 15px; line-height: 1.75; }
+    .experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px 26px; position: relative; }
+    .experience-card { display: grid; grid-template-columns: 1fr; gap: 18px; align-content: start; }
+    .experience-card:first-child { grid-row: span 2; }
+    .experience-card .media { aspect-ratio: 1.52; background: #263338; }
+    .experience-card:first-child .media { aspect-ratio: .84; min-height: 620px; }
+    .experience-card h3 { margin: 0; font: 400 clamp(27px,3.2vw,42px)/1.05 var(--serif); }
+    .experience-card p { max-width: 470px; margin: 10px 0 0; color: rgba(233,228,216,.72); font-size: 15px; line-height: 1.75; }
+    .card-index { display: block; margin-bottom: 10px; color: #c38c64; font: 500 10px var(--mono); letter-spacing: .15em; }
+    .experience-card .status-note { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 14px; border-bottom: 1px solid rgba(195,140,100,.55); padding-bottom: 4px; color: #d1a27e; font: 400 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: color .2s, border-color .2s; }
+    .experience-card .status-note:hover { color: #f0c8a6; border-color: #f0c8a6; }
+    .experience-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 74px; padding-top: 22px; border-top: 1px solid var(--line-light); color: rgba(233,228,216,.6); font: 400 10px/1.7 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 
-    /* Editorial / tour */
-    .journey { padding-block: clamp(90px, 12vw, 165px); }
-    .journey-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8vw; align-items: center; }
-    .journey-copy h2 { margin: 23px 0 25px; font: 400 clamp(44px, 6.5vw, 86px)/.95 var(--serif); letter-spacing: -.055em; }
-    .journey-copy p { max-width: 430px; color: #625e55; font-size: 14px; line-height: 1.9; }
-    .journey-art { display: grid; grid-template-columns: 1fr .76fr; gap: 14px; align-items: stretch; }
-    .journey-art > img { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 22px 55px rgba(41,35,25,.09); }
-    .journey-side-art { display: flex; flex-direction: column; gap: 14px; }
-    .journey-side-art img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border: 1px solid rgba(40,39,35,.08); }
-    .art-caption { grid-column: 1/-1; display: flex; justify-content: space-between; margin-top: 3px; color: var(--muted); font: 400 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    /* Archive / project history */
+    .archive { padding-block: clamp(95px,12vw,160px); background: var(--paper-light); }
+    .archive-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: center; }
+    .archive-copy h2 { margin: 19px 0 28px; font: 400 clamp(48px,6.8vw,88px)/.95 var(--serif); letter-spacing: -.055em; }
+    .archive-copy p { max-width: 500px; color: #5f5a50; font-size: 15px; line-height: 1.85; }
+    .archive-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 40px; padding-top: 23px; border-top: 1px solid var(--line); }
+    .archive-facts strong { display: block; color: var(--clay); font: 400 29px/1 var(--serif); }
+    .archive-facts span { display: block; max-width: 190px; margin-top: 7px; color: var(--muted); font: 400 10px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .archive-note { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font: 400 11px/1.7 var(--mono); letter-spacing: .02em; }
+    .archive-visual { display: flex; flex-direction: column; }
+    .archive-image { aspect-ratio: .83; background: #d4cbbb; }
+    .archive-image img { object-fit: contain; padding: 7%; }
+    .archive-secondary { aspect-ratio: 1; width: 74%; margin: 28px 0 0 auto; background: #d4cbbb; }
+    .archive-secondary img { object-fit: cover; }
+    .archive-caption { display: flex; justify-content: space-between; gap: 15px; margin-top: 12px; color: var(--muted); font: 400 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .archive-secondary-caption { width: 74%; margin-left: auto; }
 
-    /* Music */
-    .music { background: #e2dccd; padding-block: clamp(85px, 11vw, 150px); }
-    .music-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 45px; }
-    .music-head h2 { margin: 21px 0 0; font: 400 clamp(45px, 7vw, 88px)/.92 var(--serif); letter-spacing: -.055em; }
-    .music-layout { display: grid; grid-template-columns: 1.05fr .95fr; background: var(--paper); }
-    .album-art { min-height: 450px; position: relative; overflow: hidden; background: #e6e0d2; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 40px; color: var(--clay); }
-    .album-art::before { content: ''; position: absolute; inset: 15px; border: 1px solid rgba(149,99,70,.23); pointer-events: none; }
-    .album-paper-mark { position: absolute; top: 48px; font: 500 8px var(--mono); letter-spacing: .21em; }
-    .album-project-mark { font: 400 clamp(64px, 9vw, 126px)/.9 var(--sans); letter-spacing: .12em; }
-    .album-title-art { margin-top: 30px; text-align: center; font: 400 clamp(21px, 3vw, 35px)/1.08 var(--serif); letter-spacing: -.035em; }
-    .album-title-art em { font-weight: 400; }
-    .album-stamp { position: absolute; left: 28px; bottom: 25px; padding: 10px 12px; background: rgba(238,233,220,.86); color: var(--clay); font: 500 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
-    .album-info { padding: clamp(34px, 6vw, 76px); display: flex; flex-direction: column; justify-content: center; }
-    .album-info .year { color: var(--clay); font: 400 10px var(--mono); letter-spacing: .18em; }
-    .album-info h3 { margin: 23px 0 18px; font: 400 clamp(37px, 4.6vw, 64px)/.97 var(--serif); letter-spacing: -.055em; }
-    .album-info p { max-width: 440px; color: #625e55; font-size: 13px; line-height: 1.9; }
-    .album-info .button-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .button-outline { display: inline-flex; align-items: center; gap: 14px; border: 1px solid var(--line); padding: 15px 17px; color: var(--ink); font: 500 9px var(--mono); letter-spacing: .13em; text-transform: uppercase; transition: background .2s; }
-    .button-outline:hover { background: var(--paper-deep); }
-    .films { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-    .film-card { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: center; border-top: 1px solid var(--line); padding-top: 18px; }
-    .film-thumb { aspect-ratio: 16/9; overflow: hidden; background: #d4cdbd; }
-    .film-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .film-meta { display: flex; flex-direction: column; gap: 10px; }
-    .film-meta strong { font: 400 25px var(--serif); }
-    .film-meta small { font: 400 8px/1.6 var(--mono); letter-spacing: .13em; color: var(--muted); text-transform: uppercase; }
+    /* Works */
+    .works { padding-block: clamp(95px,12vw,160px); }
+    .works-header { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 48px; }
+    .works-header h2 { margin: 18px 0 0; font: 400 clamp(48px,7vw,91px)/.94 var(--serif); letter-spacing: -.055em; }
+    .works-header p { max-width: 350px; margin: 0 0 5px; color: #5f5a50; font-size: 15px; line-height: 1.75; }
+    .album-feature { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper-deep); }
+    .album-art { position: relative; min-height: 470px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #e2dac9; }
+    .album-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .album-fallback { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; color: var(--clay); text-align: center; padding: 24px; }
+    .album-fallback span { font: 500 10px var(--mono); letter-spacing: .18em; }
+    .album-fallback strong { margin-top: 19px; font: 400 clamp(55px,8vw,100px)/.9 var(--sans); letter-spacing: .11em; }
+    .album-fallback em { max-width: 300px; margin-top: 25px; font: 400 23px/1.12 var(--serif); }
+    .album-info { display: flex; flex-direction: column; justify-content: center; padding: clamp(35px,6vw,78px); }
+    .album-info .year { color: var(--clay); font: 500 10px var(--mono); letter-spacing: .15em; }
+    .album-info h3 { margin: 22px 0 17px; font: 400 clamp(38px,4.7vw,64px)/.98 var(--serif); letter-spacing: -.055em; }
+    .album-info p { max-width: 450px; color: #5f5a50; font-size: 15px; line-height: 1.8; }
+    .stream-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 27px; padding-top: 15px; border-top: 1px solid var(--line); }
+    .stream-label { color: var(--muted); font: 500 9px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .stream-links a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 2px; border-bottom: 1px solid rgba(41,40,36,.3); color: var(--ink); font: 500 10px/1.4 var(--mono); letter-spacing: .13em; text-transform: uppercase; transition: color .2s, border-color .2s; }
+    .stream-links a:hover { color: var(--clay); border-color: var(--clay); }
+    .stream-sep { color: var(--muted); font: 400 10px var(--mono); }
+    .works-video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px 26px; margin-top: 34px; }
+    .video-card { border-top: 1px solid var(--line); padding-top: 18px; }
+    .video-card .card-index { margin-bottom: 14px; }
+    .video-card .media { aspect-ratio: 16/9; background: #c8c0b0; }
+    .video-card .media img { transition: transform .6s ease, opacity .3s ease; }
+    .video-card a:hover .media img { transform: scale(1.025); opacity: .92; }
+    .video-card h3 { margin: 16px 0 6px; font: 400 29px var(--serif); }
+    .video-card p { margin: 0; color: var(--muted); font: 400 10px/1.7 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .video-card a { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--clay); font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .video-card p + a, .experience-foot > a { display: inline-flex; align-items: center; min-height: 44px; }
+    .live-feature { display: grid; grid-template-columns: 1.12fr .88fr; margin-top: 58px; background: var(--paper-deep); }
+    .live-feature-media { position: relative; display: block; min-height: 430px; overflow: hidden; background: #c9c1b1; }
+    .live-feature-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease, opacity .3s ease; }
+    .live-feature-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,rgba(18,26,29,.5),transparent 58%); }
+    .live-feature-media:hover img { transform: scale(1.02); opacity: .94; }
+    .live-feature-play { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border: 1px solid rgba(233,228,216,.72); border-radius: 50%; background: rgba(18,26,29,.22); color: var(--paper); font-size: 20px; padding-left: 4px; transition: background .25s, border-color .25s; }
+    .live-feature-media:hover .live-feature-play { background: var(--clay); border-color: var(--clay); }
+    .live-feature-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(30px,4.5vw,56px); }
+    .live-feature-copy h3 { margin: 12px 0 13px; font: 400 clamp(30px,3.5vw,46px)/1.02 var(--serif); letter-spacing: -.035em; }
+    .live-feature-meta { margin: 0 0 17px; color: var(--clay); font: 500 10px/1.7 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .live-feature-text { margin: 0; color: #5f5a50; font-size: 15px; line-height: 1.8; }
+    .live-feature-copy .status-note { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 22px; border-bottom: 1px solid rgba(148,99,71,.55); padding-bottom: 4px; color: var(--clay); font: 500 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: color .2s, border-color .2s; }
+    .live-feature-copy .status-note:hover { color: var(--ink); border-color: var(--ink); }
+    .works-cta { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .works-cta a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 3px; border-bottom: 1px solid rgba(148,99,71,.55); color: var(--clay); font: 500 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; transition: color .2s, border-color .2s; }
+    .works-cta a:hover { color: var(--ink); border-color: var(--ink); }
+    .works-subhead { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-top: 70px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .works-subhead h3 { margin: 0; font: 400 clamp(30px,3.4vw,42px)/1.05 var(--serif); letter-spacing: -.03em; }
+    .works-subhead p { max-width: 390px; margin: 0 0 3px; color: #5f5a50; font-size: 15px; line-height: 1.7; }
+    .local-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)) minmax(0, 1fr); gap: 36px; margin-top: 30px; align-items: start; }
+    .local-video-card video { display: block; width: 100%; aspect-ratio: 9/16; max-height: 620px; object-fit: cover; background: var(--night); border: 0; }
+    .local-video-card h3 { margin: 16px 0 6px; font: 400 28px/1.1 var(--serif); }
+    .local-video-card p { margin: 0; color: var(--muted); font: 400 10px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .local-video-note { width: 100%; padding-top: 18px; border-top: 1px solid var(--line); }
+    .local-video-note p { max-width: 330px; margin: 0 0 16px; color: #5f5a50; font-size: 14px; line-height: 1.7; }
+    .local-video-note .status-note { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 1px solid rgba(148,99,71,.5); padding-bottom: 4px; color: var(--clay); font: 500 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
-    /* Booking */
-    .booking { padding-block: clamp(95px, 12vw, 165px); }
-    .booking-top { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8vw; margin-bottom: 65px; align-items: end; }
-    .booking-top h2 { margin: 21px 0 0; font: 400 clamp(54px, 8vw, 108px)/.88 var(--serif); letter-spacing: -.065em; }
-    .booking-top p { margin: 0 0 5px; max-width: 410px; color: #625e55; font-size: 14px; line-height: 1.9; }
-    .booking-grid { display: grid; grid-template-columns: .72fr 1.28fr; border-top: 1px solid var(--line); }
-    .booking-info { padding: 35px 45px 35px 0; }
-    .booking-info h3 { margin: 0 0 17px; font: 400 31px var(--serif); }
-    .booking-info p { max-width: 280px; color: #716b60; font-size: 12px; line-height: 1.8; }
-    .email-link { display: inline-block; margin-top: 25px; color: var(--clay); font: 500 clamp(14px,1.7vw,19px) var(--mono); border-bottom: 1px solid rgba(149,99,70,.4); padding-bottom: 7px; }
-    .booking-info .presskit-link { margin-top: 42px; display: flex; align-items: center; gap: 12px; width: fit-content; font: 500 9px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
-    .booking-info .presskit-link span { font-size: 16px; }
-    .booking-form { padding: 34px; background: #e4dece; }
-    .form-heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 26px; }
-    .form-heading h3 { margin: 0; font: 400 28px var(--serif); }
-    .form-heading span { color: var(--muted); font: 400 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
-    .field { display: flex; flex-direction: column; gap: 8px; }
-    .field.full { grid-column: 1/-1; }
-    .field label { color: #625e55; font: 500 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
-    .field input, .field select, .field textarea { width: 100%; border: 0; border-bottom: 1px solid rgba(40,39,35,.32); border-radius: 0; padding: 12px 2px; color: var(--ink); background: transparent; outline: none; font: 400 12px Arial,sans-serif; }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--clay); box-shadow: 0 1px 0 var(--clay); }
-    .field textarea { min-height: 72px; resize: vertical; }
-    .field input::placeholder, .field textarea::placeholder { color: #9b9488; }
-    .form-bottom { margin-top: 25px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .form-note { max-width: 280px; color: #827b70; font: 400 8px/1.6 var(--mono); }
-    .form-submit { border: 0; background: var(--ink); color: var(--paper); padding: 17px 21px; font: 500 9px var(--mono); letter-spacing: .15em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
-    .form-submit:hover { background: var(--clay); }
+    /* About */
+    .about { padding-block: clamp(95px,12vw,160px); background: #dcd5c7; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8vw; align-items: center; }
+    .about-photo { aspect-ratio: 1600 / 1066; max-height: none; background: #b7aa96; }
+    .about-photo img { object-fit: cover; object-position: center; }
+    .about-copy h2 { margin: 18px 0 26px; font: 400 clamp(49px,6.6vw,84px)/.94 var(--serif); letter-spacing: -.055em; }
+    .about-copy p { max-width: 590px; color: #5f5a50; font-size: 16px; line-height: 1.85; }
+    .about-copy p + p { margin-top: 16px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); list-style: none; }
+    .about-tags li { color: var(--clay); font: 500 10px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .about-tags li:not(:last-child)::after { content: '·'; margin-left: 18px; color: var(--muted); }
+    .about-caption { margin-top: 14px; color: var(--muted); font: 400 10px var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+
+    /* Invite / contact */
+    .invite { padding-block: clamp(95px,12vw,165px); }
+    .invite-head { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8vw; align-items: end; margin-bottom: 56px; }
+    .invite-head h2 { margin: 18px 0 0; font: 400 clamp(53px,8vw,105px)/.88 var(--serif); letter-spacing: -.065em; }
+    .invite-head p { max-width: 470px; margin: 0 0 5px; color: #5f5a50; font-size: 15px; line-height: 1.8; }
+    .contact-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 8vw; padding-top: 40px; border-top: 1px solid var(--line); }
+    .contact-primary { display: flex; flex-direction: column; gap: 32px; }
+    .contact-block { display: flex; flex-direction: column; align-items: flex-start; }
+    .contact-label { display: block; color: var(--clay); font: 500 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .email-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 7px; padding-bottom: 6px; border-bottom: 1px solid rgba(148,99,71,.45); color: var(--clay); font: 500 clamp(17px,1.85vw,24px) var(--mono); overflow-wrap: anywhere; transition: color .2s, border-color .2s; }
+    .email-link:hover { color: var(--ink); border-color: var(--ink); }
+    .phone-placeholder { margin: 8px 0 0; color: #5f5a50; font: 400 clamp(16px,1.7vw,19px)/1.5 var(--mono); letter-spacing: .02em; }
+    .contact-press { padding-top: 26px; border-top: 1px solid var(--line); }
+    .press-status { display: inline-block; margin: 0 0 12px; color: var(--ink); font: 500 10px/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .press-note { max-width: 360px; margin: 0; color: var(--muted); font: 400 10px/1.7 var(--mono); }
+    .press-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 17px; }
+    .press-links a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 3px; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 9.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: color .2s, border-color .2s; }
+    .press-links a:hover { color: var(--clay); border-color: var(--clay); }
+    .contact-contexts { padding-top: 2px; }
+    .context-list { list-style: none; margin: 16px 0 0; padding: 0; }
+    .context-list li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 400 clamp(17px,1.9vw,22px)/1.35 var(--serif); }
+    .context-list li span:first-child { color: var(--clay); font: 500 9px/1.5 var(--mono); letter-spacing: .12em; }
+    .contact-note { max-width: 400px; margin: 22px 0 0; color: var(--muted); font: 400 11px/1.75 var(--mono); letter-spacing: .01em; }
 
     /* Footer */
-    .footer { background: #1a211f; color: var(--paper); padding-block: 54px 30px; }
-    .footer-main { display: flex; justify-content: space-between; align-items: start; gap: 40px; padding-bottom: 55px; }
+    .footer { padding-block: 57px 28px; background: #19211f; color: var(--paper); }
+    .footer-main { display: flex; justify-content: space-between; gap: 40px; padding-bottom: 53px; }
     .footer-brand .brand { align-items: flex-start; }
-    .footer-brand .brand-kicker { font-size: 8px; }
-    .footer-brand .brand-name { font-size: 45px; }
-    .footer-brand p { max-width: 240px; color: rgba(238,233,220,.55); font: 400 9px/1.8 var(--mono); margin-top: 22px; }
-    .footer-right { display: flex; gap: clamp(45px,9vw,130px); }
-    .footer-col { display: flex; flex-direction: column; gap: 13px; }
-    .footer-col strong { color: #c99a75; margin-bottom: 6px; font: 500 8px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
-    .footer-col a { color: rgba(238,233,220,.73); font: 400 10px var(--mono); transition: color .2s; }
+    .footer-brand .brand-name { font-size: 43px; }
+    .footer-brand p { max-width: 300px; margin-top: 19px; color: rgba(233,228,216,.62); font: 400 10px/1.8 var(--mono); }
+    .footer-cols { display: flex; gap: clamp(45px,8vw,120px); }
+    .footer-col { display: flex; flex-direction: column; gap: 6px; }
+    .footer-col strong { margin-bottom: 6px; color: #c38c64; font: 500 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .footer-col a { color: rgba(233,228,216,.76); font: 400 11px/1.5 var(--mono); }
     .footer-col a:hover { color: white; }
-    .footer-bottom { border-top: 1px solid rgba(238,233,220,.19); padding-top: 18px; display: flex; justify-content: space-between; gap: 20px; color: rgba(238,233,220,.43); font: 400 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .notice { margin-top: 12px; color: rgba(238,233,220,.42); font: 400 8px/1.6 var(--mono); }
+    .footer-phone { display: block; color: rgba(233,228,216,.58); font: 400 10px/1.6 var(--mono); }
+    .footer-phone small { display: block; margin-top: 2px; color: rgba(233,228,216,.38); font: 400 8.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 17px; border-top: 1px solid var(--line-light); color: rgba(233,228,216,.5); font: 400 9px/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .footer-bottom a { color: rgba(233,228,216,.7); }
 
-    /* reveal */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .75s ease, transform .75s ease; }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease,transform .7s ease; }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal,.js .reveal { opacity: 1; transform: none; } }
+
+    @media (min-width: 701px) {
+      .nav-links .nav-book { display: none; }
+    }
+
+    @media (max-width: 1179px) {
+      .local-video-grid { grid-template-columns: repeat(2, minmax(0, 340px)); }
+      .local-video-note { grid-column: 1/-1; max-width: 460px; margin-top: 4px; }
+    }
+
+    @media (max-width: 1100px) {
+      .footer-col a, .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+    }
 
     @media (max-width: 900px) {
-      .nav-inner { height: 74px; }
-      .nav-links { gap: 17px; }
-      .nav-links a { font-size: 9px; }
-      .nav-book { padding: 12px; }
-      .hero-content { grid-template-columns: 1fr auto; }
-      .intro-grid, .journey-grid { grid-template-columns: .55fr 1.45fr; gap: 5vw; }
-      .live-feature { grid-template-columns: 1.1fr .9fr; }
-      .booking-grid { grid-template-columns: .65fr 1.35fr; }
-      .booking-form { padding: 26px; }
+      .nav-links { gap: 10px; }
+      .nav-right { gap: 10px; }
+      .nav-invite { padding: 13px 12px; }
+      .intro-grid { grid-template-columns: .5fr 1.5fr; gap: 5vw; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-photo { width: min(100%, 560px); }
+      .footer-cols { flex-wrap: wrap; gap: 30px 52px; }
+      .footer-main { flex-direction: column; gap: 34px; }
+      .experience-card:first-child .media { min-height: 520px; }
+      .local-video-grid { grid-template-columns: repeat(2, minmax(0, 300px)); gap: 28px; }
     }
-    @media (max-width: 680px) {
-      :root { --page-pad: 22px; }
-      html { scroll-padding-top: 70px; }
-      .nav-inner { height: 70px; }
-      .brand-name { font-size: 29px; }
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-      .menu-toggle svg { width: 23px; height: 23px; }
-      .nav-actions { gap: 13px; }
-      .nav-book { display: none; }
-      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 70px; padding: 25px var(--page-pad) 30px; background: #1a211f; flex-direction: column; align-items: flex-start; gap: 24px; border-bottom: 1px solid rgba(238,233,220,.2); }
+
+    @media (max-width: 700px) {
+      :root { --pad: 20px; }
+      html { scroll-padding-top: 78px; }
+      .nav { height: 72px; }
+      .brand-name { font-size: 28px; }
+      .brand-kicker { font-size: 7px; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; }
+      .nav-right { gap: 12px; }
+      .nav-invite { display: none; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 14px var(--pad) 24px; background: #19211f; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line-light); }
       .nav-links.open { display: flex; }
-      .nav-links a { font-size: 11px; }
-      .lang-button { font-size: 9px; }
-      .hero { min-height: 780px; min-height: 100svh; }
-      .hero::before { background-position: 54% center; }
-      .hero::after { background: linear-gradient(90deg, rgba(5,12,17,.68), rgba(5,12,17,.18)), linear-gradient(0deg, rgba(3,9,13,.75), transparent 70%); }
-      .hero-content { display: block; padding-top: 180px; padding-bottom: 85px; }
-      .hero-title { font-size: clamp(82px, 24vw, 150px); letter-spacing: .035em; }
-      .hero-subtitle { max-width: 270px; font-size: 11px; line-height: 1.8; }
-      .hero-index, .hero-corner { display: none; }
-      .hero-overline { margin-bottom: 24px; font-size: 8px; }
-      .hero-bottom { margin-top: 31px; gap: 16px; }
-      .button-primary { padding: 16px 17px; font-size: 9px; }
-      .scroll-note { right: 22px; }
-      .intro { padding-block: 86px; }
-      .intro-grid { display: block; }
-      .intro-aside .small-title { margin-top: 17px; max-width: none; font-size: 10px; }
-      .intro-main { margin-top: 45px; }
-      .about-portrait { grid-template-columns: .55fr 1.45fr; gap: 12px; margin-top: 38px; }
-      .portrait-caption { font-size: 7px; }
-      .about-portrait img { max-height: 230px; }
-      .intro-main h2 { font-size: clamp(42px, 12vw, 60px); }
-      .intro-main p { margin: 24px 0 0; font-size: 13px; }
-      .intro-stats { margin-top: 48px; gap: 8px; }
-      .stat strong { font-size: 38px; }
-      .stat span { font-size: 7px; letter-spacing: .08em; }
-      .live { padding-block: 78px; }
-      .live-head { display: block; margin-bottom: 34px; }
-      .live-head h2 { font-size: 64px; }
-      .live-head p { margin-top: 24px; }
-      .live-feature { display: flex; flex-direction: column; }
-      .live-image { min-height: 300px; }
-      .live-copy { min-height: 310px; padding: 28px; }
-      .live-copy h3 { margin-top: 25px; }
-      .live-gallery { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
-      .gallery-item { height: 180px; }
-      .gallery-item:last-child { display: none; }
-      .journey { padding-block: 82px; }
-      .journey-grid { display: flex; flex-direction: column; align-items: stretch; gap: 35px; }
-      .journey-copy h2 { font-size: 62px; }
-      .journey-copy p { font-size: 13px; }
-      .journey-art { gap: 9px; }
-      .journey-side-art { gap: 9px; }
-      .music { padding-block: 80px; }
-      .music-head { display: block; margin-bottom: 32px; }
-      .music-head h2 { font-size: 62px; }
-      .music-layout { grid-template-columns: 1fr; }
-      .album-art { min-height: 320px; }
-      .album-info { padding: 32px 25px 38px; }
-      .album-info h3 { font-size: 48px; }
-      .films { grid-template-columns: 1fr; gap: 22px; margin-top: 45px; }
-      .film-card { grid-template-columns: 1fr .9fr; }
-      .booking { padding-block: 84px; }
-      .booking-top { display: block; margin-bottom: 40px; }
-      .booking-top h2 { font-size: 70px; }
-      .booking-top p { margin-top: 27px; font-size: 13px; }
-      .booking-grid { display: flex; flex-direction: column; }
-      .booking-info { padding: 30px 0 40px; }
-      .booking-form { padding: 25px 19px; margin-inline: -1px; }
-      .form-grid { grid-template-columns: 1fr; gap: 15px; }
-      .field.full { grid-column: auto; }
-      .form-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
-      .form-bottom { align-items: flex-start; flex-direction: column; }
-      .footer-main { flex-direction: column; padding-bottom: 38px; }
-      .footer-right { width: 100%; gap: 50px; }
-      .footer-bottom { flex-direction: column; gap: 8px; }
+      .nav-links a { display: flex; align-items: center; min-height: 48px; padding: 0; font-size: 12px; border-bottom: 1px solid rgba(233,228,216,.1); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .nav-links .nav-book { margin-top: 14px; border: 1px solid rgba(233,228,216,.55); padding: 0 16px; min-height: 50px; justify-content: center; font-size: 11px; }
+      .brand { min-height: 44px; justify-content: center; }
+      .lang-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 44px; padding: 0 2px; font-size: 10px; }
+      .hero { min-height: 100svh; }
+      .hero-media img { object-position: 60% 46%; }
+      .hero-content { grid-template-columns: 1fr; padding-top: 145px; padding-bottom: 70px; }
+      .hero-overline { margin-bottom: 20px; font-size: 10px; }
+      .hero-title { font-size: clamp(78px,24vw,120px); margin-bottom: 24px; }
+      .hero-statement { max-width: 460px; font-size: clamp(30px,8.2vw,42px); }
+      .hero-meta { font-size: 10px; gap: 8px 14px; margin-top: 24px; }
+      .hero-actions { margin-top: 30px; gap: 10px; }
+      .hero-actions .btn { flex: 1 1 100%; min-height: 52px; font-size: 11px; }
+      .hero-index, .hero-scroll { display: none; }
+      .intro { padding-block: 84px; }
+      .intro-grid, .archive-grid, .about-grid, .invite-head { grid-template-columns: 1fr; gap: 34px; }
+      .intro-side p { max-width: 320px; margin-top: 16px; font-size: 11px; }
+      .intro-main h2 { font-size: clamp(38px,10.5vw,54px); line-height: 1.02; }
+      .intro-main p { margin-left: 0; font-size: 16px; line-height: 1.8; }
+      .intro-rule { margin-top: 44px; gap: 14px; }
+      .intro-rule span { font-size: 22px; }
+      .intro-rule small { font-size: 10px; line-height: 1.5; }
+      .section-head, .works-header { display: block; }
+      .section-head h2, .works-header h2, .archive-copy h2, .about-copy h2 { font-size: clamp(40px,11vw,58px); line-height: .98; }
+      .section-head p, .works-header p { margin-top: 20px; font-size: 15px; }
+      .experiences { padding-block: 80px; }
+      .experience-grid { grid-template-columns: 1fr; gap: 38px; }
+      .experience-card:first-child { grid-row: auto; }
+      .experience-card:first-child .media { aspect-ratio: 4/3; min-height: 0; }
+      .experience-card .media { aspect-ratio: 4/3; }
+      .experience-card h3 { font-size: 32px; }
+      .experience-card p { font-size: 15.5px; line-height: 1.7; max-width: none; }
+      .status-note, .experience-card .status-note { font-size: 10.5px; min-height: 44px; }
+      .experience-foot { flex-direction: column; align-items: flex-start; margin-top: 44px; font-size: 10px; }
+      .archive { padding-block: 84px; }
+      .archive-copy { order: 1; }
+      .archive-visual { order: 2; }
+      .archive-image { aspect-ratio: .87; }
+      .archive-secondary { width: 100%; margin-left: 0; margin-top: 20px; aspect-ratio: 1.1; }
+      .archive-secondary-caption { width: 100%; margin-left: 0; }
+      .archive-facts { grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 30px; }
+      .archive-facts strong { font-size: 26px; }
+      .archive-facts span { font-size: 10px; }
+      .archive-note { font-size: 11px; line-height: 1.7; }
+      .works { padding-block: 84px; }
+      .album-feature { grid-template-columns: 1fr; }
+      .album-art { min-height: 0; aspect-ratio: 1/1; }
+      .album-info { padding: 28px 22px 32px; }
+      .album-info h3 { font-size: clamp(38px,10vw,52px); }
+      .album-info p { font-size: 15.5px; line-height: 1.75; }
+      .stream-links { margin-top: 24px; gap: 2px 14px; }
+      .stream-links a { font-size: 10.5px; }
+      .works-video-grid { grid-template-columns: 1fr; gap: 34px; margin-top: 34px; }
+      .video-card h3 { font-size: 30px; }
+      .live-feature { grid-template-columns: 1fr; margin-top: 44px; }
+      .live-feature-media { min-height: 0; aspect-ratio: 16/10; }
+      .live-feature-copy { padding: 26px 22px 30px; }
+      .live-feature-copy h3 { font-size: clamp(30px,8.5vw,40px); }
+      .live-feature-text { font-size: 15.5px; line-height: 1.75; }
+      .works-cta { margin-top: 38px; }
+      .works-cta a { font-size: 10.5px; }
+      .works-subhead { display: block; margin-top: 56px; }
+      .works-subhead p { margin-top: 12px; font-size: 15px; }
+      .experience-foot > a, .video-card p + a { display: inline-flex; align-items: center; min-height: 44px; }
+      .local-video-grid { grid-template-columns: 1fr; gap: 30px; margin-top: 24px; }
+      .local-video-card video { max-height: 72svh; }
+      .about { padding-block: 84px; }
+      .about-photo { aspect-ratio: 1600 / 1066; max-height: none; }
+      .about-copy h2 { font-size: clamp(42px,12vw,60px); }
+      .about-copy p { font-size: 16px; line-height: 1.8; }
+      .about-tags { gap: 8px 14px; }
+      .invite { padding-block: 84px; }
+      .invite-head { gap: 26px; margin-bottom: 38px; }
+      .invite-head h2 { font-size: clamp(44px,12.5vw,64px); line-height: .92; }
+      .invite-head p { font-size: 15.5px; line-height: 1.75; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; padding-top: 30px; }
+      .contact-primary { gap: 28px; }
+      .email-link { font-size: 17px; margin-top: 8px; }
+      .phone-placeholder { font-size: 16.5px; }
+      .press-links { margin-top: 15px; gap: 2px 16px; }
+      .press-links a { font-size: 10px; }
+      .context-list li { font-size: 18px; padding: 12px 0; }
+      .footer { padding-block: 48px 24px; }
+      .footer-main { flex-direction: column; gap: 34px; padding-bottom: 36px; }
+      .footer-brand .brand-name { font-size: 38px; }
+      .footer-brand p { font-size: 10.5px; }
+      .footer-cols { gap: 34px; flex-wrap: wrap; }
+      .footer-col { gap: 2px; }
+      .footer-col a { font-size: 11px; min-height: 44px; display: inline-flex; align-items: center; }
+      .footer-bottom { flex-direction: column; gap: 10px; font-size: 9.5px; }
+      .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
+
+    @media (max-width: 390px) {
+      :root { --pad: 18px; }
+      .brand-name { font-size: 26px; }
+      .hero-title { font-size: 80px; }
+      .hero-statement { font-size: 29px; }
+      .intro-main h2 { font-size: 38px; }
+      .section-head h2, .works-header h2, .archive-copy h2, .about-copy h2 { font-size: 40px; }
+      .invite-head h2 { font-size: 44px; }
+      .experience-card h3 { font-size: 30px; }
+      .album-info h3 { font-size: 38px; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav-inner">
-      <a href="#home" class="brand" aria-label="ALD'S home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="ALD’S home">
         <span class="brand-kicker">THE BEGINNING OF ALL THIS</span>
         <span class="brand-name">ALD’S</span>
       </a>
-      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
-        <a href="#live" data-i18n="nav-live">Live</a>
-        <a href="#about" data-i18n="nav-about">About</a>
-        <a href="#music" data-i18n="nav-music">Music</a>
-        <a href="#booking" data-i18n="nav-epk">Booking / EPK</a>
-      </nav>
-      <div class="nav-actions">
-        <div class="lang-switch" aria-label="Language selector">
-          <button class="lang-button" type="button" data-lang="en" aria-pressed="true">EN</button>
-          <span aria-hidden="true" style="opacity:.35">/</span>
-          <button class="lang-button" type="button" data-lang="pt" aria-pressed="false">PT</button>
+      <div class="nav-right">
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="#home" data-i18n="navHome">Home</a>
+          <a href="#experiences" data-i18n="navExperiences">Experiences</a>
+          <a href="#archive" data-i18n="navArchive">Archive</a>
+          <a href="#works" data-i18n="navWorks">Works</a>
+          <a href="#about" data-i18n="navAbout">About</a>
+          <a class="nav-book" href="#invite" data-i18n="navInvite">Invite / Book</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language selector / Seletor de idioma">
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button class="lang-btn" type="button" data-lang="pt" aria-pressed="false">PT</button>
         </div>
-        <a class="nav-book" href="#booking" data-i18n="nav-book">Book ALD’S</a>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-        </button>
+        <a class="nav-invite" href="#invite" data-i18n="bookButton">Invite / Book</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span></button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="home" aria-label="ALD'S — instrumental live project">
+  <main id="main">
+    <section class="hero" id="home">
+      <figure class="hero-media media" data-placeholder="ALDS LIVE 14 — HERO PHOTOGRAPH">
+        <img src="assets/images/ALDS%20LIVE%20(14).jpeg" data-fallback="assets/images/hero-stage.webp" width="1280" height="853" alt="Alex Vinicius performing as ALD’S in green backlight" fetchpriority="high" decoding="async">
+      </figure>
       <div class="wrap hero-content">
         <div class="hero-copy">
-          <div class="hero-overline eyebrow" data-i18n="hero-kicker">THE BEGINNING OF ALL THIS</div>
+          <div class="hero-overline eyebrow" data-i18n="heroKicker">An artistic project by Alex Vinicius</div>
           <h1 class="hero-title">ALD’S</h1>
-          <p class="hero-subtitle" data-i18n="hero-subtitle">Instrumental live project by Alex Vinicius</p>
-          <div class="hero-bottom">
-            <a class="button-primary" href="#booking"><span data-i18n="hero-cta">Booking enquiries</span><span aria-hidden="true">↗</span></a>
-            <a class="button-ghost" href="#live"><span data-i18n="hero-watch">Explore the live project</span><span class="arrow" aria-hidden="true">↘</span></a>
+          <p class="hero-statement" data-i18n="heroStatement">Sound as a space for <em>listening, encounter and experience.</em></p>
+          <div class="hero-meta">
+            <span data-i18n="heroMeta1">Live performance</span><span>·</span><span data-i18n="heroMeta2">Listening experiences</span><span>·</span><span data-i18n="heroMeta3">Audiovisual works</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#experiences"><span data-i18n="exploreButton">Explore the project</span><span class="arrow">↗</span></a>
+            <a class="btn btn-line" href="#invite" data-i18n="inviteButton">Invite ALD’S</a>
           </div>
         </div>
-        <div class="hero-index">BRAZIL&nbsp;&nbsp;—&nbsp;&nbsp;EUROPE&nbsp;&nbsp;—&nbsp;&nbsp;LIVE</div>
+        <div class="hero-index">THE BEGINNING OF ALL THIS / 001</div>
       </div>
-      <div class="hero-corner">ALEX VINICIUS / INSTRUMENTAL MUSIC</div>
-      <div class="scroll-note" data-i18n="scroll">Scroll to explore</div>
+      <div class="hero-scroll" data-i18n="scrollLabel">Scroll to explore</div>
     </section>
 
-    <section class="intro" id="about">
+    <section class="intro" aria-labelledby="introTitle">
       <div class="wrap">
-        <div class="intro-grid reveal">
-          <aside class="intro-aside">
-            <div class="section-label" data-i18n="about-label">The project</div>
-            <p class="small-title" data-i18n="about-aside">A solo instrumental project by Brazilian artist Alex Vinicius.</p>
+        <div class="intro-grid">
+          <aside class="intro-side">
+            <div class="section-index" data-i18n="introIndex">The project</div>
+            <p data-i18n="introAside">A space between sound, image, place and attention.</p>
           </aside>
-          <div class="intro-main">
-            <h2 data-i18n="about-headline">Music shaped by <em>landscapes, memory</em> and the experience of being present.</h2>
-            <p data-i18n="about-copy">ALD’S is the instrumental solo project of Brazilian artist Alex Vinicius. Blending atmospheric textures, ambient guitars, orchestral elements and synthesizers, the project creates soundscapes that invite listeners into contemplation and immersion. Before arriving on digital streaming platforms, ALD’S came to life on stage through performances across Europe and Brazil.</p>
+          <div class="intro-main reveal">
+            <h2 id="introTitle" data-i18n="introTitle">A practice shaped by sound, <em>memory and presence.</em></h2>
+            <p data-i18n="introText">ALD’S is the artistic project of Brazilian artist Alex Vinicius. Moving between instrumental music, live performance, listening experiences and audiovisual works, the project explores sound as a way to create spaces for attention, encounter and contemplation. Its practice is open to different contexts — concert stages, galleries, cultural institutions and collaborative projects — with each proposal developed in dialogue with the space and its audience.</p>
           </div>
         </div>
-        <div class="about-portrait reveal">
-          <div class="portrait-caption"><span>ARTIST / ALEX VINICIUS</span><span>PORTRAIT STUDY</span></div>
-          <img src="assets/images/portrait-mirror.webp" alt="Editorial portrait of Alex Vinicius reflected in a mirror" loading="lazy">
+        <div class="intro-rule reveal">
+          <div><span>01</span><small data-i18n="introTag1">Live performance</small></div>
+          <div><span>02</span><small data-i18n="introTag2">Listening experiences</small></div>
+          <div><span>03</span><small data-i18n="introTag3">Audiovisual works</small></div>
         </div>
-        <div class="intro-stats reveal" aria-label="Selected career information">
-          <div class="stat"><strong>30+</strong><span data-i18n="stat-countries">Countries performed in*</span></div>
-          <div class="stat"><strong>02</strong><span data-i18n="stat-tours">European tours · 2022–23</span></div>
-          <div class="stat"><strong>2025</strong><span data-i18n="stat-album">Debut album released</span></div>
-        </div>
-        <small class="source-note" data-i18n="source-note">*Career figures as stated in the artist-supplied presskit.</small>
       </div>
     </section>
 
-    <section class="live" id="live">
+    <section class="experiences" id="experiences" aria-labelledby="experiencesTitle">
       <div class="wrap">
-        <div class="live-head reveal">
+        <div class="section-head reveal">
           <div>
-            <div class="section-label" data-i18n="live-label">On stage</div>
-            <h2 data-i18n="live-heading">The live<br><em>experience.</em></h2>
+            <div class="section-index" data-i18n="experiencesIndex">Ways of encountering the work</div>
+            <h2 id="experiencesTitle" data-i18n="experiencesTitle">Experiences</h2>
           </div>
-          <p data-i18n="live-intro">An evolving instrumental performance, developed through live encounters across Brazil and Europe.</p>
+          <p data-i18n="experiencesIntro">ALD’S can meet audiences in different contexts — from concert stages to attentive listening environments and cultural spaces.</p>
         </div>
-        <div class="live-feature reveal">
-          <div class="live-image">
-            <img src="assets/images/live-blue-stage.webp" alt="ALD’S performing on a stage in blue backlight" loading="lazy">
-            <span class="image-caption">ALD’S — LIVE PERFORMANCE</span>
-          </div>
-          <div class="live-copy">
+        <div class="experience-grid">
+          <article class="experience-card reveal">
+            <figure class="media" data-placeholder="ALDS LIVE 07 — LIVE PERFORMANCE">
+              <img src="assets/images/ALDS%20LIVE%20(7).jpeg" data-fallback="assets/images/live-blue-stage.webp" width="1280" height="853" alt="ALD’S live band performing under blue and amber stage lights" loading="lazy" decoding="async">
+            </figure>
             <div>
-              <span class="index">01 / LIVE</span>
-              <h3 data-i18n="live-card-title">A sound world made for the stage.</h3>
-              <p data-i18n="live-card-copy">ALD’S developed its repertoire through live performances before the release of its first album. For booking enquiries, technical information and show proposals, contact the team directly.</p>
+              <span class="card-index">01 / LIVE</span>
+              <h3 data-i18n="liveTitle">Live performances</h3>
+              <p data-i18n="liveText">Concerts, festivals, theaters and other live music presentations. The live work brings together atmospheric textures, guitars, keyboards and other sound elements.</p>
+              <a class="status-note" href="#invite" data-i18n="liveCta">Discuss a performance ↗</a>
             </div>
-            <a class="text-link" href="#booking"><span data-i18n="live-card-link">Discuss a performance</span><span aria-hidden="true">↗</span></a>
-          </div>
+          </article>
+          <article class="experience-card reveal">
+            <figure class="media" data-placeholder="ALDS LIVE 05 — LISTENING EXPERIENCE">
+              <img src="assets/images/ALDS%20LIVE%20(5).jpeg" data-fallback="assets/images/live-keyboard.webp" width="1280" height="720" alt="ALD’S performing in an intimate room with the audience seated around him" loading="lazy" decoding="async">
+            </figure>
+            <div>
+              <span class="card-index">02 / LISTENING</span>
+              <h3 data-i18n="listeningTitle">Listening experiences</h3>
+              <p data-i18n="listeningText">Experiences centered on listening, attention and sonic immersion. Formats are developed in dialogue with each space, without a fixed model.</p>
+              <a class="status-note" href="#invite" data-i18n="listeningCta">Propose a listening experience ↗</a>
+            </div>
+          </article>
+          <article class="experience-card reveal">
+            <figure class="media" data-placeholder="ALDS LIVE 16 — ART & CULTURAL CONTEXT">
+              <img src="assets/images/ALDS%20LIVE%20(16).jpeg" data-fallback="assets/images/stage-outdoor.webp" width="853" height="1280" alt="ALD’S performing among plants in a gallery-like space" loading="lazy" decoding="async">
+            </figure>
+            <div>
+              <span class="card-index">03 / ART &amp; CULTURE</span>
+              <h3 data-i18n="cultureTitle">Art &amp; cultural contexts</h3>
+              <p data-i18n="cultureText">Presentations and collaborations in galleries, cultural institutions and artistic spaces, connecting sound, image, architecture and the experience of a place.</p>
+              <a class="status-note" href="#invite" data-i18n="cultureCta">Propose a cultural context ↗</a>
+            </div>
+          </article>
         </div>
-        <div class="live-gallery reveal" aria-label="Live photography">
-          <div class="gallery-item"><img src="assets/images/hero-stage.webp" alt="ALD’S live performance with amber and blue lighting" loading="lazy"></div>
-          <div class="gallery-item"><img src="assets/images/jack-session.webp" alt="ALD’S performing at Jack Daniel’s Art Session" loading="lazy"></div>
-          <div class="gallery-item"><img src="assets/images/live-portrait.webp" alt="Alex Vinicius at the keyboard during a live performance" loading="lazy"></div>
+        <div class="experience-foot">
+          <span data-i18n="experienceFootLeft">Each invitation begins with a conversation.</span>
+          <a href="#invite" data-i18n="experienceFootLink">Propose an experience ↗</a>
         </div>
-        <p class="live-footnote" data-i18n="live-footnote">Line-up, duration and technical requirements should be confirmed with the booking team for each event. The supplied presskit includes technical documentation for reference.</p>
       </div>
     </section>
 
-    <section class="journey" id="journey">
-      <div class="wrap journey-grid">
-        <div class="journey-copy reveal">
-          <div class="section-label" data-i18n="journey-label">On the road</div>
-          <h2 data-i18n="journey-heading">A project<br>in motion.</h2>
-          <p data-i18n="journey-copy">Between 2022 and 2023, ALD’S completed two European tours, with performances across Brazil and Europe. The original tour artwork documents a selection of cities visited during that period.</p>
-          <a class="text-link" href="#booking"><span data-i18n="journey-link">Enquire about touring</span><span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="journey-art reveal">
-          <img src="assets/images/tour-map-2022.webp" alt="Original ALD’S 2022 tour artwork with a world map and city list" loading="lazy">
-          <div class="journey-side-art">
-            <img src="assets/images/tour-editorial.webp" alt="ALD’S Europe and Brazil tour announcement artwork" loading="lazy">
-            <img src="assets/images/stage-outdoor.webp" alt="Outdoor concert stage prepared for an ALD’S performance" loading="lazy">
+    <!-- ARCHIVE CONFIG: Add confirmed tour dates, cities and venues here when supplied by Alex. Until then, keep the note below. -->
+    <section class="archive" id="archive" aria-labelledby="archiveTitle">
+      <div class="wrap archive-grid">
+        <div class="archive-copy reveal">
+          <div class="section-index" data-i18n="archiveIndex">Archive / project history</div>
+          <h2 id="archiveTitle" data-i18n="archiveTitle">A project in <em>movement.</em></h2>
+          <p data-i18n="archiveText">ALD’S first came to life on stage, with performances across Brazil and Europe before its music reached digital platforms. Its touring history now includes three European tours and a tour in the United States. Cities, dates and venue details are available on request.</p>
+          <div class="archive-facts">
+            <div><strong>03</strong><span data-i18n="archiveFact1">European tours</span></div>
+            <div><strong>01</strong><span data-i18n="archiveFact2">United States tour</span></div>
+            <div><strong>2022</strong><span data-i18n="archiveFact3">Archive begins</span></div>
+            <div><strong>2025</strong><span data-i18n="archiveFact4">Debut album</span></div>
           </div>
-          <div class="art-caption"><span>Archive / Tour materials</span><span>2022 — 2023</span></div>
+          <p class="archive-note" data-i18n="archiveNote">A fuller tour ledger is available on request. Details are published only when confirmed.</p>
+        </div>
+        <div class="archive-visual reveal">
+          <figure class="media archive-image" data-placeholder="TOUR MAP 2022 — ARCHIVAL TOUR ARTWORK">
+            <img src="assets/images/tour-map-2022.webp" width="1440" height="1654" alt="ALD’S 2022 tour poster listing cities across Brazil and Europe" loading="lazy" decoding="async">
+          </figure>
+          <div class="archive-caption"><span data-i18n="archiveCaption">Tour artwork / 2022</span><span>ALD’S</span></div>
+          <figure class="media archive-secondary" data-placeholder="2022 TOUR ANNOUNCEMENT">
+            <img src="assets/images/tour-editorial.webp" width="2048" height="2048" alt="ALD’S 2022 tour announcement with dates and cities" loading="lazy" decoding="async">
+          </figure>
+          <div class="archive-caption archive-secondary-caption"><span data-i18n="archiveSecondaryCaption">Tour announcement / 2022</span><span>ALD’S</span></div>
         </div>
       </div>
     </section>
 
-    <section class="music" id="music">
+    <!-- WORKS LINKS: Replace platform search links with direct ALD’S release URLs when confirmed. -->
+    <section class="works" id="works" aria-labelledby="worksTitle">
       <div class="wrap">
-        <div class="music-head reveal">
+        <div class="works-header reveal">
           <div>
-            <div class="section-label" data-i18n="music-label">Selected work</div>
-            <h2 data-i18n="music-heading">Music &amp; films.</h2>
+            <div class="section-index" data-i18n="worksIndex">Selected works</div>
+            <h2 id="worksTitle" data-i18n="worksTitle">Works</h2>
           </div>
-          <div class="eyebrow" style="color:var(--muted)" data-i18n="music-side">Discography / moving image</div>
+          <p data-i18n="worksIntro">Music, moving images and collaborations form an evolving archive around the project.</p>
         </div>
-        <div class="music-layout reveal">
-          <div class="album-art album-art-typographic" role="img" aria-label="Editorial typographic presentation of ALD’S debut album title; official album artwork not supplied">
-            <div class="album-paper-mark">THE BEGINNING OF ALL THIS</div>
-            <div class="album-project-mark">ALD’S</div>
-            <div class="album-title-art">THE BEGINNING<br><em>OF ALL THIS</em></div>
-            <span class="album-stamp">DEBUT ALBUM / 2025</span>
+        <article class="album-feature reveal">
+          <div class="album-art media" data-placeholder="ALBUM ARTWORK — THE BEGINNING OF ALL THIS">
+            <img id="albumArtwork" src="assets/images/presskit-cover.webp" width="2048" height="1134" alt="ALD’S — The Beginning Of All This artwork" loading="lazy" decoding="async">
+            <div class="album-fallback">
+              <span>ALD’S / 2025</span>
+              <strong>ALD’S</strong>
+              <em>THE BEGINNING<br>OF ALL THIS</em>
+            </div>
           </div>
           <div class="album-info">
-            <span class="year">DEBUT ALBUM — 2025</span>
-            <h3>The Beginning<br>Of All This</h3>
-            <p data-i18n="album-copy">The debut album by ALD’S. An instrumental body of work bringing together atmospheric textures, ambient guitars, orchestral elements and synthesizers.</p>
-            <div class="button-row">
-              <a class="button-outline" href="assets/documents/alds-presskit-en.pdf" target="_blank" rel="noopener"><span data-i18n="album-presskit">View presskit</span><span aria-hidden="true">↗</span></a>
-              <a class="button-outline" href="#booking"><span data-i18n="album-booking">Booking &amp; information</span><span aria-hidden="true">↗</span></a>
+            <span class="year" data-i18n="albumYear">ALBUM / 2025</span>
+            <h3>The Beginning<br><em>Of All This</em></h3>
+            <p data-i18n="albumText">The debut album brings together instrumental compositions shaped through piano, guitars, synthesizers and orchestral elements. Conceived as a continuous listening journey, the record invites listeners to experience the work as a whole.</p>
+            <div class="stream-links" aria-label="Listen to ALD’S" data-i18n-aria="streamAria">
+              <span class="stream-label" data-i18n="listenLabel">Listen</span>
+              <a href="https://open.spotify.com/search/ALD%27S%20Alex%20Vinicius" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+              <span class="stream-sep" aria-hidden="true">/</span>
+              <a href="https://music.apple.com/search?term=ALD%27S%20Alex%20Vinicius" target="_blank" rel="noopener noreferrer">Apple Music ↗</a>
             </div>
           </div>
+        </article>
+        <div class="works-subhead reveal">
+          <h3 data-i18n="videosTitle">Selected videos</h3>
+          <p data-i18n="videosIntro">Official videos and live documentation from the ALD’S YouTube channel.</p>
         </div>
-        <div class="films reveal">
-          <article class="film-card">
-            <a class="film-thumb" href="https://www.youtube.com/watch?v=LhNLg85rQE8" target="_blank" rel="noopener" aria-label="Watch NINHO official video on YouTube"><img src="assets/images/ninho-thumbnail.webp" alt="NINHO official video thumbnail" loading="lazy"></a>
-            <div class="film-meta"><small>Official video / 2025</small><strong>NINHO</strong><a class="text-link" href="https://www.youtube.com/watch?v=LhNLg85rQE8" target="_blank" rel="noopener"><span data-i18n="watch-film">Watch film</span><span aria-hidden="true">↗</span></a></div>
+        <div class="works-video-grid">
+          <article class="video-card reveal">
+            <span class="card-index">01 / <span data-i18n="videoIndex">Video</span></span>
+            <a href="https://youtu.be/12SLotM4Vyw" target="_blank" rel="noopener noreferrer" aria-label="Watch LOST SOUL on YouTube" data-i18n-aria="lostSoulAria">
+              <figure class="media" data-placeholder="LOST SOUL — OFFICIAL VIDEO">
+                <img src="assets/images/lost-soul-thumbnail.jpg" width="1280" height="720" alt="LOST SOUL official video still" loading="lazy" decoding="async">
+              </figure>
+            </a>
+            <h3>LOST SOUL</h3>
+            <p data-i18n="lostSoulMeta">Official video / with Matt Abeler</p>
+            <a href="https://youtu.be/12SLotM4Vyw" target="_blank" rel="noopener noreferrer"><span data-i18n="watchVideo">Watch on YouTube</span><span class="arrow">↗</span></a>
           </article>
-          <article class="film-card">
-            <a class="film-thumb" href="https://www.youtube.com/watch?v=u9Tv40Ne8s4" target="_blank" rel="noopener" aria-label="Watch SAL official visualizer on YouTube"><img src="assets/images/live-keyboard.webp" alt="ALD’S live performance image used as a visual reference for SAL" loading="lazy"></a>
-            <div class="film-meta"><small>Official visualizer / 2025</small><strong>SAL</strong><a class="text-link" href="https://www.youtube.com/watch?v=u9Tv40Ne8s4" target="_blank" rel="noopener"><span data-i18n="watch-film">Watch film</span><span aria-hidden="true">↗</span></a></div>
+          <article class="video-card reveal">
+            <span class="card-index">02 / <span data-i18n="videoIndex">Video</span></span>
+            <a href="https://youtu.be/Iwpc2Ba0JNc" target="_blank" rel="noopener noreferrer" aria-label="Watch 3060 [OVER FEAR] on YouTube" data-i18n-aria="overFearAria">
+              <figure class="media" data-placeholder="3060 [OVER FEAR] — OFFICIAL VIDEO">
+                <img src="assets/images/3060-thumbnail.jpg" width="1280" height="720" alt="3060 [OVER FEAR] official video still" loading="lazy" decoding="async">
+              </figure>
+            </a>
+            <h3>3060 [OVER FEAR]</h3>
+            <p data-i18n="overFearMeta">Official video</p>
+            <a href="https://youtu.be/Iwpc2Ba0JNc" target="_blank" rel="noopener noreferrer"><span data-i18n="watchVideo">Watch on YouTube</span><span class="arrow">↗</span></a>
           </article>
+          <article class="video-card reveal">
+            <span class="card-index">03 / <span data-i18n="videoIndex">Video</span></span>
+            <a href="https://youtu.be/LhNLg85rQE8" target="_blank" rel="noopener noreferrer" aria-label="Watch NINHO on YouTube" data-i18n-aria="ninhoAria">
+              <figure class="media" data-placeholder="NINHO — OFFICIAL VIDEO">
+                <img src="assets/images/ninho-thumbnail.jpg" width="1280" height="720" alt="NINHO official video still" loading="lazy" decoding="async">
+              </figure>
+            </a>
+            <h3>NINHO</h3>
+            <p data-i18n="ninhoMeta">Official video / 2025</p>
+            <a href="https://youtu.be/LhNLg85rQE8" target="_blank" rel="noopener noreferrer"><span data-i18n="watchVideo">Watch on YouTube</span><span class="arrow">↗</span></a>
+          </article>
+          <article class="video-card reveal">
+            <span class="card-index">04 / <span data-i18n="videoIndex">Video</span></span>
+            <a href="https://youtu.be/u9Tv40Ne8s4" target="_blank" rel="noopener noreferrer" aria-label="Watch SAL on YouTube" data-i18n-aria="salAria">
+              <figure class="media" data-placeholder="SAL — OFFICIAL VISUALIZER">
+                <img src="assets/images/sal-thumbnail.jpg" width="1280" height="720" alt="SAL official visualizer still" loading="lazy" decoding="async">
+              </figure>
+            </a>
+            <h3>SAL</h3>
+            <p data-i18n="salMeta">Official visualizer / 2025</p>
+            <a href="https://youtu.be/u9Tv40Ne8s4" target="_blank" rel="noopener noreferrer"><span data-i18n="watchVisualizer">Watch on YouTube</span><span class="arrow">↗</span></a>
+          </article>
+        </div>
+        <article class="live-feature reveal" aria-labelledby="jackTitle">
+          <a class="live-feature-media" href="https://youtu.be/3JVsw4ewyYk" target="_blank" rel="noopener noreferrer" aria-label="Watch Live at Jack Daniel’s Art Sessions — full performance on YouTube" data-i18n-aria="jackAria">
+            <img src="assets/images/jack-session.webp" alt="ALD’S performing live at Jack Daniel’s Art Sessions" loading="lazy" decoding="async">
+            <span class="live-feature-play" aria-hidden="true">▶</span>
+          </a>
+          <div class="live-feature-copy">
+            <span class="card-index">05 / <span data-i18n="jackIndex">Live documentation</span></span>
+            <h3 id="jackTitle" data-i18n="jackTitle">Live at Jack Daniel’s Art Sessions</h3>
+            <p class="live-feature-meta" data-i18n="jackMeta">Full performance · 22:11 · 4K</p>
+            <p class="live-feature-text" data-i18n="jackText">The complete ALD’S performance at Jack Daniel’s Art Sessions, filmed in 4K. A full-length live document for promoters, festivals and cultural programmers.</p>
+            <a class="status-note" href="https://youtu.be/3JVsw4ewyYk" target="_blank" rel="noopener noreferrer" data-i18n="jackCta">Watch full performance ↗</a>
+          </div>
+        </article>
+        <div class="works-cta reveal">
+          <a href="https://www.youtube.com/@aldsisreal/" target="_blank" rel="noopener noreferrer" data-i18n="youtubeCta">FOR ALL VIDEOS, VISIT ALD'S ON YOUTUBE ↗</a>
+        </div>
+        <div class="works-subhead reveal">
+          <h3 data-i18n="movingImageTitle">Live archive</h3>
+          <p data-i18n="movingImageIntro">Two short fragments from the live archive.</p>
+        </div>
+        <div class="local-video-grid">
+          <article class="local-video-card reveal">
+            <video controls playsinline preload="metadata" poster="assets/images/alds-vid-01-still.jpg" width="480" height="848" aria-label="Play Live fragment I">
+              <source src="assets/video/alds-vid-01.mp4" type="video/mp4">
+              Your browser does not support the video element.
+            </video>
+            <h3 data-i18n="videoFragment1">Live fragment I</h3>
+            <p data-i18n="videoMeta">Moving image / ALD’S archive</p>
+          </article>
+          <article class="local-video-card reveal">
+            <video controls playsinline preload="metadata" poster="assets/images/alds-vid-02-still.jpg" width="1080" height="1920" aria-label="Play Live fragment II">
+              <source src="assets/video/alds-vid-02.mp4" type="video/mp4">
+              Your browser does not support the video element.
+            </video>
+            <h3 data-i18n="videoFragment2">Live fragment II</h3>
+            <p data-i18n="videoMeta">Moving image / ALD’S archive</p>
+          </article>
+          <div class="local-video-note reveal">
+            <span class="card-index" data-i18n="movingImageNoteLabel">Archive note</span>
+            <p data-i18n="movingImageNote">Additional performance documentation and archival material can be requested directly.</p>
+            <a class="status-note" href="#invite" data-i18n="requestArchive">Request the archive ↗</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="booking" id="booking">
-      <div class="wrap">
-        <div class="booking-top reveal">
-          <div>
-            <div class="section-label" data-i18n="booking-label">For promoters & presenters</div>
-            <h2 data-i18n="booking-heading">Bring ALD’S<br>to your stage.</h2>
-          </div>
-          <p data-i18n="booking-intro">For festivals, concerts, cultural events and international touring enquiries. Contact the booking team to discuss your event and request the relevant materials.</p>
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <figure class="media about-photo" data-placeholder="ALDS PROMO — ALEX VINICIUS PORTRAIT">
+            <img src="assets/images/ALDS%20PROMO.jpeg" data-fallback="assets/images/portrait-mirror.webp" width="1600" height="1066" alt="Portrait of Alex Vinicius wearing a hat and patterned jacket" loading="lazy" decoding="async">
+          </figure>
+          <div class="about-caption">Alex Vinicius / ALD’S</div>
         </div>
-        <div class="booking-grid reveal">
-          <div class="booking-info">
-            <h3 data-i18n="booking-contact-title">Booking enquiries</h3>
-            <p data-i18n="booking-contact-copy">For show proposals, availability, technical documentation and press materials, please get in touch directly.</p>
-            <a class="email-link" href="mailto:alds.shows@gmail.com">alds.shows@gmail.com</a>
-            <a class="presskit-link" href="assets/documents/alds-presskit-en.pdf" download><span aria-hidden="true">↓</span><span data-i18n="download-presskit">Download artist presskit (PDF)</span></a>
-            <p class="source-note" data-i18n="rider-note">The supplied presskit contains a channel list and stage plot. Please confirm that the technical documents are current before production.</p>
+        <div class="about-copy reveal">
+          <div class="section-index" data-i18n="aboutIndex">The artist</div>
+          <h2 id="aboutTitle" data-i18n="aboutTitle">Alex <br><em>Vinicius.</em></h2>
+          <p data-i18n="aboutText1">ALD’S is the artistic project of Brazilian artist Alex Vinicius. Blending atmospheric textures, ambient guitars, orchestral elements and synthesizers, the work moves between composition, performance and the creation of attentive listening environments.</p>
+          <p data-i18n="aboutText2">The project began on stage in 2022, developing through performances in Brazil and Europe. Its first album, The Beginning Of All This, was released in 2025. Since then, ALD’S has completed three European tours and a tour in the United States.</p>
+          <p data-i18n="aboutText3">The practice is open to galleries, cultural institutions, experimental presentations and collaborative projects, with each context developed in dialogue with the space.</p>
+          <ul class="about-tags" aria-label="Artistic practices">
+            <li data-i18n="aboutTag1">Live performance</li>
+            <li data-i18n="aboutTag2">Listening</li>
+            <li data-i18n="aboutTag3">Audiovisual</li>
+            <li data-i18n="aboutTag4">Collaboration</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="invite" id="invite" aria-labelledby="inviteTitle">
+      <div class="wrap">
+        <div class="invite-head reveal">
+          <div>
+            <div class="section-index" data-i18n="inviteIndex">Booking &amp; collaborations</div>
+            <h2 id="inviteTitle" data-i18n="inviteTitle">BRING ALD'S <br><em>INTO YOUR SPACE.</em></h2>
           </div>
-          <form class="booking-form" id="booking-form">
-            <div class="form-heading"><h3 data-i18n="form-title">Tell us about your event.</h3><span data-i18n="form-subtitle">Booking request</span></div>
-            <div class="form-grid">
-              <div class="field"><label for="name" data-i18n="label-name">Your name *</label><input id="name" name="name" required autocomplete="name" placeholder="Name"></div>
-              <div class="field"><label for="organization" data-i18n="label-org">Organization</label><input id="organization" name="organization" autocomplete="organization" placeholder="Company / festival"></div>
-              <div class="field"><label for="email" data-i18n="label-email">Professional email *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="name@organization.com"></div>
-              <div class="field"><label for="event-type" data-i18n="label-event">Event type *</label><select id="event-type" name="eventType" required><option value="" data-i18n="select-event">Select event type</option><option>Festival</option><option>Concert / venue</option><option>Cultural event</option><option>Private event</option><option>Other</option></select></div>
-              <div class="field"><label for="date" data-i18n="label-date">Proposed date / period *</label><input id="date" name="date" required placeholder="DD/MM/YYYY or date range"></div>
-              <div class="field"><label for="location" data-i18n="label-location">City &amp; country *</label><input id="location" name="location" required placeholder="City, Country"></div>
-              <div class="field"><label for="venue" data-i18n="label-venue">Venue / event name</label><input id="venue" name="venue" placeholder="Venue name"></div>
-              <div class="field"><label for="audience" data-i18n="label-audience">Estimated audience</label><input id="audience" name="audience" placeholder="e.g. 500 people"></div>
-              <div class="field"><label for="budget" data-i18n="label-budget">Budget range (optional)</label><input id="budget" name="budget" placeholder="Currency and range"></div>
-              <div class="field full"><label for="message" data-i18n="label-message">Additional information</label><textarea id="message" name="message" placeholder="Tell us a little about the event, production and proposal."></textarea></div>
+          <div>
+            <p data-i18n="inviteText">For performances, listening experiences, cultural presentations and artistic collaborations, get in touch.</p>
+          </div>
+        </div>
+        <div class="contact-grid reveal">
+          <div class="contact-primary">
+            <div class="contact-block">
+              <span class="contact-label" data-i18n="contactEmailLabel">Email</span>
+              <a class="email-link" href="mailto:alds.shows@gmail.com">alds.shows@gmail.com</a>
             </div>
-            <div class="form-bottom">
-              <span class="form-note" data-i18n="form-note">This form opens a pre-filled email in your email application. No information is stored on this website.</span>
-              <button class="form-submit" type="submit"><span data-i18n="form-submit">Prepare booking email</span> ↗</button>
+            <div class="contact-block">
+              <span class="contact-label" data-i18n="contactPhoneLabel">Phone / WhatsApp — to be confirmed</span>
+              <!-- Replace this plain text with the confirmed number when supplied. Do not add a tel: or WhatsApp link until verified. -->
+              <p class="phone-placeholder">+55 (11) 9XXXX-XXXX</p>
             </div>
-          </form>
+            <div class="contact-press">
+              <p class="press-status" data-i18n="presskitStatus">PRESS KIT 2026 — IN PREPARATION</p>
+              <p class="press-note" data-i18n="presskitNote">The 2026 press kit, including updated technical and production information, is currently in preparation.</p>
+              <!-- When supplied, link the 2026 files at:
+                   assets/documents/ALDS-PRESSKIT-2026-EN.pdf
+                   assets/documents/ALDS-PRESSKIT-2026-PT.pdf -->
+              <div class="press-links" aria-label="Archival press kits" data-i18n-aria="pressAria">
+                <a href="assets/documents/PRESSKIT%20EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n="presskitEn">Archival presskit / EN ↗</a>
+                <a href="assets/documents/PRESSKIT%20PT.pdf" target="_blank" rel="noopener noreferrer" data-i18n="presskitPt">Archival presskit / PT ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-contexts">
+            <span class="contact-label" data-i18n="contactContextsLabel">Invitations &amp; contexts</span>
+            <ul class="context-list">
+              <li><span>01</span><span data-i18n="contextLive">Live performances</span></li>
+              <li><span>02</span><span data-i18n="contextListening">Listening experiences</span></li>
+              <li><span>03</span><span data-i18n="contextGallery">Galleries &amp; exhibitions</span></li>
+              <li><span>04</span><span data-i18n="contextCulture">Cultural institutions</span></li>
+              <li><span>05</span><span data-i18n="contextCollab">Artistic collaborations</span></li>
+              <li><span>06</span><span data-i18n="contextOther">Other project proposals</span></li>
+            </ul>
+            <p class="contact-note" data-i18n="contactNote">For other project proposals, write to the email above.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -514,100 +775,145 @@
     <div class="wrap">
       <div class="footer-main">
         <div class="footer-brand">
-          <a href="#home" class="brand"><span class="brand-kicker">THE BEGINNING OF ALL THIS</span><span class="brand-name">ALD’S</span></a>
-          <p data-i18n="footer-tagline">Instrumental live project by Brazilian artist Alex Vinicius.</p>
+          <a class="brand" href="#home"><span class="brand-kicker">THE BEGINNING OF ALL THIS</span><span class="brand-name">ALD’S</span></a>
+          <p data-i18n="footerText">An artistic project by Alex Vinicius. Sound, live performance, listening experiences and audiovisual works.</p>
         </div>
-        <div class="footer-right">
-          <div class="footer-col"><strong data-i18n="footer-explore">Explore</strong><a href="#live" data-i18n="nav-live">Live</a><a href="#about" data-i18n="nav-about">About</a><a href="#music" data-i18n="nav-music">Music</a><a href="#booking" data-i18n="nav-epk">Booking / EPK</a></div>
-          <div class="footer-col"><strong data-i18n="footer-connect">Connect</strong><a href="mailto:alds.shows@gmail.com">Email / Booking</a><a href="https://www.instagram.com/aldsisreal/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@aldsisreal" target="_blank" rel="noopener">YouTube ↗</a><a href="assets/documents/alds-presskit-en.pdf" target="_blank" rel="noopener" data-i18n="footer-presskit">Presskit PDF ↗</a></div>
+        <div class="footer-cols">
+          <div class="footer-col"><strong data-i18n="footerExplore">Explore</strong><a href="#home" data-i18n="navHome">Home</a><a href="#experiences" data-i18n="navExperiences">Experiences</a><a href="#archive" data-i18n="navArchive">Archive</a><a href="#works" data-i18n="navWorks">Works</a><a href="#about" data-i18n="navAbout">About</a></div>
+          <div class="footer-col">
+            <strong data-i18n="footerConnect">Connect</strong>
+            <a href="mailto:alds.shows@gmail.com">alds.shows@gmail.com</a>
+            <span class="footer-phone">+55 (11) 9XXXX-XXXX<small data-i18n="footerPhoneNote">Phone / WhatsApp — to be confirmed</small></span>
+            <a href="https://www.instagram.com/aldsisreal/" target="_blank" rel="noopener noreferrer" aria-label="ALD’S on Instagram" data-i18n-aria="instagramAria">Instagram ↗</a>
+            <a href="https://www.youtube.com/@aldsisreal/" target="_blank" rel="noopener noreferrer" aria-label="ALD’S on YouTube" data-i18n-aria="youtubeAria">YouTube ↗</a>
+          </div>
+          <div class="footer-col">
+            <strong data-i18n="footerListen">Listen / Streaming</strong>
+            <a href="https://open.spotify.com/search/ALD%27S%20Alex%20Vinicius" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+            <a href="https://music.apple.com/search?term=ALD%27S%20Alex%20Vinicius" target="_blank" rel="noopener noreferrer">Apple Music ↗</a>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> ALD’S / ALEX VINICIUS</span><span data-i18n="footer-location">Brazil · International booking</span></div>
-      <p class="notice" data-i18n="footer-notice">Initial website concept. Artist biography and career information are based on the supplied presskit. Confirm all booking and technical details before publication.</p>
+      <div class="footer-bottom"><span>© <span id="year"></span> ALD’S / Alex Vinicius</span><span data-i18n="footerCredit">The Beginning Of All This</span><a href="#home" data-i18n="backToTop">Back to top ↑</a></div>
     </div>
   </footer>
 
   <script>
     const translations = {
       en: {
-        'nav-live':'Live','nav-about':'About','nav-music':'Music','nav-epk':'Booking / EPK','nav-book':'Book ALD’S',
-        'hero-kicker':'THE BEGINNING OF ALL THIS','hero-subtitle':'Instrumental live project by Alex Vinicius','hero-cta':'Booking enquiries','hero-watch':'Explore the live project','scroll':'Scroll to explore',
-        'about-label':'The project','about-aside':'A solo instrumental project by Brazilian artist Alex Vinicius.','about-headline':'Music shaped by <em>landscapes, memory</em> and the experience of being present.','about-copy':'ALD’S is the instrumental solo project of Brazilian artist Alex Vinicius. Blending atmospheric textures, ambient guitars, orchestral elements and synthesizers, the project creates soundscapes that invite listeners into contemplation and immersion. Before arriving on digital streaming platforms, ALD’S came to life on stage through performances across Europe and Brazil.',
-        'stat-countries':'Countries performed in*','stat-tours':'European tours · 2022–23','stat-album':'Debut album released','source-note':'*Career figures as stated in the artist-supplied presskit.',
-        'live-label':'On stage','live-heading':'The live<br><em>experience.</em>','live-intro':'An evolving instrumental performance, developed through live encounters across Brazil and Europe.','live-card-title':'A sound world made for the stage.','live-card-copy':'ALD’S developed its repertoire through live performances before the release of its first album. For booking enquiries, technical information and show proposals, contact the team directly.','live-card-link':'Discuss a performance','live-footnote':'Line-up, duration and technical requirements should be confirmed with the booking team for each event. The supplied presskit includes technical documentation for reference.',
-        'journey-label':'On the road','journey-heading':'A project<br>in motion.','journey-copy':'Between 2022 and 2023, ALD’S completed two European tours, with performances across Brazil and Europe. The original tour artwork documents a selection of cities visited during that period.','journey-link':'Enquire about touring',
-        'music-label':'Selected work','music-heading':'Music &amp; films.','music-side':'Discography / moving image','album-copy':'The debut album by ALD’S. An instrumental body of work bringing together atmospheric textures, ambient guitars, orchestral elements and synthesizers.','album-presskit':'View presskit','album-booking':'Booking &amp; information','watch-film':'Watch film',
-        'booking-label':'For promoters & presenters','booking-heading':'Bring ALD’S<br>to your stage.','booking-intro':'For festivals, concerts, cultural events and international touring enquiries. Contact the booking team to discuss your event and request the relevant materials.','booking-contact-title':'Booking enquiries','booking-contact-copy':'For show proposals, availability, technical documentation and press materials, please get in touch directly.','download-presskit':'Download artist presskit (PDF)','rider-note':'The supplied presskit contains a channel list and stage plot. Please confirm that the technical documents are current before production.',
-        'form-title':'Tell us about your event.','form-subtitle':'Booking request','label-name':'Your name *','label-org':'Organization','label-email':'Professional email *','label-event':'Event type *','select-event':'Select event type','label-date':'Proposed date / period *','label-location':'City &amp; country *','label-venue':'Venue / event name','label-audience':'Estimated audience','label-budget':'Budget range (optional)','label-message':'Additional information','form-note':'This form opens a pre-filled email in your email application. No information is stored on this website.','form-submit':'Prepare booking email',
-        'footer-tagline':'Instrumental live project by Brazilian artist Alex Vinicius.','footer-explore':'Explore','footer-connect':'Connect','footer-presskit':'Presskit PDF ↗','footer-location':'Brazil · International booking','footer-notice':'Initial website concept. Artist biography and career information are based on the supplied presskit. Confirm all booking and technical details before publication.'
+        navHome:'Home',navExperiences:'Experiences',navArchive:'Archive',navWorks:'Works',navAbout:'About',navInvite:'Invite / Book',bookButton:'Invite / Book',menuOpen:'Open navigation',menuClose:'Close navigation',
+        heroKicker:'An artistic project by Alex Vinicius',heroStatement:'Sound as a space for <em>listening, encounter and experience.</em>',heroMeta1:'Live performance',heroMeta2:'Listening experiences',heroMeta3:'Audiovisual works',exploreButton:'Explore the project',inviteButton:'Invite ALD’S',scrollLabel:'Scroll to explore',
+        introIndex:'The project',introAside:'A space between sound, image, place and attention.',introTitle:'A practice shaped by sound, <em>memory and presence.</em>',introText:'ALD’S is the artistic project of Brazilian artist Alex Vinicius. Moving between instrumental music, live performance, listening experiences and audiovisual works, the project explores sound as a way to create spaces for attention, encounter and contemplation. Its practice is open to different contexts — concert stages, galleries, cultural institutions and collaborative projects — with each proposal developed in dialogue with the space and its audience.',introTag1:'Live performance',introTag2:'Listening experiences',introTag3:'Audiovisual works',
+        experiencesIndex:'Ways of encountering the work',experiencesTitle:'Experiences',experiencesIntro:'ALD’S can meet audiences in different contexts — from concert stages to attentive listening environments and cultural spaces.',liveTitle:'Live performances',liveText:'Concerts, festivals, theaters and other live music presentations. The live work brings together atmospheric textures, guitars, keyboards and other sound elements.',liveCta:'Discuss a performance ↗',listeningTitle:'Listening experiences',listeningText:'Experiences centered on listening, attention and sonic immersion. Formats are developed in dialogue with each space, without a fixed model.',listeningCta:'Propose a listening experience ↗',cultureTitle:'Art & cultural contexts',cultureText:'Presentations and collaborations in galleries, cultural institutions and artistic spaces, connecting sound, image, architecture and the experience of a place.',cultureCta:'Propose a cultural context ↗',experienceFootLeft:'Each invitation begins with a conversation.',experienceFootLink:'Propose an experience ↗',
+        archiveIndex:'Archive / project history',archiveTitle:'A project in <em>movement.</em>',archiveText:'ALD’S first came to life on stage, with performances across Brazil and Europe before its music reached digital platforms. Its touring history now includes three European tours and a tour in the United States. Cities, dates and venue details are available on request.',archiveFact1:'European tours',archiveFact2:'United States tour',archiveFact3:'Archive begins',archiveFact4:'Debut album',archiveNote:'A fuller tour ledger is available on request. Details are published only when confirmed.',archiveCaption:'Tour artwork / 2022',archiveSecondaryCaption:'Tour announcement / 2022',
+        worksIndex:'Selected works',worksTitle:'Works',worksIntro:'Music, moving images and collaborations form an evolving archive around the project.',albumYear:'ALBUM / 2025',albumText:'The debut album brings together instrumental compositions shaped through piano, guitars, synthesizers and orchestral elements. Conceived as a continuous listening journey, the record invites listeners to experience the work as a whole.',listenLabel:'Listen',streamAria:'Listen to ALD’S on streaming platforms',videosTitle:'Selected videos',videosIntro:'Official videos and live documentation from the ALD’S YouTube channel.',videoIndex:'Video',lostSoulMeta:'Official video / with Matt Abeler',lostSoulAria:'Watch LOST SOUL on YouTube',overFearMeta:'Official video',overFearAria:'Watch 3060 [OVER FEAR] on YouTube',ninhoMeta:'Official video / 2025',ninhoAria:'Watch NINHO on YouTube',salMeta:'Official visualizer / 2025',salAria:'Watch SAL on YouTube',watchVideo:'Watch on YouTube',watchVisualizer:'Watch on YouTube',jackTitle:'Live at Jack Daniel’s Art Sessions',jackIndex:'Live documentation',jackMeta:'Full performance · 22:11 · 4K',jackText:'The complete ALD’S performance at Jack Daniel’s Art Sessions, filmed in 4K. A full-length live document for promoters, festivals and cultural programmers.',jackCta:'Watch full performance ↗',jackAria:'Watch Live at Jack Daniel’s Art Sessions — full performance on YouTube',youtubeCta:"FOR ALL VIDEOS, VISIT ALD'S ON YOUTUBE ↗",movingImageTitle:'Live archive',movingImageIntro:'Two short fragments from the live archive.',movingImageNoteLabel:'Archive note',movingImageNote:'Additional performance documentation and archival material can be requested directly.',requestArchive:'Request the archive ↗',videoFragment1:'Live fragment I',videoFragment2:'Live fragment II',videoMeta:'Moving image / ALD’S archive',
+        aboutIndex:'The artist',aboutTitle:'Alex <br><em>Vinicius.</em>',aboutText1:'ALD’S is the artistic project of Brazilian artist Alex Vinicius. Blending atmospheric textures, ambient guitars, orchestral elements and synthesizers, the work moves between composition, performance and the creation of attentive listening environments.',aboutText2:'The project began on stage in 2022, developing through performances in Brazil and Europe. Its first album, The Beginning Of All This, was released in 2025. Since then, ALD’S has completed three European tours and a tour in the United States.',aboutText3:'The practice is open to galleries, cultural institutions, experimental presentations and collaborative projects, with each context developed in dialogue with the space.',aboutTag1:'Live performance',aboutTag2:'Listening',aboutTag3:'Audiovisual',aboutTag4:'Collaboration',
+        inviteIndex:'Booking & collaborations',inviteTitle:"BRING ALD'S <br><em>INTO YOUR SPACE.</em>",inviteText:'For performances, listening experiences, cultural presentations and artistic collaborations, get in touch.',contactEmailLabel:'Email',contactPhoneLabel:'Phone / WhatsApp — to be confirmed',presskitStatus:'PRESS KIT 2026 — IN PREPARATION',presskitNote:'The 2026 press kit, including updated technical and production information, is currently in preparation.',presskitEn:'Archival presskit / EN ↗',presskitPt:'Archival presskit / PT ↗',pressAria:'Archival press kits',contactContextsLabel:'Invitations & contexts',contextLive:'Live performances',contextListening:'Listening experiences',contextGallery:'Galleries & exhibitions',contextCulture:'Cultural institutions',contextCollab:'Artistic collaborations',contextOther:'Other project proposals',contactNote:'For other project proposals, write to the email above.',
+        footerText:'An artistic project by Alex Vinicius. Sound, live performance, listening experiences and audiovisual works.',footerExplore:'Explore',footerConnect:'Connect',footerListen:'Listen / Streaming',footerPhoneNote:'Phone / WhatsApp — to be confirmed',footerCredit:'The Beginning Of All This',backToTop:'Back to top ↑',
+        instagramAria:'ALD’S on Instagram',youtubeAria:'ALD’S on YouTube',
+        metaDescription:'ALD’S is an artistic project by Alex Vinicius exploring sound through live performance, listening experiences and audiovisual works.'
       },
       pt: {
-        'nav-live':'Ao vivo','nav-about':'Sobre','nav-music':'Música','nav-epk':'Booking / EPK','nav-book':'Contrate ALD’S',
-        'hero-kicker':'THE BEGINNING OF ALL THIS','hero-subtitle':'Projeto instrumental ao vivo de Alex Vinicius','hero-cta':'Contato para shows','hero-watch':'Conheça o show','scroll':'Role para explorar',
-        'about-label':'O projeto','about-aside':'Projeto instrumental solo do artista brasileiro Alex Vinicius.','about-headline':'Música moldada por <em>paisagens, memória</em> e pela experiência de estar presente.','about-copy':'ALD’S é o projeto instrumental solo do artista brasileiro Alex Vinicius. Combinando texturas atmosféricas, guitarras ambientes, elementos orquestrais e sintetizadores, o projeto cria paisagens sonoras que convidam à contemplação e à imersão. Antes de chegar às plataformas digitais, ALD’S ganhou vida no palco, em apresentações pelo Brasil e pela Europa.',
-        'stat-countries':'Países com apresentações*','stat-tours':'Turnês europeias · 2022–23','stat-album':'Álbum de estreia lançado','source-note':'*Informações de trajetória conforme o presskit fornecido pelo artista.',
-        'live-label':'No palco','live-heading':'A experiência<br><em>ao vivo.</em>','live-intro':'Uma apresentação instrumental em desenvolvimento, construída por meio de encontros ao vivo no Brasil e na Europa.','live-card-title':'Uma paisagem sonora feita para o palco.','live-card-copy':'ALD’S desenvolveu seu repertório em apresentações ao vivo antes do lançamento do primeiro álbum. Para consultas de contratação, informações técnicas e propostas de shows, entre em contato diretamente com a equipe.','live-card-link':'Conversar sobre um show','live-footnote':'Formação, duração e necessidades técnicas devem ser confirmadas com a equipe de booking para cada evento. O presskit fornecido inclui documentação técnica para consulta.',
-        'journey-label':'Na estrada','journey-heading':'Um projeto<br>em movimento.','journey-copy':'Entre 2022 e 2023, ALD’S realizou duas turnês europeias, com apresentações no Brasil e na Europa. A arte original da turnê documenta uma seleção de cidades visitadas naquele período.','journey-link':'Consultar sobre turnês',
-        'music-label':'Trabalhos selecionados','music-heading':'Música &amp; filmes.','music-side':'Discografia / imagem em movimento','album-copy':'O álbum de estreia de ALD’S. Um trabalho instrumental que reúne texturas atmosféricas, guitarras ambientes, elementos orquestrais e sintetizadores.','album-presskit':'Ver presskit','album-booking':'Booking e informações','watch-film':'Assistir ao vídeo',
-        'booking-label':'Para produtores e programadores','booking-heading':'Leve ALD’S<br>ao seu palco.','booking-intro':'Para festivais, shows, eventos culturais e consultas sobre turnês internacionais. Entre em contato com a equipe de booking para conversar sobre seu evento e solicitar os materiais necessários.','booking-contact-title':'Contratação de shows','booking-contact-copy':'Para propostas de shows, disponibilidade, documentação técnica e materiais de imprensa, entre em contato diretamente.','download-presskit':'Baixar presskit do artista (PDF)','rider-note':'O presskit fornecido contém uma lista de canais e um desenho de palco. Confirme se os documentos técnicos estão atualizados antes da produção.',
-        'form-title':'Conte sobre seu evento.','form-subtitle':'Solicitação de booking','label-name':'Seu nome *','label-org':'Organização','label-email':'E-mail profissional *','label-event':'Tipo de evento *','select-event':'Selecione o tipo de evento','label-date':'Data / período pretendido *','label-location':'Cidade e país *','label-venue':'Local / nome do evento','label-audience':'Público estimado','label-budget':'Faixa de orçamento (opcional)','label-message':'Informações adicionais','form-note':'Este formulário abre um e-mail preenchido no seu aplicativo de e-mail. Nenhuma informação é armazenada neste site.','form-submit':'Preparar e-mail de booking',
-        'footer-tagline':'Projeto instrumental ao vivo do artista brasileiro Alex Vinicius.','footer-explore':'Explore','footer-connect':'Contato','footer-presskit':'Presskit PDF ↗','footer-location':'Brasil · Contratações internacionais','footer-notice':'Conceito inicial do site. A biografia e as informações de trajetória têm como base o presskit fornecido. Confirme todas as informações comerciais e técnicas antes da publicação.'
+        navHome:'Início',navExperiences:'Experiências',navArchive:'Arquivo',navWorks:'Trabalhos',navAbout:'Sobre',navInvite:'Convidar / Contratar',bookButton:'Convidar ALD’S',menuOpen:'Abrir navegação',menuClose:'Fechar navegação',
+        heroKicker:'Projeto artístico de Alex Vinicius',heroStatement:'O som como espaço de <em>escuta, encontro e experiência.</em>',heroMeta1:'Performance ao vivo',heroMeta2:'Experiências de escuta',heroMeta3:'Trabalhos audiovisuais',exploreButton:'Explore o projeto',inviteButton:'Convide ALD’S',scrollLabel:'Continue explorando',
+        introIndex:'O projeto',introAside:'Um espaço entre som, imagem, lugar e atenção.',introTitle:'Uma prática moldada pelo som, <em>memória e presença.</em>',introText:'ALD’S é o projeto artístico do brasileiro Alex Vinicius. Entre música instrumental, performance ao vivo, experiências de escuta e trabalhos audiovisuais, o projeto investiga o som como forma de criar espaços de atenção, encontro e contemplação. Sua prática está aberta a diferentes contextos — palcos, galerias, instituições culturais e projetos colaborativos — com cada proposta desenvolvida em diálogo com o espaço e seu público.',introTag1:'Performance ao vivo',introTag2:'Experiências de escuta',introTag3:'Trabalhos audiovisuais',
+        experiencesIndex:'Formas de encontrar o trabalho',experiencesTitle:'Experiências',experiencesIntro:'ALD’S pode encontrar o público em diferentes contextos — de palcos de concerto a ambientes de escuta atenta e espaços culturais.',liveTitle:'Performances ao vivo',liveText:'Concertos, festivais, teatros e outras apresentações musicais ao vivo. O trabalho ao vivo reúne texturas atmosféricas, guitarras, teclados e outros elementos sonoros.',liveCta:'Converse sobre uma apresentação ↗',listeningTitle:'Experiências de escuta',listeningText:'Experiências centradas na escuta, na atenção e na imersão sonora. Os formatos são desenvolvidos em diálogo com cada espaço, sem um modelo fixo.',listeningCta:'Proponha uma experiência de escuta ↗',cultureTitle:'Arte e contextos culturais',cultureText:'Apresentações e colaborações em galerias, instituições culturais e espaços artísticos, conectando som, imagem, arquitetura e a experiência de um lugar.',cultureCta:'Proponha um contexto cultural ↗',experienceFootLeft:'Cada convite começa com uma conversa.',experienceFootLink:'Proponha uma experiência ↗',
+        archiveIndex:'Arquivo / trajetória do projeto',archiveTitle:'Um projeto em <em>movimento.</em>',archiveText:'ALD’S ganhou forma primeiro nos palcos, com apresentações no Brasil e na Europa antes de sua música chegar às plataformas digitais. Sua trajetória de circulação inclui três turnês europeias e uma turnê pelos Estados Unidos. Cidades, datas e locais estão disponíveis mediante solicitação.',archiveFact1:'Turnês europeias',archiveFact2:'Turnê nos Estados Unidos',archiveFact3:'Início do arquivo',archiveFact4:'Álbum de estreia',archiveNote:'Um histórico completo de turnês está disponível mediante solicitação. Detalhes são publicados apenas quando confirmados.',archiveCaption:'Arte de turnê / 2022',archiveSecondaryCaption:'Anúncio de turnê / 2022',
+        worksIndex:'Trabalhos selecionados',worksTitle:'Trabalhos',worksIntro:'Música, imagens em movimento e colaborações formam um arquivo em evolução ao redor do projeto.',albumYear:'ÁLBUM / 2025',albumText:'O álbum de estreia reúne composições instrumentais construídas a partir de piano, guitarras, sintetizadores e elementos orquestrais. Concebido como uma jornada contínua de escuta, o disco convida o ouvinte a experimentar a obra como um todo.',listenLabel:'Ouça',streamAria:'Ouça ALD’S nas plataformas de streaming',videosTitle:'Vídeos selecionados',videosIntro:'Videoclipes oficiais e registros ao vivo do canal de ALD’S no YouTube.',videoIndex:'Vídeo',lostSoulMeta:'Videoclipe oficial / com Matt Abeler',lostSoulAria:'Assistir a LOST SOUL no YouTube',overFearMeta:'Videoclipe oficial',overFearAria:'Assistir a 3060 [OVER FEAR] no YouTube',ninhoMeta:'Videoclipe oficial / 2025',ninhoAria:'Assistir a NINHO no YouTube',salMeta:'Visualizer oficial / 2025',salAria:'Assistir a SAL no YouTube',watchVideo:'Assistir no YouTube',watchVisualizer:'Assistir no YouTube',jackTitle:'Ao vivo no Jack Daniel’s Art Sessions',jackIndex:'Documentação ao vivo',jackMeta:'Performance completa · 22:11 · 4K',jackText:'A performance completa de ALD’S no Jack Daniel’s Art Sessions, filmada em 4K. Um registro ao vivo de longa duração para produtores, festivais e programadores culturais.',jackCta:'Assistir à performance completa ↗',jackAria:'Assistir ao vivo no Jack Daniel’s Art Sessions — performance completa no YouTube',youtubeCta:"PARA ASSISTIR A TODOS OS VÍDEOS, ACESSE O YOUTUBE DO ALD'S ↗",movingImageTitle:'Arquivo ao vivo',movingImageIntro:'Dois breves fragmentos do arquivo ao vivo.',movingImageNoteLabel:'Nota de arquivo',movingImageNote:'Registros adicionais de performance e material de arquivo podem ser solicitados diretamente.',requestArchive:'Solicitar o arquivo ↗',videoFragment1:'Fragmento ao vivo I',videoFragment2:'Fragmento ao vivo II',videoMeta:'Imagem em movimento / arquivo ALD’S',
+        aboutIndex:'O artista',aboutTitle:'Alex <br><em>Vinicius.</em>',aboutText1:'ALD’S é o projeto artístico do brasileiro Alex Vinicius. Combinando texturas atmosféricas, guitarras ambientais, elementos orquestrais e sintetizadores, o trabalho transita entre composição, performance e a criação de ambientes de escuta atenta.',aboutText2:'O projeto começou nos palcos em 2022 e se desenvolveu por meio de apresentações no Brasil e na Europa. Seu primeiro álbum, The Beginning Of All This, foi lançado em 2025. Desde então, ALD’S realizou três turnês europeias e uma turnê pelos Estados Unidos.',aboutText3:'A prática está aberta a galerias, instituições culturais, apresentações experimentais e projetos colaborativos, com cada contexto desenvolvido em diálogo com o espaço.',aboutTag1:'Performance ao vivo',aboutTag2:'Escuta',aboutTag3:'Audiovisual',aboutTag4:'Colaboração',
+        inviteIndex:'Contratação e colaborações',inviteTitle:"LEVE ALD'S <br><em>PARA O SEU ESPAÇO.</em>",inviteText:'Para performances, experiências de escuta, apresentações culturais e colaborações artísticas, entre em contato.',contactEmailLabel:'E-mail',contactPhoneLabel:'Telefone / WhatsApp — a confirmar',presskitStatus:'PRESS KIT 2026 — EM PREPARAÇÃO',presskitNote:'O press kit 2026, incluindo informações técnicas e de produção atualizadas, está em preparação.',presskitEn:'Presskit arquivístico / EN ↗',presskitPt:'Presskit arquivístico / PT ↗',pressAria:'Presskits arquivísticos',contactContextsLabel:'Convites e contextos',contextLive:'Performances ao vivo',contextListening:'Experiências de escuta',contextGallery:'Galerias e exposições',contextCulture:'Instituições culturais',contextCollab:'Colaborações artísticas',contextOther:'Outras propostas de projeto',contactNote:'Para outras propostas de projeto, escreva para o e-mail acima.',
+        footerText:'Projeto artístico de Alex Vinicius. Som, performance ao vivo, experiências de escuta e trabalhos audiovisuais.',footerExplore:'Explore',footerConnect:'Contato',footerListen:'Ouvir / Streaming',footerPhoneNote:'Telefone / WhatsApp — a confirmar',footerCredit:'The Beginning Of All This',backToTop:'Voltar ao topo ↑',
+        instagramAria:'ALD’S no Instagram',youtubeAria:'ALD’S no YouTube',
+        metaDescription:'ALD’S é um projeto artístico de Alex Vinicius que explora o som por meio de performances ao vivo, experiências de escuta e trabalhos audiovisuais.'
       }
     };
 
-    const langButtons = document.querySelectorAll('[data-lang]');
+    let currentLang = 'en';
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const header = document.querySelector('.header');
+
     function setLanguage(lang) {
-      const dict = translations[lang] || translations.en;
+      currentLang = lang;
       document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
       document.querySelectorAll('[data-i18n]').forEach(el => {
-        const value = dict[el.dataset.i18n];
+        const value = translations[lang][el.dataset.i18n];
         if (value !== undefined) el.innerHTML = value;
       });
-      document.querySelectorAll('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const value = dict[el.dataset.i18nPlaceholder]; if (value) el.placeholder = value;
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const value = translations[lang][el.dataset.i18nAria];
+        if (value !== undefined) el.setAttribute('aria-label', value);
       });
-      document.querySelectorAll('#event-type option').forEach(opt => {
-        if (opt.value === '') opt.textContent = dict['select-event'];
-        else if (lang === 'pt') {
-          const map = {'Festival':'Festival','Concert / venue':'Show / casa de espetáculos','Cultural event':'Evento cultural','Private event':'Evento privado','Other':'Outro'};
-          opt.textContent = map[opt.value] || opt.value;
-        } else opt.textContent = opt.value;
-      });
-      document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closeMenu, { once: true }));
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
+      const isOpen = navLinks.classList.contains('open');
+      menuToggle.setAttribute('aria-label', isOpen ? translations[lang].menuClose : translations[lang].menuOpen);
+      document.title = lang === 'pt' ? 'ALD’S — Alex Vinicius | Som, Arte e Experiências de Escuta' : 'ALD’S — Alex Vinicius | Sound, Art & Listening Experiences';
+      const description = document.querySelector('meta[name="description"]');
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      if (description) description.content = translations[lang].metaDescription;
+      if (ogDescription) ogDescription.content = translations[lang].metaDescription;
     }
-    langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
 
-    const menuToggle = document.getElementById('menu-toggle');
-    const nav = document.getElementById('main-nav');
-    function closeMenu() { nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
-    menuToggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      header.classList.toggle('menu-open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? translations[currentLang].menuClose : translations[currentLang].menuOpen);
+    }
+
+    menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenu(false);
+        menuToggle.focus();
+      }
     });
+    document.addEventListener('click', event => {
+      if (navLinks.classList.contains('open') && !event.target.closest('.nav')) setMenu(false);
+    });
+    const desktopQuery = window.matchMedia('(min-width: 701px)');
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', event => { if (event.matches) setMenu(false); });
+
+    const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 24);
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    syncHeader();
+
+    // Prefer artist-supplied originals; use the previous presskit image only as a temporary fallback.
+    document.querySelectorAll('img[data-fallback]').forEach(img => {
+      img.addEventListener('error', () => {
+        if (!img.dataset.fallbackUsed) { img.dataset.fallbackUsed = 'true'; img.src = img.dataset.fallback; }
+        else { img.closest('.media')?.classList.add('empty'); img.remove(); }
+      });
+    });
+    document.querySelectorAll('.media img:not([data-fallback])').forEach(img => {
+      const clearFallback = () => { if (img.id === 'albumArtwork') img.parentElement.querySelector('.album-fallback')?.remove(); };
+      if (img.complete && img.naturalWidth > 0) clearFallback();
+      img.addEventListener('load', clearFallback);
+      img.addEventListener('error', () => {
+        if (img.id !== 'albumArtwork') img.closest('.media')?.classList.add('empty');
+        img.remove();
+      });
+    });
+
+    const revealAll = () => document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), { threshold: .08, rootMargin: '0px 0px 8% 0px' });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      // Safety net: content must never remain hidden if observation is delayed or interrupted.
+      window.addEventListener('load', () => window.setTimeout(revealAll, 2200), { once: true });
+      window.setTimeout(revealAll, 5000);
+    } else {
+      revealAll();
+    }
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const form = document.getElementById('booking-form');
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const lang = document.documentElement.lang === 'pt-BR' ? 'pt' : 'en';
-      const labels = lang === 'pt'
-        ? ['Nome','Organização','E-mail','Tipo de evento','Data / período','Cidade e país','Local / evento','Público estimado','Orçamento','Informações adicionais']
-        : ['Name','Organization','Email','Event type','Proposed date / period','City & country','Venue / event','Estimated audience','Budget range','Additional information'];
-      const values = ['name','organization','email','eventType','date','location','venue','audience','budget','message'].map(k => data.get(k) || '—');
-      const body = labels.map((label,i) => `${label}: ${values[i]}`).join('\n');
-      const subject = lang === 'pt' ? 'Consulta de contratação — ALD’S' : 'Booking enquiry — ALD’S';
-      window.location.href = `mailto:alds.shows@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    setLanguage('en');
+    setLanguage(currentLang);
   </script>
 </body>
 </html>

@@ -1,0 +1,146 @@
+# ALD’S V3.1 — Asset map
+
+Updated for the V3.1 refinement. Original photographs are kept in `assets/images/` with their supplied filenames, including spaces and parentheses. The website references those originals directly using URL-encoded paths (for example `ALDS%20LIVE%20(14).jpeg`). No original photograph was renamed or deleted.
+
+**Legend:** Implemented = used by the current page. Fallback = retained as a temporary replacement if an original fails to load. Available = present but not currently used. Hold = intentionally not used pending confirmation. Missing = not supplied yet.
+
+## Implemented photographs
+
+| Actual filename | Intended section | Recommended usage | Status |
+|---|---|---|---|
+| `ALDS LIVE (14).jpeg` | Home hero | Full-bleed hero; green backlight silhouette, 1280×853 | Implemented |
+| `ALDS LIVE (7).jpeg` | Experiences / Live performances | Wide stage image; blue and amber lights, full band, 1280×853 | Implemented |
+| `ALDS LIVE (5).jpeg` | Experiences / Listening experiences | Intimate room with audience seated around the performance, 1280×720 | Implemented |
+| `ALDS LIVE (16).jpeg` | Experiences / Art & cultural contexts | Gallery-like space with plants, screen and warm light, portrait 853×1280 | Implemented |
+| `ALDS PROMO.jpeg` | About | Alex Vinicius portrait with hat and patterned jacket, 1600×1066; displayed at natural 3:2 proportion | Implemented |
+| `tour-map-2022.webp` | Archive | 2022 tour poster with map and city list, 1440×1654 | Implemented |
+| `tour-editorial.webp` | Archive | 2022 tour announcement with dates and cities, 2048×2048 | Implemented |
+| `presskit-cover.webp` | Works / album | Warm paper artwork with “The Beginning Of All This / ALD’S”, 2048×1134 | Implemented as temporary album artwork; official cover pending |
+| `lost-soul-thumbnail.jpg` | Works / LOST SOUL | Official YouTube thumbnail, 1280×720 | Implemented |
+| `3060-thumbnail.jpg` | Works / 3060 [OVER FEAR] | Official YouTube thumbnail, 1280×720 | Implemented |
+| `ninho-thumbnail.jpg` | Works / NINHO | Official video still, 1280×720 | Implemented |
+| `sal-thumbnail.jpg` | Works / SAL | Official visualizer still, 1280×720 | Implemented |
+| `jack-session.webp` | Works / Live at Jack Daniel’s Art Sessions | Still used for the full-performance feature | Implemented |
+| `alds-vid-01-still.jpg` | Works / Live archive | Poster frame extracted from `alds-vid-01.mp4` (480×848) | Implemented; new derivative |
+| `alds-vid-02-still.jpg` | Works / Live archive | Poster frame extracted from `alds-vid-02.mp4` (720×1280) | Implemented; new derivative |
+
+## Live photography inventory
+
+The full `ALDS LIVE (1)`–`(23)` sequence is present as JPEG. The four images used in V3 are marked Implemented. The others are available for a future archive/gallery expansion and were not forced into the current composition.
+
+| Actual filename | Orientation / notes | Recommended usage | Status |
+|---|---|---|---|
+| `ALDS LIVE (1).jpeg` | Landscape 1600×1066; green-lit room, audience | Alternative listening / cultural context image | Available |
+| `ALDS LIVE (2).jpeg` | Landscape 1280×854; audience and venue interior | Archive / audience atmosphere | Available |
+| `ALDS LIVE (3).jpeg` | Portrait 960×1280; outdoor stage at dusk | Archive / touring atmosphere | Available |
+| `ALDS LIVE (4).jpeg` | Landscape 1280×853; outdoor tent performance | Live performance alternative | Available |
+| `ALDS LIVE (5).jpeg` | Landscape 1280×720; intimate room with audience | Listening experiences | Implemented |
+| `ALDS LIVE (6).jpeg` | Portrait 853×1280; black-and-white stage portrait | Press / editorial portrait alternative | Available |
+| `ALDS LIVE (7).jpeg` | Landscape 1280×853; full band under blue/amber lights | Live performances | Implemented |
+| `ALDS LIVE (8).jpeg` | Landscape 1280×853; dramatic stage beams | Archive / live atmosphere | Available |
+| `ALDS LIVE (9).jpeg` | Landscape 1280×853; blue/pink stage, guitarist | Live performance alternative | Available |
+| `ALDS LIVE (10).jpeg` | Landscape 1280×853; keyboard and vocal, warm haze | Press / live alternative | Available |
+| `ALDS LIVE (11).jpeg` | Landscape 1280×853; full band, blue and pink | Live performance alternative | Available |
+| `ALDS LIVE (12).jpeg` | Landscape 1280×853; audience and band | Archive / audience atmosphere | Available |
+| `ALDS LIVE (13).jpeg` | Portrait 853×1280; narrow beam of light | Editorial / poster alternative | Available |
+| `ALDS LIVE (14).jpeg` | Landscape 1280×853; green backlight silhouette | Home hero | Implemented |
+| `ALDS LIVE (15).jpeg` | Portrait 853×1280; outdoor portrait with guitar | About alternative | Available |
+| `ALDS LIVE (16).jpeg` | Portrait 853×1280; gallery-like space with plants | Art & cultural contexts | Implemented |
+| `ALDS LIVE (17).jpeg` | Portrait 853×1280; small stage, full band | Archive / live alternative | Available |
+| `ALDS LIVE (18).jpeg` | Landscape 1080×720; warm silhouette | Editorial / hero alternative | Available |
+| `ALDS LIVE (19).jpeg` | Landscape 1080×718; pink-lit guitarist | Live performance alternative | Available |
+| `ALDS LIVE (20).jpeg` | Landscape 1280×853; audience in a warm venue | Archive / audience atmosphere | Available |
+| `ALDS LIVE (21).jpeg` | Landscape 1080×720; guitarist in a small venue | Live performance alternative | Available |
+| `ALDS LIVE (22).jpeg` | Landscape 1170×812; warm keyboard and vocal | Press / live alternative | Available |
+| `ALDS LIVE (23).jpeg` | Landscape 1600×1066; full stage with light beams | Archive / live alternative | Available |
+
+High-resolution TIF masters are also present: `ALDS LIVE (1).tif`, `ALDS LIVE (2).tif`, `ALDS LIVE (3).tif`. They are 60–71 MB each and are not web-ready; use the JPEG versions on the site. Keep the TIFs as archive masters.
+
+## Artist and TUYO materials
+
+| Actual filename | Intended section | Recommended usage | Status |
+|---|---|---|---|
+| `ALDS PROMO.jpeg` | About | Primary artist portrait | Implemented |
+| `ALDS TUYO.jpeg` | Not used | Group photograph in front of a window; relationship to ALD’S not confirmed | Hold |
+| `ALDS TUYO COMP.jpeg` | Not used | Composite of three polaroid-style images; relationship to ALD’S not confirmed | Hold |
+| `ALDS TUYO (1).tif` | Not used | High-resolution TIF master; relationship to ALD’S not confirmed | Hold |
+| `ALDS TUYO (2).tif` | Not used | High-resolution TIF master; relationship to ALD’S not confirmed | Hold |
+| `ALDS TUYO (3).tif` | Not used | High-resolution TIF master; relationship to ALD’S not confirmed | Hold |
+
+Do not publish the TUYO materials until Alex confirms whether they belong to ALD’S and how they should be credited.
+
+## Archival and graphic assets
+
+| Actual filename | Intended section | Recommended usage | Status |
+|---|---|---|---|
+| `tour-map-2022.webp` | Archive | Primary 2022 tour artwork | Implemented |
+| `tour-editorial.webp` | Archive | Secondary 2022 tour announcement | Implemented |
+| `presskit-cover.webp` | Works / album | Current album artwork placeholder | Implemented |
+| `stage-plot-page.webp` | Not currently used | Stage plot scan; historical, not a current 2026 technical document | Hold |
+| `technical-rider-page.webp` | Not currently used | Technical rider scan; historical, not a current 2026 technical document | Hold |
+| `live-portrait.webp` | About / press | Previous portrait alternative | Available |
+| `ninho-thumbnail.webp` | Works / NINHO | Smaller previous thumbnail | Available; superseded by the JPG |
+
+## Fallback images from previous versions
+
+These files remain in the folder so the page has a graceful fallback if an original photograph is unavailable. They are not the primary V3 imagery.
+
+| Actual filename | Used as fallback for | Status |
+|---|---|---|
+| `hero-stage.webp` | Home hero | Fallback |
+| `live-blue-stage.webp` | Live performances | Fallback |
+| `live-keyboard.webp` | Listening experiences | Fallback |
+| `stage-outdoor.webp` | Art & cultural contexts | Fallback |
+| `portrait-mirror.webp` | About portrait | Fallback |
+| `alds-live-05.jpg`, `alds-live-07.jpg`, `alds-live-14.jpg`, `alds-live-20.jpg`, `alds-promo.jpg` | Normalized V2 derivatives of the originals | Superseded; retained, not referenced |
+
+## YouTube video catalog
+
+All five public videos on the official ALD’S channel are represented in Works. Links open on YouTube in a new tab; no embedded players are loaded on the page.
+
+| # | Title | URL | Presentation |
+|---|---|---|---|
+| 01 | LOST SOUL | `https://youtu.be/12SLotM4Vyw` | Video card; collaboration with Matt Abeler |
+| 02 | 3060 [OVER FEAR] | `https://youtu.be/Iwpc2Ba0JNc` | Video card |
+| 03 | NINHO | `https://youtu.be/LhNLg85rQE8` | Video card |
+| 04 | SAL | `https://youtu.be/u9Tv40Ne8s4` | Video card |
+| 05 | LIVE AT JACK DANIEL’S ART SESSIONS | `https://youtu.be/3JVsw4ewyYk` | Distinct live documentation feature; full performance, 22:11, 4K |
+
+Channel CTA: `https://www.youtube.com/@aldsisreal/`.
+
+## Local archive video
+
+| Actual filename | Section | Inspection | Status |
+|---|---|---|---|
+| `alds-vid-01.mp4` | Works / Live archive | 480×848 vertical, 18.2 s, 24 fps; live performance with projection in a gallery-like space | Implemented as “Live fragment I” with native controls |
+| `alds-vid-02.mp4` | Works / Live archive | 1080×1920 vertical, 24.1 s, 30 fps; blue-lit live performance with ALD’S title | Implemented as “Live fragment II” with native controls |
+
+The videos are played on demand only; there is no autoplay. Poster frames are stored as `alds-vid-01-still.jpg` and `alds-vid-02-still.jpg`.
+
+## Documents
+
+| Actual filename | Section | Recommended usage | Status |
+|---|---|---|---|
+| `PRESSKIT EN.pdf` | Contact / press kit | English presskit, linked only as an archival version | Implemented as archival |
+| `PRESSKIT PT.pdf` | Contact / press kit | Portuguese presskit, linked only as an archival version | Implemented as archival |
+| `alds-presskit-en.pdf` | — | Duplicate of `PRESSKIT EN.pdf` | Retained; not referenced |
+| `ALDS-PRESSKIT-2026-EN.pdf` | Contact / press kit | Future complete 2026 English press kit | Missing; not linked yet |
+| `ALDS-PRESSKIT-2026-PT.pdf` | Contact / press kit | Future complete 2026 Portuguese press kit | Missing; not linked yet |
+
+The page shows “PRESS KIT 2026 — IN PREPARATION” until these files are supplied. The old PDFs are explicitly labelled archival and are not presented as current technical documents.
+
+## Missing or awaiting confirmation
+
+- Official square album artwork. `presskit-cover.webp` is used as an elegant temporary artwork; replace it when the official cover is supplied.
+- Direct Apple Music and Spotify release URLs. The site currently opens platform search pages.
+- The complete 2026 English and Portuguese press kits. The existing PDFs are linked as archival documents, not as the latest technical package.
+- A confirmed phone / WhatsApp number. The site displays `+55 (11) 9XXXX-XXXX` as plain text, clearly marked as unconfirmed.
+- Confirmed tour dates, cities and venues for the three European tours and the US tour. The site deliberately publishes only the number of tours and the 2022 archive reference.
+- Confirmation of the TUYO materials and their relationship to ALD’S.
+- Final photography credits and permissions.
+
+## Filename notes
+
+- The artist-supplied originals use spaces and parentheses. They are referenced with `%20` for spaces; parentheses are valid in URLs.
+- The V2 normalized filenames (`alds-live-05.jpg`, etc.) are not the source of truth in V3. The originals take priority.
+- `alds-vid-01-still.jpg` and `alds-vid-02-still.jpg` are new derivatives created from the supplied videos for use as poster frames. The videos themselves were not altered.

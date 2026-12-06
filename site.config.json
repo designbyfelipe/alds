@@ -1,0 +1,26 @@
+{
+  "productionUrl": "https://designbyfelipe.github.io/alds/",
+  "origin": "https://designbyfelipe.github.io",
+  "basePath": "/alds/",
+  "host": "GitHub Pages project site",
+  "customDomain": null,
+  "defaultLanguage": "en",
+  "languages": {
+    "en": {
+      "url": "https://designbyfelipe.github.io/alds/",
+      "path": "/alds/",
+      "htmlLang": "en",
+      "ogLocale": "en_US"
+    },
+    "pt-BR": {
+      "url": "https://designbyfelipe.github.io/alds/pt/",
+      "path": "/alds/pt/",
+      "htmlLang": "pt-BR",
+      "ogLocale": "pt_BR"
+    }
+  },
+  "socialImage": "https://designbyfelipe.github.io/alds/assets/images/social/alds-social-1200x630.jpg",
+  "confirmed": true,
+  "confirmation": "The GitHub Pages project URL returned HTTP 200 and matches the repository remote. A custom domain is not configured. If one is added, update productionUrl/basePath here and regenerate absolute URLs.",
+  "confirmedAt": "2026-11-22"
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://designbyfelipe.github.io/alds/sitemap.xml

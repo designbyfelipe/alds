@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#121a1d">
+  <title>404 — Page not found | ALD’S</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121a1d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23e9e4d8' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { --paper: #e9e4d8; --night: #121a1d; --clay: #c38c64; --muted: rgba(233,228,216,.68); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+      padding: clamp(24px, 5vw, 64px);
+      background: var(--night);
+      color: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+    .top { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(233,228,216,.22); padding-bottom: 20px; }
+    .brand { font: 400 28px/1 'Arial Narrow', Arial, sans-serif; letter-spacing: .14em; text-decoration: none; }
+    .kicker, .label { color: var(--clay); font: 500 10px/1.6 'Courier New', monospace; letter-spacing: .16em; text-transform: uppercase; }
+    main { width: min(100%, 900px); margin-block: auto; }
+    h1 { margin: 18px 0 22px; font: 400 clamp(64px, 15vw, 190px)/.82 Georgia, 'Times New Roman', serif; letter-spacing: -.06em; }
+    h1 span { display: block; margin-top: 22px; font: 400 clamp(28px, 4.6vw, 52px)/1.02 Georgia, serif; letter-spacing: -.03em; }
+    p { max-width: 560px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    p + p { margin-top: 12px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 36px; }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      border-bottom: 1px solid rgba(195,140,100,.6);
+      color: var(--clay);
+      font: 500 11px/1.4 'Courier New', monospace;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .links a:hover { color: var(--paper); border-color: var(--paper); }
+    footer { color: rgba(233,228,216,.55); font: 400 10px/1.6 'Courier New', monospace; letter-spacing: .1em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="brand" href="/alds/" aria-label="ALD’S home">ALD’S</a>
+    <span class="kicker">The Beginning Of All This</span>
+  </div>
+
+  <main>
+    <span class="label">Error / Erro</span>
+    <h1>404<span>Page not found.</span><span lang="pt-BR">Página não encontrada.</span></h1>
+    <p>The page you requested does not exist or has moved. Return to the ALD’S homepage to continue exploring the project.</p>
+    <p lang="pt-BR">A página solicitada não existe ou foi movida. Volte à página inicial do ALD’S para continuar explorando o projeto.</p>
+    <div class="links">
+      <a href="/alds/">Home / Início</a>
+      <a href="/alds/pt/" hreflang="pt-BR" lang="pt-BR">Versão em português</a>
+      <a href="mailto:alds.shows@gmail.com">alds.shows@gmail.com</a>
+    </div>
+  </main>
+
+  <footer>ALD’S / Alex Vinicius</footer>
+</body>
+</html>

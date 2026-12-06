@@ -1,6 +1,8 @@
 # ALD’S V3.1 — Asset map
 
-Updated for the V3.1 refinement. Original photographs are kept in `assets/images/` with their supplied filenames, including spaces and parentheses. The website references those originals directly using URL-encoded paths (for example `ALDS%20LIVE%20(14).jpeg`). No original photograph was renamed or deleted.
+Updated for Technical Optimization V1. Original photographs remain untouched in `assets/images/` with their supplied filenames, including spaces and parentheses. No original photograph was renamed or deleted.
+
+The live pages no longer reference those originals directly. Every content image is served from `assets/images/optimized/` through `<picture>` with AVIF, WebP and JPEG derivatives, responsive `srcset` and fixed intrinsic dimensions. Video posters are served from the same folder as optimized JPEG/WebP. The 1200 × 630 social card lives in `assets/images/social/`. The tables below still describe the originals and their intended roles; the derivative filenames mirror the original basename, for example `ALDS LIVE (14).jpeg` → `alds-live-14-hero-{640,960,1280}.{avif,webp,jpg}`. Regenerate with `python scripts/optimize-images.py`; mappings are defined in that script.
 
 **Legend:** Implemented = used by the current page. Fallback = retained as a temporary replacement if an original fails to load. Available = present but not currently used. Hold = intentionally not used pending confirmation. Missing = not supplied yet.
 
@@ -81,17 +83,17 @@ Do not publish the TUYO materials until Alex confirms whether they belong to ALD
 | `live-portrait.webp` | About / press | Previous portrait alternative | Available |
 | `ninho-thumbnail.webp` | Works / NINHO | Smaller previous thumbnail | Available; superseded by the JPG |
 
-## Fallback images from previous versions
+## Previous-version images retained but not referenced
 
-These files remain in the folder so the page has a graceful fallback if an original photograph is unavailable. They are not the primary V3 imagery.
+These files stay in the folder as archive material. The current pages do not reference them and there is no runtime image fallback: each content image is served from `assets/images/optimized/` with its own AVIF/WebP/JPEG chain, so a missing source is caught during the static asset audit rather than swapped at runtime.
 
-| Actual filename | Used as fallback for | Status |
+| Actual filename | Former role | Status |
 |---|---|---|
-| `hero-stage.webp` | Home hero | Fallback |
-| `live-blue-stage.webp` | Live performances | Fallback |
-| `live-keyboard.webp` | Listening experiences | Fallback |
-| `stage-outdoor.webp` | Art & cultural contexts | Fallback |
-| `portrait-mirror.webp` | About portrait | Fallback |
+| `hero-stage.webp` | Home hero | Retained; not referenced |
+| `live-blue-stage.webp` | Live performances | Retained; not referenced |
+| `live-keyboard.webp` | Listening experiences | Retained; not referenced |
+| `stage-outdoor.webp` | Art & cultural contexts | Retained; not referenced |
+| `portrait-mirror.webp` | About portrait | Retained; not referenced |
 | `alds-live-05.jpg`, `alds-live-07.jpg`, `alds-live-14.jpg`, `alds-live-20.jpg`, `alds-promo.jpg` | Normalized V2 derivatives of the originals | Superseded; retained, not referenced |
 
 ## YouTube video catalog
@@ -115,7 +117,7 @@ Channel CTA: `https://www.youtube.com/@aldsisreal/`.
 | `alds-vid-01.mp4` | Works / Live archive | 480×848 vertical, 18.2 s, 24 fps; live performance with projection in a gallery-like space | Implemented as “Live fragment I” with native controls |
 | `alds-vid-02.mp4` | Works / Live archive | 1080×1920 vertical, 24.1 s, 30 fps; blue-lit live performance with ALD’S title | Implemented as “Live fragment II” with native controls |
 
-The videos are played on demand only; there is no autoplay. Poster frames are stored as `alds-vid-01-still.jpg` and `alds-vid-02-still.jpg`.
+The videos are played on demand only; there is no autoplay. Original poster frames are `alds-vid-01-still.jpg` and `alds-vid-02-still.jpg`; the pages serve optimized poster derivatives (`alds-live-fragment-01-poster-*.webp/.jpg`).
 
 ## Documents
 
@@ -141,6 +143,7 @@ The page shows “PRESS KIT 2026 — IN PREPARATION” until these files are sup
 
 ## Filename notes
 
-- The artist-supplied originals use spaces and parentheses. They are referenced with `%20` for spaces; parentheses are valid in URLs.
+- The artist-supplied originals use spaces and parentheses. They are kept unchanged as archive masters; the served files are slugged derivatives in `assets/images/optimized/` (for example `alds-live-14-hero-1280.avif`), so public URLs contain no spaces.
 - The V2 normalized filenames (`alds-live-05.jpg`, etc.) are not the source of truth in V3. The originals take priority.
 - `alds-vid-01-still.jpg` and `alds-vid-02-still.jpg` are new derivatives created from the supplied videos for use as poster frames. The videos themselves were not altered.
+- `assets/images/social/alds-social-1200x630.jpg` and `.webp` are the Open Graph / Twitter card crop, derived from `ALDS LIVE (14).jpeg`.

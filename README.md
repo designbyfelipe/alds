@@ -2,6 +2,320 @@
 
 Bilingual, responsive, static website for ALD’S / Alex Vinicius.
 
+- English: `/`
+- Brazilian Portuguese: `/pt/`
+
+The V3.1 visual identity is preserved. Technical Optimization V1 added independent language URLs, search metadata, responsive images, accessible navigation and a documented deployment workflow without redesigning the site.
+
+---
+
+## Technical Optimization V1
+
+Implemented:
+
+- Static English page at `/` and static Portuguese page at `/pt/`.
+- Correct `lang`, unique titles and descriptions, self-referencing canonicals and reciprocal `hreflang` (`en`, `pt-BR`, `x-default`).
+- Complete Open Graph and Twitter/X large-card metadata with a real 1200 × 630 social image.
+- Valid `WebSite` and `Person` JSON-LD, limited to verified facts and the confirmed Instagram/YouTube profiles.
+- `sitemap.xml`, `robots.txt` and a branded bilingual `404.html` for the GitHub Pages project base path.
+- AVIF/WebP/JPEG responsive derivatives for every used image, with `srcset`, `sizes`, explicit dimensions, hero preload and lazy loading below the fold.
+- Local videos keep native controls and use `preload="none"` with optimized posters.
+- All five YouTube works and the Jack Daniel’s full performance remain outbound links; there are no iframes and no autoplay.
+- Shared `assets/css/styles.css` and `assets/js/site.js`, cacheable across both language pages.
+- Contrast, target-size, language-control, alt-text and accessible-name fixes.
+- Lighthouse lab results: mobile 99 performance / 100 accessibility / 100 best practices / 100 SEO; desktop 100 in all four categories. See `SEO-CHECKLIST.md` for the full table and caveats.
+
+The work is **not committed and not deployed**. Review before publishing.
+
+---
+
+## Run locally
+
+A local server is recommended. It keeps the `/pt/` route, relative asset paths and language switching behaving like the deployed site.
+
+```bash
+python -m http.server 8000
+```
+
+Open:
+
+- `http://localhost:8000/` — English
+- `http://localhost:8000/pt/` — Portuguese
+- `http://localhost:8000/404.html` — error-page preview
+
+The 404 preview links use the confirmed production base path `/alds/`, so they intentionally point at the live GitHub Pages location rather than the local server.
+
+Opening `index.html` directly with `file://` works for the English page, but the language link to `pt/` and the return link `../` are designed for a web server, not a directory listing. Use the local server for language and navigation testing.
+
+No framework, package manager or dependency install is required simply to view the committed site. `pt/index.html` is already generated.
+
+---
+
+## Build the Portuguese page
+
+The Portuguese page is generated from the English page plus the translation catalogue:
+
+```bash
+node scripts/build-pt.mjs
+```
+
+Source files:
+
+- `index.html` — English markup and the structural source.
+- `scripts/translations.json` — 120 EN/PT visible-copy keys.
+- `scripts/build-pt.mjs` — generates `pt/index.html`, localises metadata, JSON-LD, alt text and the language selector.
+
+Workflow:
+
+1. Edit English copy in `index.html`.
+2. Edit or add Portuguese strings in `scripts/translations.json`.
+3. Run `node scripts/build-pt.mjs`.
+4. Review `pt/index.html`.
+
+`pt/index.html` is generated output. Do not treat manual edits there as permanent; they will be overwritten.
+
+---
+
+## Image workflow
+
+Originals remain untouched in `assets/images/`. Derivatives are written to `assets/images/optimized/`, and the social card to `assets/images/social/`.
+
+Requirements:
+
+```bash
+python -m pip install Pillow pillow-avif-plugin
+```
+
+Generate derivatives:
+
+```bash
+python scripts/optimize-images.py
+```
+
+The script creates AVIF, WebP and JPEG variants at the widths used by the layout, plus optimized posters and the 1200 × 630 social image. If the AVIF plugin is unavailable, it skips AVIF and still writes WebP/JPEG.
+
+Markup rules:
+
+- Use `<picture>` with AVIF first, WebP second and JPEG as the `<img>` fallback.
+- Keep `srcset` and `sizes` aligned with the real layout widths.
+- Always set intrinsic `width` and `height`.
+- The hero image is preloaded and uses `fetchpriority="high"`.
+- Images below the fold use `loading="lazy" decoding="async"`.
+- Preserve the existing artistic crops and aspect ratios.
+- Update both the English markup and the PT generator inputs, then rebuild `/pt/`.
+
+When replacing or adding an image:
+
+1. Add the original to `assets/images/`.
+2. Add its output name and widths to `scripts/optimize-images.py`.
+3. Run the script.
+4. Update the `<picture>` markup and dimensions.
+5. Run `node scripts/build-pt.mjs`.
+6. Re-check both routes for layout shift and broken `srcset` entries.
+
+---
+
+## Structure
+
+```text
+alds-website/
+├── index.html                      English page
+├── pt/
+│   └── index.html                  Generated Portuguese page
+├── 404.html                        Branded bilingual error page
+├── site.config.json                Confirmed production URL and language record
+├── sitemap.xml
+├── robots.txt
+├── assets/
+│   ├── css/
+│   │   └── styles.css              Shared styles
+│   ├── js/
+│   │   └── site.js                 Navigation, reveal, language hash, fallbacks
+│   ├── images/
+│   │   ├── ...                     Originals, untouched
+│   │   ├── optimized/              AVIF/WebP/JPEG derivatives
+│   │   └── social/                 1200 × 630 social card
+│   ├── video/                      Two local MP4 archive fragments
+│   └── documents/                  Archival press kits
+├── scripts/
+│   ├── build-pt.mjs
+│   ├── translations.json
+│   └── optimize-images.py
+├── TECHNICAL-AUDIT.md
+├── SEO-CHECKLIST.md
+├── ASSET-MAP.md
+└── README.md
+```
+
+---
+
+## URL and domain configuration
+
+The site is currently configured for the confirmed GitHub Pages project URL:
+
+```text
+https://designbyfelipe.github.io/alds/
+```
+
+`site.config.json` records the production URL, origin, base path (`/alds/`), languages and social-image URL. Because this is a static site, absolute URLs also appear in the files that search engines and social platforms read directly:
+
+- `index.html` — canonical, `hreflang`, sitemap link, Open Graph/Twitter image URLs, JSON-LD `@id`/`url`.
+- `scripts/build-pt.mjs` — the `SITE` constant used to regenerate `pt/index.html`.
+- `sitemap.xml` — `<loc>` and alternate URLs.
+- `robots.txt` — sitemap location.
+- `404.html` — absolute base paths.
+
+### If the site moves to a custom domain
+
+1. Decide the final canonical host and scheme (for example `https://alds.com/`).
+2. If it is a GitHub Pages custom domain, add a `CNAME` file at the repository root.
+3. Update `site.config.json`.
+4. Update every absolute URL listed above.
+5. Update the `SITE` constant in `scripts/build-pt.mjs`.
+6. Run `node scripts/build-pt.mjs`.
+7. Re-validate both routes, `sitemap.xml`, `robots.txt` and `404.html`.
+8. Verify the new property in Google Search Console and submit the new sitemap.
+9. Re-check social previews, since Open Graph image URLs are absolute.
+
+Do not publish absolute URLs for an unconfirmed domain. The current URLs are valid only because the GitHub Pages URL was confirmed live and matches the repository remote, with no `CNAME` present.
+
+---
+
+## Language architecture and metadata
+
+- `/` is English, `<html lang="en">`.
+- `/pt/` is Brazilian Portuguese, `<html lang="pt-BR">`.
+- Both pages have unique titles, descriptions, canonicals, Open Graph URLs and locale values.
+- Reciprocal `hreflang` points `en` to `/`, `pt-BR` to `/pt/`, and `x-default` to English.
+- The language selector is ordinary navigation. The current language is a `<span aria-current="page">`; the other language is a link with `hreflang` and `lang`.
+- Switching language preserves the current section hash. For example `/#works` becomes `/pt/#works`.
+- Portuguese is readable without JavaScript; there is no runtime translation switch.
+
+Requested titles:
+
+- EN: `ALD’S — Alex Vinicius | Sound, Art & Listening Experiences`
+- PT: `ALD’S — Alex Vinicius | Música, Arte e Experiências de Escuta`
+
+Structured data is limited to `WebSite` and `Person`. It links only to the confirmed Instagram and YouTube profiles. No awards, events, venues, affiliations, dates, durations, thumbnails, press or audience data were invented.
+
+Metadata rules, structured-data checks and post-deployment verification are itemised in `SEO-CHECKLIST.md`.
+
+---
+
+## Video
+
+The Works section represents all five public YouTube videos:
+
+| # | Work | URL | Treatment |
+|---|---|---|---|
+| 01 | LOST SOUL | `https://youtu.be/12SLotM4Vyw` | Video card; collaboration with Matt Abeler |
+| 02 | 3060 [OVER FEAR] | `https://youtu.be/Iwpc2Ba0JNc` | Video card |
+| 03 | NINHO | `https://youtu.be/LhNLg85rQE8` | Video card |
+| 04 | SAL | `https://youtu.be/u9Tv40Ne8s4` | Video card |
+| 05 | LIVE AT JACK DANIEL’S ART SESSIONS | `https://youtu.be/3JVsw4ewyYk` | Full-width live documentation feature; 22:11, 4K |
+
+- All video links open on YouTube in a new tab with `rel="noopener noreferrer"`.
+- No YouTube iframes are used, so no player loads until the visitor opens YouTube and no autoplay occurs.
+- The exact channel CTA follows the selected videos: “FOR ALL VIDEOS, VISIT ALD'S ON YOUTUBE ↗”, linking to `https://www.youtube.com/@aldsisreal/`.
+- Two local vertical live fragments remain below as archive material, with native controls, no autoplay and `preload="none"`.
+- Video posters are optimized derivatives; the original poster files remain in `assets/images/`.
+
+When captions or transcripts are supplied, add them to the local videos and link them from the page. Do not invent captions.
+
+---
+
+## Fonts
+
+Playfair Display, Oswald and DM Mono are preserved. Google Fonts loads them with `display=swap` and the two preconnect hints. There are no additional font families, icon libraries or JavaScript frameworks.
+
+The only third-party runtime dependency is Google Fonts. If self-hosting or subsetting is adopted later, it must preserve the approved typography and be re-measured.
+
+---
+
+## Accessibility
+
+- One `<h1>` per route and a sequential `h2`/`h3` hierarchy.
+- Skip link to `#main`.
+- Visible `:focus-visible` outlines, including on dark sections.
+- Mobile navigation supports keyboard use, Escape to close and outside-click closing.
+- `aria-expanded` / `aria-controls` on the menu button.
+- Language links expose their language and current state.
+- Form-free contact: `mailto:` plus a clearly marked phone placeholder.
+- `prefers-reduced-motion` removes reveals and transitions.
+- 44 px targets for primary controls; footer links use a 24 px minimum on wide screens and 44 px at ≤1100 px.
+- Contrast palette strengthened without changing the visual family:
+  - `--muted: #585248`
+  - `--clay: #74492f`
+  - Work-section card indices use the darker clay on light backgrounds.
+  - Footer text alpha raised.
+- Descriptive alt text on all content images.
+- Automated Lighthouse accessibility score: 100 on both routes, mobile and desktop.
+- A manual keyboard and screen-reader review is still recommended on real devices.
+
+---
+
+## Performance
+
+Actual local Lighthouse 13.6.0 lab results on 6 December 2026:
+
+| Route | Form factor | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | Mobile | 99 | 100 | 100 | 100 | 1.6 s | 0 ms | 0 |
+| `/pt/` | Mobile | 99 | 100 | 100 | 100 | 1.6 s | 0 ms | 0 |
+| `/` | Desktop | 100 | 100 | 100 | 100 | 0.5 s | 0 ms | 0.01 |
+| `/pt/` | Desktop | 100 | 100 | 100 | 100 | 0.5 s | 0 ms | 0.01 |
+
+Important context:
+
+- These are **lab** results from a local `python -m http.server`, not field/CrUX data.
+- The local server adds document latency and does not provide production compression, HTTP/2 or long cache lifetimes.
+- Google Fonts CSS is render-blocking on first load.
+- `styles.css` is unminified (about 4 KiB estimated savings).
+- Mobile scores and timings vary slightly between runs.
+- Re-measure after deployment on GitHub Pages, where caching and protocol behaviour differ. Search Console field data will only become meaningful after real traffic accumulates.
+
+Full measurements and remaining diagnostics are in `SEO-CHECKLIST.md` and `TECHNICAL-AUDIT.md`.
+
+---
+
+## Search Console setup
+
+After deployment:
+
+1. Add a URL-prefix property for `https://designbyfelipe.github.io/alds/` (or a Domain property after a custom domain is configured).
+2. Verify ownership with the Google HTML verification file placed at the repository root, or another method that is intentionally adopted.
+3. Submit `https://designbyfelipe.github.io/alds/sitemap.xml`.
+4. Inspect both routes and confirm the Google-selected canonical matches the page canonical.
+5. Request indexing sparingly.
+6. Recheck Page indexing after one to two weeks.
+7. Confirm both language versions are discovered; `hreflang` is read directly by Google.
+8. Check Core Web Vitals after enough field data exists.
+9. Use Bing Webmaster Tools optionally.
+
+The full step-by-step checklist, including post-deployment verification and custom-domain changes, is in `SEO-CHECKLIST.md`.
+
+---
+
+## Deployment (GitHub Pages)
+
+- Repository: `designbyfelipe/alds`
+- Branch: `main`
+- Hosting: GitHub Pages project site at `https://designbyfelipe.github.io/alds/`
+- No `CNAME` and no custom domain currently configured.
+- GitHub Pages serves `/index.html` at the project root, `/pt/index.html` at `/pt/`, and `404.html` for missing paths under `/alds/`.
+
+Publishing steps, once approved:
+
+1. Review the diff, including generated `pt/index.html`.
+2. Run `node scripts/build-pt.mjs` one final time.
+3. Commit and push to `main`.
+4. Wait for the Pages build, then verify both routes, the 404, the sitemap and social previews.
+5. Re-run Lighthouse against the live URLs and record production results separately.
+
+**No commit or deployment has been performed as part of Technical Optimization V1.**
+
+---
+
 ## V3.1 positioning
 
 ALD’S is presented as an artistic project by Alex Vinicius exploring sound through:
@@ -15,67 +329,34 @@ The site treats listening experiences, gallery contexts and experimental present
 
 Contact is direct and editorial. There is no booking form: visitors write to the booking email, which is the primary contact method.
 
-## Run locally
-
-No build step is required. Open `index.html` in a browser, or start a local server in this directory:
-
-```bash
-python -m http.server 8000
-```
-
-Open `http://localhost:8000`.
-
-A local server is recommended when testing the embedded video files.
-
-## Structure
-
-```text
-alds-website/
-├── index.html
-├── README.md
-├── ASSET-MAP.md
-└── assets/
-    ├── images/
-    ├── video/
-    └── documents/
-```
+---
 
 ## V3.1 refinements
 
 ### About portrait
 
 - `assets/images/ALDS PROMO.jpeg` is displayed at its natural 1600 × 1066 (3:2) proportion.
-- `.about-photo` uses `aspect-ratio: 1600 / 1066` on both desktop and mobile; the previous portrait crop and forced `max-height` were removed.
+- `.about-photo` uses `aspect-ratio: 1600 / 1066` on desktop and mobile.
 - Alex’s face, hat and clothing remain visible. The image is not stretched or replaced.
 
 ### Contact
 
 - The booking form, its fields, proposal selector, submit button, validation, status messages, submission JavaScript, form CSS and form-only translation keys were removed.
-- The Invite / Book section keeps its editorial visual language and now contains:
+- The Invite / Book section keeps its editorial visual language and contains:
   - The headline “BRING ALD’S INTO YOUR SPACE.”
   - A short introduction about performances, listening experiences, cultural presentations and artistic collaborations.
   - A visible `mailto:` link to `alds.shows@gmail.com`.
   - A clearly marked phone placeholder, `+55 (11) 9XXXX-XXXX`, displayed as plain text with “PHONE / WHATSAPP — TO BE CONFIRMED”. It is deliberately not a `tel:` or WhatsApp link.
-  - A 2026 press kit preparation block with archival presskit links.
+  - A 2026 press-kit preparation block with archival press-kit links.
   - A restrained right-hand list of invitation contexts.
 - The section stacks to one column on mobile.
 
-### Works and audiovisual catalog
+### Works and audiovisual catalogue
 
-The Works section represents all five public YouTube videos:
-
-| # | Work | URL | Treatment |
-|---|---|---|---|
-| 01 | LOST SOUL | `https://youtu.be/12SLotM4Vyw` | Video card; collaboration with Matt Abeler |
-| 02 | 3060 [OVER FEAR] | `https://youtu.be/Iwpc2Ba0JNc` | Video card |
-| 03 | NINHO | `https://youtu.be/LhNLg85rQE8` | Video card |
-| 04 | SAL | `https://youtu.be/u9Tv40Ne8s4` | Video card |
-| 05 | LIVE AT JACK DANIEL’S ART SESSIONS | `https://youtu.be/3JVsw4ewyYk` | Distinct full-width live documentation feature; 22:11, 4K |
-
-- All video links open on YouTube in a new tab with `rel="noopener noreferrer"`.
-- No YouTube iframes are used, so no autoplay occurs and no player is loaded until the visitor opens YouTube.
-- The exact channel CTA follows the selected videos: “FOR ALL VIDEOS, VISIT ALD'S ON YOUTUBE ↗”, linking to `https://www.youtube.com/@aldsisreal/`.
-- The two local vertical live fragments remain below as archive material, with native controls and no autoplay.
+- All five public YouTube videos are represented, as listed above.
+- The Jack Daniel’s full performance is a distinct full-width feature.
+- No YouTube iframes, no autoplay, no player weight on page load.
+- The two local vertical live fragments remain as archive material with native controls.
 
 ### Streaming
 
@@ -97,33 +378,60 @@ The Works section represents all five public YouTube videos:
 
 ### Responsive design
 
-- Tested at 360 px, 390 px, 430 px, 768 px, 1024 px and 1440 px.
+- Tested at 360, 390, 430, 768, 1024 and 1440 px.
 - Body copy remains 15–16 px with comfortable line-height.
-- Navigation becomes a full-width mobile menu. Language controls, email, presskit, streaming and footer links use at least 44 px tap areas where practical.
+- Navigation becomes a full-width mobile menu.
+- Primary controls, email, press-kit, streaming and footer links use comfortable tap areas; footer links are 24 px minimum on wide screens and 44 px at ≤1100 px.
 - Experiences stack into full-width editorial entries on mobile; the asymmetric composition is preserved on desktop.
 - The About photograph keeps its natural 3:2 proportion at every width.
 - The contact section stacks into one column, with the email as the primary action.
 - Works video cards stack on mobile; the Jack Daniel’s feature becomes a single-column editorial block.
+
+---
 
 ## Content and factual care
 
 - Alex’s latest feedback updates the touring history to three European tours and a US tour. The site does not invent dates, cities, venues or festival appearances.
 - Listening experiences and gallery/cultural contexts are described as practices and possible contexts, not as fixed existing formats.
 - The TUYO materials are present in the asset folder but are not published until their relationship to ALD’S is confirmed.
-- The old presskits are linked as archival documents. The current rider and stage plot are not described as available.
+- The old press kits are linked as archival documents. The current rider and stage plot are not described as available.
 - Streaming links currently open platform search pages. Replace them with direct release URLs when confirmed.
 - The 2022 tour artwork and announcement are real archival documents. They are not presented as current tour dates.
+- The 1200 × 630 social image is a real crop of an ALD’S photograph, not a fabricated composite.
+
+---
 
 ## Before publishing
 
 1. Confirm the final biography, touring history and any dates/cities that should be published.
 2. Replace the phone placeholder with the confirmed number, keeping the “to be confirmed” note until it is verified.
-3. Add the official square album artwork and replace `presskit-cover.webp`.
+3. Add the official square album artwork and replace the current wide press-kit cover.
 4. Replace the platform search links with direct Apple Music and Spotify release URLs.
 5. Supply `ALDS-PRESSKIT-2026-EN.pdf` and `ALDS-PRESSKIT-2026-PT.pdf`, then convert the preparation status into download links.
 6. Confirm whether the TUYO materials belong to ALD’S and how they should be credited.
 7. Review all image and video credits and permissions.
+8. Approve the social-card crop.
+9. Decide whether the GitHub Pages URL remains the production URL or a custom domain will be used.
+10. Complete Search Console verification and sitemap submission after deployment.
+
+---
 
 ## Technology
 
-Plain HTML, CSS and JavaScript. No framework, build process or third-party runtime dependency is required. Google Fonts are loaded remotely, with local serif, sans-serif and monospace fallbacks.
+Plain HTML, CSS and JavaScript. No framework and no client-side runtime dependency, apart from Google Fonts.
+
+Small build/utility scripts:
+
+- `node scripts/build-pt.mjs` — generates the static Portuguese page.
+- `python scripts/optimize-images.py` — generates responsive image derivatives and the social card.
+
+Deployment target: GitHub Pages project site. The repository contains no analytics, trackers, embedded players or third-party widgets.
+
+---
+
+## Documentation
+
+- `TECHNICAL-AUDIT.md` — baseline audit, priority findings and post-implementation results.
+- `SEO-CHECKLIST.md` — metadata, crawl, accessibility, performance, validation and Search Console checklist.
+- `ASSET-MAP.md` — original asset inventory and roles.
+- `README.md` — this file: local preview, build, image workflow, URL configuration and deployment.

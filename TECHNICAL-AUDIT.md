@@ -1,8 +1,8 @@
 # ALD’S — Technical Audit
 
-**Scope:** Technical Optimization V1 — SEO, bilingual indexability, performance, accessibility and search visibility. Section 13 records the V3.2 editorial refinement.
-**Date:** 22 November 2026 (V1); V3.2 section added 9 December 2026
-**Baseline:** V3 visual identity approved; V3.2 is an editorial refinement, not a redesign.
+**Scope:** Technical Optimization V1 — SEO, bilingual indexability, performance, accessibility and search visibility. Section 13 records the V3.2 editorial refinement; section 14 records V3.3.
+**Date:** 22 November 2026 (V1); V3.2 section added 9 December 2026; V3.3 added 10 December 2026
+**Baseline:** V3 visual identity approved; V3.2 and V3.3 are additive refinements, not redesigns.
 
 ---
 
@@ -288,7 +288,7 @@ GitHub Pages serves over HTTPS with HTTP/2 and its own caching behaviour, so pro
 ### 12.8 Remaining items and caveats
 
 - Not deployed and not committed; review before publishing.
-- Pending content confirmations remain: official square album artwork, direct Spotify/Apple Music/Bandcamp release URLs, featured session URL and poster, verified North American states, tour dates/venues, TUYO relationship, final photo/video credits and permissions, and the 2026 press kit files.
+- Pending content confirmations remain: official square album artwork, verified North American states, tour dates/venues, TUYO relationship, final photo/video credits and permissions, and the 2026 press kit files. The featured session and all six streaming profiles are implemented.
 - Social image crop should receive final approval from Alex before publication.
 - If a custom domain replaces the GitHub Pages project URL, every absolute URL must be updated using the procedure in `README.md`, then the Portuguese page regenerated and Search Console re-verified.
 - Automated scores do not replace a manual keyboard and screen-reader review on real devices.
@@ -313,19 +313,19 @@ GitHub Pages serves over HTTPS with HTTP/2 and its own caching behaviour, so pro
 - Contact keeps only `alds.shows@gmail.com`. Phone, WhatsApp, form fields and repeated contact asks were removed.
 - Press kit note reads “Press kit 2026 available upon request.” / “Press kit 2026 disponível mediante solicitação.” The old PDFs remain archived but unlinked.
 
-### 13.2 Prepared featured session
+### 13.2 Prepared featured session (superseded by V3.3)
 
 - Placement: directly after the hero, before the intro.
 - Component: `scripts/featured-video.partial.html`; styles: `.featured-session`.
 - Record: `site.config.json → featuredVideo`; translations already present in both languages.
-- Not rendered because the official YouTube URL and 16:9 poster frame are missing. No placeholder and no reuse of the Jack Daniel’s video.
-- No autoplay; the component is a lightweight linked poster image, not an iframe.
+- Not rendered because the official YouTube URL and 16:9 poster frame were missing. No placeholder and no reuse of the Jack Daniel’s video.
+- The prepared partial was removed in V3.3 and replaced by the real local-video section.
 
 ### 13.3 Platform configuration
 
 - `site.config.json → platforms` centralises streaming, audiovisual and social destinations.
-- Streaming slots are `null` until official URLs are supplied; no search URLs are published.
-- YouTube remains separately identified as the audiovisual channel. The footer streaming column was removed.
+- Streaming slots were `null` until official URLs were supplied; no search URLs are published. V3.3 fills six verified profiles; Bandcamp does not exist for the project.
+- YouTube remains separately identified as the audiovisual channel. The footer now carries a “Listen” column with the six streaming profiles.
 
 ### 13.4 Validation
 
@@ -337,11 +337,57 @@ GitHub Pages serves over HTTPS with HTTP/2 and its own caching behaviour, so pro
 - All 97 referenced image URLs and poster derivatives decode successfully; no broken image reference.
 - Existing Lighthouse figures are unchanged by this copy pass and were not re-measured after the final rebuild; re-run before deployment.
 
-### 13.5 Still missing
+### 13.5 Still missing after V3.2
 
-- Featured session YouTube URL and 16:9 poster.
-- Official Spotify, Apple Music, Bandcamp and other platform URLs.
 - Verified North American states visited.
 - Official square album artwork.
 - 2026 press kits and tour/venue details.
+- TUYO relationship, final credits and permissions.
+
+---
+
+## 14. Featured session V3.3
+
+**Completed:** 10 December 2026
+**Scope:** one additive section after the hero. Palette, typography, navigation, photography and all other sections preserved.
+
+### 14.1 Source and assets
+
+- Source inspected at `D:\Alds\alds feature video.mp4`; copied to `assets/video/alds-feature-session.mp4`. The original remains untouched.
+- Specifications: 1276 × 720, 48.20 s, 23.98 fps, H.264 High, AAC HE-AAC stereo 44.1 kHz, 4,240,499 bytes (703 kb/s).
+- No recompression: the supplied bitrate and resolution are already appropriate for the web.
+- Poster frame extracted at 6 s to `assets/images/alds-feature-session-still.jpg`; derivatives at 640/960/1280 JPEG and WebP.
+- `scripts/optimize-images.py` now maps `alds-feature-session-poster`; `assets/video/alds-feature-session.mp4` is served directly.
+
+### 14.2 Markup and behaviour
+
+- New `section.featured-session` with `id="session"` sits between `#home` and the intro.
+- The only heading is the small `h2.section-index` label: “FEATURED SESSION” / “SESSION EM DESTAQUE”.
+- The video uses `controls`, `playsinline`, `loop`, `muted`, `preload="metadata"`, explicit `width="1276" height="720"` and `aspect-ratio: 1276 / 720`.
+- Muted autoplay is attempted after `window.load`; it is skipped when `prefers-reduced-motion: reduce` matches. Native controls remain available if playback is blocked.
+- A `matchMedia` change listener pauses playback if reduced motion is enabled later.
+- The poster is a single 1280 JPEG; the 640/960 derivatives are retained for future use.
+- The full-session link points to `https://www.youtube.com/watch?v=P1fXpMh0E8k` with `target="_blank"` and `rel="noopener noreferrer"`.
+- No iframe, no YouTube player script and no extra video library.
+
+### 14.3 Streaming links
+
+- Verified artist profiles supplied for the 2025 album are now rendered beside the album and in the footer “Listen” column as textual links: Spotify, Apple Music, YouTube Music, Amazon Music, Deezer and Tidal.
+- `site.config.json → platforms.streaming` records all six; Bandcamp does not exist for the project and is not displayed.
+- No search URLs.
+
+### 14.4 Validation
+
+- Static validator: 0 errors, 0 warnings. Both routes keep one `h1`, valid heading order, no duplicate IDs and no missing assets.
+- EN and PT labels, link text and video `aria-label` generated correctly.
+- No console errors. All four local videos load their posters; the featured MP4 returns HTTP 200.
+- Responsive measurement at 360, 390, 430, 768, 1024 and 1440 px, both routes: zero horizontal overflow, real ratio preserved, label and link do not overlap, hero-to-session gap is 0, and the session-to-intro gap equals the section padding.
+- Muted autoplay confirmed on a fresh load; reduced-motion path confirmed paused with controls available.
+- No commit and no deployment.
+
+### 14.5 Still missing
+
+- Official square album artwork.
+- Verified North American states.
+- 2026 press kits, tour/venue details.
 - TUYO relationship, final credits and permissions.

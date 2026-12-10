@@ -1,11 +1,11 @@
-# ALD’S — Website V3.2
+# ALD’S — Website V3.3
 
 Bilingual, responsive, static website for ALD’S / Alex Vinicius.
 
 - English: `/`
 - Brazilian Portuguese: `/pt/`
 
-The V3 visual identity is preserved. Technical Optimization V1 added independent language URLs, search metadata, responsive images, accessible navigation and a documented deployment workflow without redesigning the site. V3.2 is an editorial refinement: less promotional copy, clearer hierarchy and a prepared slot for a new featured session film, with no redesign.
+The V3 visual identity is preserved. Technical Optimization V1 added independent language URLs, search metadata, responsive images, accessible navigation and a documented deployment workflow without redesigning the site. V3.2 refined the editorial hierarchy. V3.3 adds the featured session film directly after the hero, using the supplied local video with native controls and a discreet link to the full YouTube session; nothing was redesigned.
 
 ---
 
@@ -19,8 +19,8 @@ Implemented:
 - Valid `WebSite` and `Person` JSON-LD, limited to verified facts and the confirmed Instagram/YouTube profiles.
 - `sitemap.xml`, `robots.txt` and a branded bilingual `404.html` for the GitHub Pages project base path.
 - AVIF/WebP/JPEG responsive derivatives for every used image, with `srcset`, `sizes`, explicit dimensions, hero preload and lazy loading below the fold.
-- Local videos keep native controls and use `preload="none"` with optimized posters.
-- All five YouTube works and the Jack Daniel’s full performance remain outbound links; there are no iframes and no autoplay.
+- Local archive videos keep native controls and use `preload="none"` with optimized posters; the featured session uses `preload="metadata"`.
+- All five YouTube works and the Jack Daniel’s full performance remain outbound links; there are no iframes and no YouTube autoplay.
 - Shared `assets/css/styles.css` and `assets/js/site.js`, cacheable across both language pages.
 - Contrast, target-size, language-control, alt-text and accessible-name fixes.
 - Lighthouse lab results: mobile 99 performance / 100 accessibility / 100 best practices / 100 SEO; desktop 100 in all four categories. See `SEO-CHECKLIST.md` for the full table and caveats.
@@ -135,12 +135,11 @@ alds-website/
 │   │   ├── ...                     Originals, untouched
 │   │   ├── optimized/              AVIF/WebP/JPEG derivatives
 │   │   └── social/                 1200 × 630 social card
-│   ├── video/                      Three local MP4 archive fragments
+│   ├── video/                      Three local MP4 archive fragments and the featured session film
 │   └── documents/                  Archival press kits; 2026 PDFs pending
 ├── scripts/
 │   ├── build-pt.mjs
 │   ├── translations.json
-│   ├── featured-video.partial.html Prepared featured-session component
 │   └── optimize-images.py
 ├── TECHNICAL-AUDIT.md
 ├── SEO-CHECKLIST.md
@@ -219,17 +218,21 @@ The Works section represents all five public YouTube videos:
 - No YouTube iframes are used, so no player loads until the visitor opens YouTube and no autoplay occurs.
 - The channel CTA follows the live documentation: “MORE VIDEOS ON YOUTUBE ↗”, linking to `https://www.youtube.com/@aldsisreal/`.
 - Three local vertical live fragments remain below as archive material, with native controls, no autoplay and `preload="none"`.
+- The featured session film sits above, with native controls and reduced-motion-aware muted autoplay.
 - Video posters are optimized derivatives; the original poster files remain in `assets/images/`.
 
-### Featured session (prepared, not rendered)
+### Featured session (V3.3)
 
-V3.2 places the new session film directly after the hero and before the project introduction. The official YouTube URL and a 16:9 poster frame have not been supplied, so the section is intentionally absent from the rendered pages rather than filled with a placeholder or the Jack Daniel’s session.
+The session film now sits directly after the hero and before the project introduction. It is the first editorial encounter after the opening image.
 
-- Component: `scripts/featured-video.partial.html`.
-- Styles: `.featured-session` in `assets/css/styles.css`.
+- File: `assets/video/alds-feature-session.mp4` (copy of the supplied source; the original remains untouched).
+- Poster: `assets/images/optimized/alds-feature-session-poster-1280.jpg`, extracted from the 6-second frame. The source still is `assets/images/alds-feature-session-still.jpg`.
+- Player: HTML5 `<video>` with native `controls`, `playsinline`, `loop`, muted autoplay, `preload="metadata"` and the real 1276 × 720 ratio.
+- Autoplay is skipped when `prefers-reduced-motion: reduce` is active; native controls remain available.
+- Full session: `https://www.youtube.com/watch?v=P1fXpMh0E8k`, opened in a new tab with `rel="noopener noreferrer"`. The local film and the YouTube session are separate assets; there is no iframe.
+- Labels: “FEATURED SESSION” / “SESSION EM DESTAQUE” and “WATCH THE FULL SESSION ↗” / “ASSISTIR À SESSION COMPLETA ↗”.
 - Source record: `site.config.json → featuredVideo`.
-- Translations: `sessionIndex`, `sessionTitle`, `sessionIntro`, `sessionAria`, `sessionMeta` already exist in both languages.
-- When the material arrives: add the poster to `scripts/optimize-images.py`, generate 640/960/1280 AVIF, WebP and JPEG derivatives, replace the placeholders in the partial, insert it after the hero, and run `node scripts/build-pt.mjs`.
+- Styles: `.featured-session` in `assets/css/styles.css`.
 
 When captions or transcripts are supplied, add them to the local videos and link them from the page. Do not invent captions.
 
@@ -375,16 +378,23 @@ Contact is direct and editorial. There is no booking form, phone number or Whats
 
 - All five public YouTube videos are represented, as listed above.
 - The Jack Daniel’s full performance is a distinct full-width feature.
-- No YouTube iframes, no autoplay, no player weight on page load.
+- No YouTube iframes, no YouTube autoplay, no player weight on page load; the featured local film autoplays muted unless reduced motion is requested.
 - The three local vertical live fragments remain as archive material with native controls.
 
 ### Streaming platforms
 
 - Platform destinations are centralised in `site.config.json → platforms`.
-- `platforms.streaming.spotify`, `appleMusic` and `bandcamp` are `null` until official profile or release URLs are supplied.
-- The page does not show unverified links or platform search URLs. When links arrive, add them beside the album as textual links and remove the preparation comment from `index.html`.
-- YouTube remains identified separately as the audiovisual channel (`platforms.audiovisual.youtube`).
-- The footer no longer carries a separate streaming column.
+- The album area now lists the verified artist profiles supplied for the 2025 release:
+  - Spotify: `https://open.spotify.com/intl-pt/artist/43wvNIanDW5nMR9hs0J9tJ`
+  - Apple Music: `https://music.apple.com/br/artist/alds/1841725662`
+  - YouTube Music: `https://music.youtube.com/channel/UC79DISBuLvSRX9FD3mosr5w`
+  - Amazon Music: `https://music.amazon.com/artists/B0FS9V8S82`
+  - Deezer: `https://www.deezer.com/it/artist/347502421`
+  - Tidal: `https://tidal.com/artist/alds/67354120`
+- Bandcamp does not exist for this project and is not displayed.
+- The same six links also appear in the footer “Listen” column.
+- No platform search URLs are used.
+- YouTube remains separately identified as the audiovisual channel (`platforms.audiovisual.youtube`).
 
 ### Press kit 2026
 
@@ -409,6 +419,19 @@ Contact is direct and editorial. There is no booking form, phone number or Whats
 
 ---
 
+## V3.3 featured session
+
+The supplied session film (`D:\Alds\alds feature video.mp4`) was inspected and copied to `assets/video/alds-feature-session.mp4`. The original source was preserved.
+
+- Specifications: 1276 × 720, 48.20 s, 23.98 fps, H.264 High, AAC HE-AAC stereo 44.1 kHz, 4.24 MB (703 kb/s). No recompression was necessary.
+- Poster: frame extracted at 6 s, saved as `assets/images/alds-feature-session-still.jpg`, then optimized to 640/960/1280 JPEG and WebP.
+- Placement: hero → featured session → The Project. No other section moved.
+- Player: native HTML5 video, no custom play overlay, no iframe, no additional library.
+- The section label is the only heading; there is no promotional headline.
+- The full session link is separate from the local film and opens YouTube in a new tab.
+
+---
+
 ## Content and factual care
 
 - The touring history is described as three European tours and a North American tour. The site does not invent dates, cities, venues or festival appearances.
@@ -416,7 +439,7 @@ Contact is direct and editorial. There is no booking form, phone number or Whats
 - Listening experiences and theatre, gallery and cultural contexts are described as possible contexts, not as fixed existing formats.
 - The TUYO materials are present in the asset folder but are not published until their relationship to ALD’S is confirmed.
 - The old press kits remain archived but unlinked. The current rider and stage plot are not described as available.
-- Streaming links are omitted rather than replaced with search URLs; `site.config.json` holds the empty slots.
+- Streaming links use the verified artist profiles supplied for the 2025 album in both the album area and the footer; Bandcamp does not exist for the project.
 - The 2022 tour artwork and announcement are real archival documents. They are not presented as current tour dates.
 - The 1200 × 630 social image is a real crop of an ALD’S photograph, not a fabricated composite.
 
@@ -424,14 +447,12 @@ Contact is direct and editorial. There is no booking form, phone number or Whats
 
 ## Before publishing
 
-1. Supply the new featured session YouTube URL and a 16:9 poster frame; insert `scripts/featured-video.partial.html` after the hero.
-2. Supply the official Spotify, Apple Music, Bandcamp and any other platform URLs, then populate `site.config.json → platforms.streaming`.
-3. Supply the verified list of North American states visited for the Archive.
-4. Confirm the final biography, touring history and any dates/cities that should be published.
-5. Add the official square album artwork and replace the current wide press-kit cover.
-6. Supply `ALDS-PRESSKIT-2026-EN.pdf` and `ALDS-PRESSKIT-2026-PT.pdf`, then convert the request note into links.
-7. Confirm whether the TUYO materials belong to ALD’S and how they should be credited.
-8. Review all image and video credits and permissions.
+1. Supply the verified list of North American states visited for the Archive.
+2. Confirm the final biography, touring history and any dates/cities that should be published.
+3. Add the official square album artwork and replace the current wide press-kit cover.
+4. Supply `ALDS-PRESSKIT-2026-EN.pdf` and `ALDS-PRESSKIT-2026-PT.pdf`, then convert the request note into links.
+5. Confirm whether the TUYO materials belong to ALD’S and how they should be credited.
+6. Review all image and video credits and permissions.
 9. Approve the social-card crop.
 10. Decide whether the GitHub Pages URL remains the production URL or a custom domain will be used.
 11. Complete Search Console verification and sitemap submission after deployment.

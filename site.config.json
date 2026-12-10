@@ -22,9 +22,12 @@
   "socialImage": "https://designbyfelipe.github.io/alds/assets/images/social/alds-social-1200x630.jpg",
   "platforms": {
     "streaming": {
-      "spotify": null,
-      "appleMusic": null,
-      "bandcamp": null
+      "spotify": "https://open.spotify.com/intl-pt/artist/43wvNIanDW5nMR9hs0J9tJ",
+      "appleMusic": "https://music.apple.com/br/artist/alds/1841725662",
+      "youtubeMusic": "https://music.youtube.com/channel/UC79DISBuLvSRX9FD3mosr5w",
+      "amazonMusic": "https://music.amazon.com/artists/B0FS9V8S82",
+      "deezer": "https://www.deezer.com/it/artist/347502421",
+      "tidal": "https://tidal.com/artist/alds/67354120"
     },
     "audiovisual": {
       "youtube": "https://www.youtube.com/@aldsisreal/"
@@ -32,7 +35,7 @@
     "social": {
       "instagram": "https://www.instagram.com/aldsisreal/"
     },
-    "note": "Only verified profile or release URLs belong here. Do not add platform search URLs. Streaming entries stay null until Alex supplies the official destinations; the page must not display unverified links."
+    "note": "Only verified profile or release URLs belong here. Do not add platform search URLs. Spotify, Apple Music, YouTube Music, Amazon Music, Deezer and Tidal were supplied for the 2025 album. Bandcamp does not exist for this project and must not be displayed."
   },
   "featuredVideo": {
     "url": "https://www.youtube.com/watch?v=P1fXpMh0E8k",

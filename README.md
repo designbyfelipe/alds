@@ -1,11 +1,11 @@
-# ALD’S — Website V3.1
+# ALD’S — Website V3.2
 
 Bilingual, responsive, static website for ALD’S / Alex Vinicius.
 
 - English: `/`
 - Brazilian Portuguese: `/pt/`
 
-The V3.1 visual identity is preserved. Technical Optimization V1 added independent language URLs, search metadata, responsive images, accessible navigation and a documented deployment workflow without redesigning the site.
+The V3 visual identity is preserved. Technical Optimization V1 added independent language URLs, search metadata, responsive images, accessible navigation and a documented deployment workflow without redesigning the site. V3.2 is an editorial refinement: less promotional copy, clearer hierarchy and a prepared slot for a new featured session film, with no redesign.
 
 ---
 
@@ -62,7 +62,7 @@ node scripts/build-pt.mjs
 Source files:
 
 - `index.html` — English markup and the structural source.
-- `scripts/translations.json` — 120 EN/PT visible-copy keys.
+- `scripts/translations.json` — 110 EN/PT visible-copy keys.
 - `scripts/build-pt.mjs` — generates `pt/index.html`, localises metadata, JSON-LD, alt text and the language selector.
 
 Workflow:
@@ -135,11 +135,12 @@ alds-website/
 │   │   ├── ...                     Originals, untouched
 │   │   ├── optimized/              AVIF/WebP/JPEG derivatives
 │   │   └── social/                 1200 × 630 social card
-│   ├── video/                      Two local MP4 archive fragments
-│   └── documents/                  Archival press kits
+│   ├── video/                      Three local MP4 archive fragments
+│   └── documents/                  Archival press kits; 2026 PDFs pending
 ├── scripts/
 │   ├── build-pt.mjs
 │   ├── translations.json
+│   ├── featured-video.partial.html Prepared featured-session component
 │   └── optimize-images.py
 ├── TECHNICAL-AUDIT.md
 ├── SEO-CHECKLIST.md
@@ -208,17 +209,27 @@ The Works section represents all five public YouTube videos:
 
 | # | Work | URL | Treatment |
 |---|---|---|---|
-| 01 | LOST SOUL | `https://youtu.be/12SLotM4Vyw` | Video card; collaboration with Matt Abeler |
-| 02 | 3060 [OVER FEAR] | `https://youtu.be/Iwpc2Ba0JNc` | Video card |
-| 03 | NINHO | `https://youtu.be/LhNLg85rQE8` | Video card |
-| 04 | SAL | `https://youtu.be/u9Tv40Ne8s4` | Video card |
+| 01 | NINHO | `https://youtu.be/LhNLg85rQE8` | Video card |
+| 02 | LOST SOUL | `https://youtu.be/12SLotM4Vyw` | Video card; collaboration with Matt Abeler |
+| 03 | SAL | `https://youtu.be/u9Tv40Ne8s4` | Video card |
+| 04 | 3060 [OVER FEAR] | `https://youtu.be/Iwpc2Ba0JNc` | Video card |
 | 05 | LIVE AT JACK DANIEL’S ART SESSIONS | `https://youtu.be/3JVsw4ewyYk` | Full-width live documentation feature; 22:11, 4K |
 
 - All video links open on YouTube in a new tab with `rel="noopener noreferrer"`.
 - No YouTube iframes are used, so no player loads until the visitor opens YouTube and no autoplay occurs.
-- The exact channel CTA follows the selected videos: “FOR ALL VIDEOS, VISIT ALD'S ON YOUTUBE ↗”, linking to `https://www.youtube.com/@aldsisreal/`.
-- Two local vertical live fragments remain below as archive material, with native controls, no autoplay and `preload="none"`.
+- The channel CTA follows the live documentation: “MORE VIDEOS ON YOUTUBE ↗”, linking to `https://www.youtube.com/@aldsisreal/`.
+- Three local vertical live fragments remain below as archive material, with native controls, no autoplay and `preload="none"`.
 - Video posters are optimized derivatives; the original poster files remain in `assets/images/`.
+
+### Featured session (prepared, not rendered)
+
+V3.2 places the new session film directly after the hero and before the project introduction. The official YouTube URL and a 16:9 poster frame have not been supplied, so the section is intentionally absent from the rendered pages rather than filled with a placeholder or the Jack Daniel’s session.
+
+- Component: `scripts/featured-video.partial.html`.
+- Styles: `.featured-session` in `assets/css/styles.css`.
+- Source record: `site.config.json → featuredVideo`.
+- Translations: `sessionIndex`, `sessionTitle`, `sessionIntro`, `sessionAria`, `sessionMeta` already exist in both languages.
+- When the material arrives: add the poster to `scripts/optimize-images.py`, generate 640/960/1280 AVIF, WebP and JPEG derivatives, replace the placeholders in the partial, insert it after the hero, and run `node scripts/build-pt.mjs`.
 
 When captions or transcripts are supplied, add them to the local videos and link them from the page. Do not invent captions.
 
@@ -240,7 +251,7 @@ The only third-party runtime dependency is Google Fonts. If self-hosting or subs
 - Mobile navigation supports keyboard use, Escape to close and outside-click closing.
 - `aria-expanded` / `aria-controls` on the menu button.
 - Language links expose their language and current state.
-- Form-free contact: `mailto:` plus a clearly marked phone placeholder.
+- Form-free contact: a single `mailto:` link to `alds.shows@gmail.com`; no phone, WhatsApp or form.
 - `prefers-reduced-motion` removes reveals and transitions.
 - 44 px targets for primary controls; footer links use a 24 px minimum on wide screens and 44 px at ≤1100 px.
 - Contrast palette strengthened without changing the visual family:
@@ -316,22 +327,31 @@ Publishing steps, once approved:
 
 ---
 
-## V3.1 positioning
+## V3.2 editorial positioning
 
-ALD’S is presented as an artistic project by Alex Vinicius exploring sound through:
+ALD’S is presented as the artistic work of Alex Vinicius, moving through sound, performance, listening and image:
 
-- Live performance.
+- Live performances, including theatres.
 - Listening experiences.
-- Audiovisual works.
-- Proposals and collaborations with galleries, cultural institutions, curators and artistic spaces.
+- Audiovisual works and selected films.
+- Presentations and collaborations in galleries, theatres and cultural institutions.
 
-The site treats listening experiences, gallery contexts and experimental presentations as artistic practices and possible contexts for proposals. It does not claim that every format is already an established production.
+The site presents existing work rather than promising formats. Listening experiences and cultural contexts are described as possible contexts, developed in dialogue with each space.
 
-Contact is direct and editorial. There is no booking form: visitors write to the booking email, which is the primary contact method.
+Contact is direct and editorial. There is no booking form, phone number or WhatsApp: visitors write to `alds.shows@gmail.com`, the only contact channel.
 
 ---
 
-## V3.1 refinements
+## V3.2 editorial refinements
+
+### Hierarchy and repetition
+
+- The large redundant “WORKS” heading was removed; the section now opens directly with the “Selected works” label. The leftover heading space was removed by tightening `.works-header`.
+- Portuguese keeps “TRABALHOS SELECIONADOS” and drops “TRABALHOS”.
+- The large “ALEX VINICIUS” heading was removed from About. The name remains in the biography and the photo caption.
+- Section labels such as “Selected works” and “The artist” became the section `h2`s, avoiding duplicated hidden headings.
+- Individual films and live fragments use `h4`; category subheads use `h3`; each page still has one `h1`.
+- Visible ALD’S occurrences in the English body were reduced to the header, hero, first introduction mention, hidden album fallback, footer brand and copyright.
 
 ### About portrait
 
@@ -341,14 +361,14 @@ Contact is direct and editorial. There is no booking form: visitors write to the
 
 ### Contact
 
-- The booking form, its fields, proposal selector, submit button, validation, status messages, submission JavaScript, form CSS and form-only translation keys were removed.
-- The Invite / Book section keeps its editorial visual language and contains:
-  - The headline “BRING ALD’S INTO YOUR SPACE.”
+- The contact section keeps its editorial composition and contains:
+  - The headline “OPEN TO INVITATIONS.” / “ABERTO A PROPOSTAS.”
   - A short introduction about performances, listening experiences, cultural presentations and artistic collaborations.
   - A visible `mailto:` link to `alds.shows@gmail.com`.
-  - A clearly marked phone placeholder, `+55 (11) 9XXXX-XXXX`, displayed as plain text with “PHONE / WHATSAPP — TO BE CONFIRMED”. It is deliberately not a `tel:` or WhatsApp link.
-  - A 2026 press-kit preparation block with archival press-kit links.
-  - A restrained right-hand list of invitation contexts.
+  - The note “Press kit 2026 available upon request.” / “Press kit 2026 disponível mediante solicitação.”
+  - A restrained list of invitation contexts, now including theatres.
+- Phone, WhatsApp and the booking form are removed. No `tel:` or WhatsApp links exist.
+- The old press-kit PDFs remain in the repository but are no longer linked or advertised as current.
 - The section stacks to one column on mobile.
 
 ### Works and audiovisual catalogue
@@ -356,23 +376,23 @@ Contact is direct and editorial. There is no booking form: visitors write to the
 - All five public YouTube videos are represented, as listed above.
 - The Jack Daniel’s full performance is a distinct full-width feature.
 - No YouTube iframes, no autoplay, no player weight on page load.
-- The two local vertical live fragments remain as archive material with native controls.
+- The three local vertical live fragments remain as archive material with native controls.
 
-### Streaming
+### Streaming platforms
 
-- Spotify and Apple Music appear as discreet textual links beside the album, not as large platform buttons.
-- They currently use platform search destinations and can be replaced with direct ALD’S artist/release URLs when confirmed.
-- The footer includes a separate “LISTEN / STREAMING” column with the same destinations.
-- YouTube video access stays separate from music streaming.
+- Platform destinations are centralised in `site.config.json → platforms`.
+- `platforms.streaming.spotify`, `appleMusic` and `bandcamp` are `null` until official profile or release URLs are supplied.
+- The page does not show unverified links or platform search URLs. When links arrive, add them beside the album as textual links and remove the preparation comment from `index.html`.
+- YouTube remains identified separately as the audiovisual channel (`platforms.audiovisual.youtube`).
+- The footer no longer carries a separate streaming column.
 
 ### Press kit 2026
 
-- The previous “technical materials available on request” note was replaced with:
-  - EN: “The 2026 press kit, including updated technical and production information, is currently in preparation.”
-  - PT: “O press kit 2026, incluindo informações técnicas e de produção atualizadas, está em preparação.”
-- The interface shows “PRESS KIT 2026 — IN PREPARATION” without a broken download button.
-- The old `PRESSKIT EN.pdf` and `PRESSKIT PT.pdf` remain linked only as archival versions.
-- When supplied, the new files should be placed at:
+- The section now uses a restrained note without a fake download button:
+  - EN: “Press kit 2026 available upon request.”
+  - PT: “Press kit 2026 disponível mediante solicitação.”
+- The old `PRESSKIT EN.pdf` and `PRESSKIT PT.pdf` remain archived in `assets/documents/` but are not linked or presented as current technical documents.
+- When supplied, the new files belong at:
   - `assets/documents/ALDS-PRESSKIT-2026-EN.pdf`
   - `assets/documents/ALDS-PRESSKIT-2026-PT.pdf`
 
@@ -381,7 +401,7 @@ Contact is direct and editorial. There is no booking form: visitors write to the
 - Tested at 360, 390, 430, 768, 1024 and 1440 px.
 - Body copy remains 15–16 px with comfortable line-height.
 - Navigation becomes a full-width mobile menu.
-- Primary controls, email, press-kit, streaming and footer links use comfortable tap areas; footer links are 24 px minimum on wide screens and 44 px at ≤1100 px.
+- Primary controls, email and footer links use comfortable tap areas; footer links are 24 px minimum on wide screens and 44 px at ≤1100 px.
 - Experiences stack into full-width editorial entries on mobile; the asymmetric composition is preserved on desktop.
 - The About photograph keeps its natural 3:2 proportion at every width.
 - The contact section stacks into one column, with the email as the primary action.
@@ -391,11 +411,12 @@ Contact is direct and editorial. There is no booking form: visitors write to the
 
 ## Content and factual care
 
-- Alex’s latest feedback updates the touring history to three European tours and a US tour. The site does not invent dates, cities, venues or festival appearances.
-- Listening experiences and gallery/cultural contexts are described as practices and possible contexts, not as fixed existing formats.
+- The touring history is described as three European tours and a North American tour. The site does not invent dates, cities, venues or festival appearances.
+- North American states are not listed yet. Add them only from Alex’s verified list; a placeholder comment marks the Archive location.
+- Listening experiences and theatre, gallery and cultural contexts are described as possible contexts, not as fixed existing formats.
 - The TUYO materials are present in the asset folder but are not published until their relationship to ALD’S is confirmed.
-- The old press kits are linked as archival documents. The current rider and stage plot are not described as available.
-- Streaming links currently open platform search pages. Replace them with direct release URLs when confirmed.
+- The old press kits remain archived but unlinked. The current rider and stage plot are not described as available.
+- Streaming links are omitted rather than replaced with search URLs; `site.config.json` holds the empty slots.
 - The 2022 tour artwork and announcement are real archival documents. They are not presented as current tour dates.
 - The 1200 × 630 social image is a real crop of an ALD’S photograph, not a fabricated composite.
 
@@ -403,16 +424,17 @@ Contact is direct and editorial. There is no booking form: visitors write to the
 
 ## Before publishing
 
-1. Confirm the final biography, touring history and any dates/cities that should be published.
-2. Replace the phone placeholder with the confirmed number, keeping the “to be confirmed” note until it is verified.
-3. Add the official square album artwork and replace the current wide press-kit cover.
-4. Replace the platform search links with direct Apple Music and Spotify release URLs.
-5. Supply `ALDS-PRESSKIT-2026-EN.pdf` and `ALDS-PRESSKIT-2026-PT.pdf`, then convert the preparation status into download links.
-6. Confirm whether the TUYO materials belong to ALD’S and how they should be credited.
-7. Review all image and video credits and permissions.
-8. Approve the social-card crop.
-9. Decide whether the GitHub Pages URL remains the production URL or a custom domain will be used.
-10. Complete Search Console verification and sitemap submission after deployment.
+1. Supply the new featured session YouTube URL and a 16:9 poster frame; insert `scripts/featured-video.partial.html` after the hero.
+2. Supply the official Spotify, Apple Music, Bandcamp and any other platform URLs, then populate `site.config.json → platforms.streaming`.
+3. Supply the verified list of North American states visited for the Archive.
+4. Confirm the final biography, touring history and any dates/cities that should be published.
+5. Add the official square album artwork and replace the current wide press-kit cover.
+6. Supply `ALDS-PRESSKIT-2026-EN.pdf` and `ALDS-PRESSKIT-2026-PT.pdf`, then convert the request note into links.
+7. Confirm whether the TUYO materials belong to ALD’S and how they should be credited.
+8. Review all image and video credits and permissions.
+9. Approve the social-card crop.
+10. Decide whether the GitHub Pages URL remains the production URL or a custom domain will be used.
+11. Complete Search Console verification and sitemap submission after deployment.
 
 ---
 

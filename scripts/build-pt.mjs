@@ -20,18 +20,18 @@ const pt = translations.pt;
 
 const SITE = 'https://designbyfelipe.github.io/alds';
 const TITLE = 'ALD’S — Alex Vinicius | Música, Arte e Experiências de Escuta';
-const DESCRIPTION = 'ALD’S é o projeto do artista brasileiro Alex Vinicius: música instrumental, performance ao vivo, experiências de escuta e trabalhos audiovisuais. Aberto a festivais e colaborações culturais.';
-const SOCIAL_DESCRIPTION = 'Música instrumental, performance ao vivo, experiências de escuta e trabalhos audiovisuais do artista brasileiro Alex Vinicius. Aberto a festivais, galerias, instituições culturais e colaborações.';
+const DESCRIPTION = 'ALD’S é o projeto do artista brasileiro Alex Vinicius: música instrumental, performance ao vivo, experiências de escuta e trabalhos audiovisuais. Aberto a festivais, teatros e colaborações culturais.';
+const SOCIAL_DESCRIPTION = 'Música instrumental, performance ao vivo, experiências de escuta e trabalhos audiovisuais do artista brasileiro Alex Vinicius. Aberto a festivais, teatros, galerias, instituições culturais e colaborações.';
 const IMAGE_ALT = 'Alex Vinicius se apresentando como ALD’S sob luz verde de palco';
 
 const IMAGE_ALT_PT = {
   'Alex Vinicius performing as ALD’S on guitar, silhouetted in green stage light': 'Alex Vinicius se apresentando como ALD’S na guitarra, em silhueta sob a luz verde do palco',
-  'ALD’S performing live with guitar and keyboards beneath a dome crossed by blue light beams': 'ALD’S ao vivo com guitarra e teclados sob uma cúpula atravessada por feixes de luz azul',
+  'Alex Vinicius performing live with guitar and keyboards beneath a dome crossed by blue light beams': 'Alex Vinicius ao vivo com guitarra e teclados sob uma cúpula atravessada por feixes de luz azul',
   'Alex Vinicius playing guitar and keyboard for a seated audience in an intimate room': 'Alex Vinicius tocando guitarra e teclado para uma plateia sentada em uma sala íntima',
   'Alex Vinicius playing guitar beside dried plants in a warm-lit gallery space': 'Alex Vinicius tocando guitarra ao lado de plantas secas em uma galeria de luz quente',
-  'ALD’S 2022 tour poster listing cities across Brazil and Europe': 'Cartaz da turnê de ALD’S em 2022 com cidades no Brasil e na Europa',
-  'ALD’S 2022 tour announcement with dates and cities': 'Anúncio da turnê de ALD’S em 2022 com datas e cidades',
-  'ALD’S — The Beginning Of All This album artwork': 'Capa do álbum The Beginning Of All This, de ALD’S',
+  '2022 tour poster listing cities across Brazil and Europe': 'Cartaz da turnê de 2022 com cidades no Brasil e na Europa',
+  '2022 tour announcement with dates and cities': 'Anúncio da turnê de 2022 com datas e cidades',
+  'The Beginning Of All This album artwork': 'Capa do álbum The Beginning Of All This',
   'Alex Vinicius at a grand piano in a dim chapel, with LOST SOUL in yellow lettering': 'Alex Vinicius ao piano em uma capela escura, com o título LOST SOUL em amarelo',
   'A dog sleeping on a concrete pier beside blue water in the 3060 [OVER FEAR] video': 'Um cachorro dormindo em um cais de concreto ao lado da água azul no vídeo 3060 [OVER FEAR]',
   'Misty forested mountain with a figure in a hat in the foreground of the NINHO video': 'Montanha coberta por floresta e neblina, com uma figura de chapéu em primeiro plano no vídeo NINHO',
@@ -77,7 +77,7 @@ const jsonLd = {
       name: 'Alex Vinicius',
       url: `${SITE}/`,
       description: 'Artista brasileiro e criador de ALD’S, atuando entre música instrumental, performance ao vivo, experiências de escuta e trabalhos audiovisuais.',
-      knowsAbout: ['Música instrumental', 'Performance ao vivo', 'Experiências de escuta', 'Trabalhos audiovisuais'],
+      knowsAbout: ['Música instrumental', 'Performance ao vivo', 'Experiências de escuta', 'Trabalhos audiovisuais', 'Teatro'],
       sameAs: [
         'https://www.instagram.com/aldsisreal/',
         'https://www.youtube.com/@aldsisreal/'
@@ -152,9 +152,9 @@ for (const [key, value] of Object.entries(pt)) {
 html = html.replace('<html lang="en">', '<html lang="pt-BR">');
 html = html.replace('<a class="skip-link" href="#main">Skip to content</a>', '<a class="skip-link" href="#main">Pular para o conteúdo</a>');
 html = html.replace('aria-label="Main navigation"', 'aria-label="Navegação principal"');
-html = html.replace('aria-label="Artistic practices"', 'aria-label="Práticas artísticas"');
 html = html.replace('aria-label="Play Live fragment I"', 'aria-label="Reproduzir fragmento ao vivo I"');
 html = html.replace('aria-label="Play Live fragment II"', 'aria-label="Reproduzir fragmento ao vivo II"');
+html = html.replace('aria-label="Play Live fragment III"', 'aria-label="Reproduzir fragmento ao vivo III"');
 html = html.replace(/aria-label="Open navigation"[^>]*data-label-open="Open navigation" data-label-close="Close navigation"/, 'aria-label="Abrir navegação" aria-expanded="false" aria-controls="navLinks" data-label-open="Abrir navegação" data-label-close="Fechar navegação"');
 
 // Language switch: PT is current, EN points back to the English document.

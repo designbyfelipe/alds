@@ -50,6 +50,7 @@ IMAGES = {
 POSTERS = {
     "alds-live-fragment-01-poster": ("alds-vid-01-still.jpg", [480], 78),
     "alds-live-fragment-02-poster": ("alds-vid-02-still.jpg", [480, 720], 78),
+    "alds-live-fragment-03-poster": ("alds-vid-03-still.jpg", [480, 720], 78),
 }
 
 SOCIAL_SOURCE = "ALDS LIVE (14).jpeg"

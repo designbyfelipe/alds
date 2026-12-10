@@ -1,8 +1,8 @@
 # ALD’S — Technical Audit
 
-**Scope:** Technical Optimization V1 — SEO, bilingual indexability, performance, accessibility and search visibility.
-**Date:** 22 November 2026
-**Baseline:** V3.1 (visual identity approved; no redesign in this phase)
+**Scope:** Technical Optimization V1 — SEO, bilingual indexability, performance, accessibility and search visibility. Section 13 records the V3.2 editorial refinement.
+**Date:** 22 November 2026 (V1); V3.2 section added 9 December 2026
+**Baseline:** V3 visual identity approved; V3.2 is an editorial refinement, not a redesign.
 
 ---
 
@@ -288,7 +288,60 @@ GitHub Pages serves over HTTPS with HTTP/2 and its own caching behaviour, so pro
 ### 12.8 Remaining items and caveats
 
 - Not deployed and not committed; review before publishing.
-- Pending content confirmations remain: official square album artwork, direct Spotify/Apple Music release URLs, confirmed phone number, tour dates/venues, TUYO relationship, final photo/video credits and permissions, and the 2026 press kit files.
+- Pending content confirmations remain: official square album artwork, direct Spotify/Apple Music/Bandcamp release URLs, featured session URL and poster, verified North American states, tour dates/venues, TUYO relationship, final photo/video credits and permissions, and the 2026 press kit files.
 - Social image crop should receive final approval from Alex before publication.
 - If a custom domain replaces the GitHub Pages project URL, every absolute URL must be updated using the procedure in `README.md`, then the Portuguese page regenerated and Search Console re-verified.
 - Automated scores do not replace a manual keyboard and screen-reader review on real devices.
+
+---
+
+## 13. Editorial refinement V3.2
+
+**Completed:** 9 December 2026
+**Scope:** copy, hierarchy, contact and prepared featured-session component. Palette, typography, photography, navigation and responsive structure preserved.
+
+### 13.1 Content and hierarchy
+
+- Rewrote Intro, Experiences, Archive, Works, About, Contact and Footer copy in English and Brazilian Portuguese. Removed promotional phrasing, repeated ALD’S mentions and unnecessary em dashes.
+- Removed the large redundant “WORKS” heading. “SELECTED WORKS” is now the section `h2`; Portuguese keeps “TRABALHOS SELECIONADOS” and drops “TRABALHOS”. The leftover heading space was removed in CSS.
+- Removed the large “ALEX VINICIUS” heading from About. The name remains in the biography and caption; “The artist” is now the section `h2`.
+- Converted “Selected works” and “The artist” from duplicated labels plus hidden headings into the section `h2`s.
+- Film and live-fragment items use `h4`; “Selected films” and “Live documentation” use `h3`. Each page keeps one `h1` and a valid heading sequence.
+- Archive uses “North American tour” and no “USA”/“United States”. A comment marks where the verified state list will go.
+- Experiences adds theatres and keeps the three categories without extra CTAs.
+- The Jack Daniel’s marketing sentence and all “request videos/archive” phrasing were removed.
+- Contact keeps only `alds.shows@gmail.com`. Phone, WhatsApp, form fields and repeated contact asks were removed.
+- Press kit note reads “Press kit 2026 available upon request.” / “Press kit 2026 disponível mediante solicitação.” The old PDFs remain archived but unlinked.
+
+### 13.2 Prepared featured session
+
+- Placement: directly after the hero, before the intro.
+- Component: `scripts/featured-video.partial.html`; styles: `.featured-session`.
+- Record: `site.config.json → featuredVideo`; translations already present in both languages.
+- Not rendered because the official YouTube URL and 16:9 poster frame are missing. No placeholder and no reuse of the Jack Daniel’s video.
+- No autoplay; the component is a lightweight linked poster image, not an iframe.
+
+### 13.3 Platform configuration
+
+- `site.config.json → platforms` centralises streaming, audiovisual and social destinations.
+- Streaming slots are `null` until official URLs are supplied; no search URLs are published.
+- YouTube remains separately identified as the audiovisual channel. The footer streaming column was removed.
+
+### 13.4 Validation
+
+- Static V3.2 validator: 0 errors. Translation catalogue has 110 keys per language with parity.
+- Both routes: one `h1`, valid heading sequence, no duplicate IDs, no missing assets or `srcset` entries, no broken anchors.
+- Forbidden strings absent: “United States”, “Estados Unidos”, phone placeholder, Spotify/Apple search URLs, archival press-kit links, “IN PREPARATION”.
+- No iframes or autoplay; five YouTube links and three `preload="none"` local videos intact.
+- Layout measured at 360, 390, 430, 768, 1024 and 1440 px on both routes through same-origin iframes: zero horizontal overflow, correct text wrapping, valid Works spacing (44 px desktop, 80 px mobile EN / 107 px mobile PT between the section label and album).
+- All 97 referenced image URLs and poster derivatives decode successfully; no broken image reference.
+- Existing Lighthouse figures are unchanged by this copy pass and were not re-measured after the final rebuild; re-run before deployment.
+
+### 13.5 Still missing
+
+- Featured session YouTube URL and 16:9 poster.
+- Official Spotify, Apple Music, Bandcamp and other platform URLs.
+- Verified North American states visited.
+- Official square album artwork.
+- 2026 press kits and tour/venue details.
+- TUYO relationship, final credits and permissions.

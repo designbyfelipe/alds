@@ -1,6 +1,6 @@
-# ALD’S V3.1 — Asset map
+# ALD’S V3.2 — Asset map
 
-Updated for Technical Optimization V1. Original photographs remain untouched in `assets/images/` with their supplied filenames, including spaces and parentheses. No original photograph was renamed or deleted.
+Updated for Technical Optimization V1 and Editorial Refinement V3.2. Original photographs remain untouched in `assets/images/` with their supplied filenames, including spaces and parentheses. No original photograph was renamed or deleted.
 
 The live pages no longer reference those originals directly. Every content image is served from `assets/images/optimized/` through `<picture>` with AVIF, WebP and JPEG derivatives, responsive `srcset` and fixed intrinsic dimensions. Video posters are served from the same folder as optimized JPEG/WebP. The 1200 × 630 social card lives in `assets/images/social/`. The tables below still describe the originals and their intended roles; the derivative filenames mirror the original basename, for example `ALDS LIVE (14).jpeg` → `alds-live-14-hero-{640,960,1280}.{avif,webp,jpg}`. Regenerate with `python scripts/optimize-images.py`; mappings are defined in that script.
 
@@ -25,6 +25,7 @@ The live pages no longer reference those originals directly. Every content image
 | `jack-session.webp` | Works / Live at Jack Daniel’s Art Sessions | Still used for the full-performance feature | Implemented |
 | `alds-vid-01-still.jpg` | Works / Live archive | Poster frame extracted from `alds-vid-01.mp4` (480×848) | Implemented; new derivative |
 | `alds-vid-02-still.jpg` | Works / Live archive | Poster frame extracted from `alds-vid-02.mp4` (720×1280) | Implemented; new derivative |
+| `alds-vid-03-still.jpg` | Works / Live archive | Poster frame extracted from `alds-vid-03.mp4` (720×1280) | Implemented; new derivative |
 
 ## Live photography inventory
 
@@ -102,13 +103,15 @@ All five public videos on the official ALD’S channel are represented in Works.
 
 | # | Title | URL | Presentation |
 |---|---|---|---|
-| 01 | LOST SOUL | `https://youtu.be/12SLotM4Vyw` | Video card; collaboration with Matt Abeler |
-| 02 | 3060 [OVER FEAR] | `https://youtu.be/Iwpc2Ba0JNc` | Video card |
-| 03 | NINHO | `https://youtu.be/LhNLg85rQE8` | Video card |
-| 04 | SAL | `https://youtu.be/u9Tv40Ne8s4` | Video card |
+| 01 | NINHO | `https://youtu.be/LhNLg85rQE8` | Video card |
+| 02 | LOST SOUL | `https://youtu.be/12SLotM4Vyw` | Video card; collaboration with Matt Abeler |
+| 03 | SAL | `https://youtu.be/u9Tv40Ne8s4` | Video card |
+| 04 | 3060 [OVER FEAR] | `https://youtu.be/Iwpc2Ba0JNc` | Video card |
 | 05 | LIVE AT JACK DANIEL’S ART SESSIONS | `https://youtu.be/3JVsw4ewyYk` | Distinct live documentation feature; full performance, 22:11, 4K |
 
-Channel CTA: `https://www.youtube.com/@aldsisreal/`.
+Channel CTA: “MORE VIDEOS ON YOUTUBE ↗” → `https://www.youtube.com/@aldsisreal/`.
+
+A new featured session belongs directly after the hero. It is not in the rendered pages while the official URL and poster are missing; do not reuse the Jack Daniel’s video.
 
 ## Local archive video
 
@@ -116,34 +119,36 @@ Channel CTA: `https://www.youtube.com/@aldsisreal/`.
 |---|---|---|---|
 | `alds-vid-01.mp4` | Works / Live archive | 480×848 vertical, 18.2 s, 24 fps; live performance with projection in a gallery-like space | Implemented as “Live fragment I” with native controls |
 | `alds-vid-02.mp4` | Works / Live archive | 1080×1920 vertical, 24.1 s, 30 fps; blue-lit live performance with ALD’S title | Implemented as “Live fragment II” with native controls |
+| `alds-vid-03.mp4` | Works / Live archive | 720×1280 vertical, 18.7 s, ~25 fps | Implemented as “Live fragment III” with native controls |
 
-The videos are played on demand only; there is no autoplay. Original poster frames are `alds-vid-01-still.jpg` and `alds-vid-02-still.jpg`; the pages serve optimized poster derivatives (`alds-live-fragment-01-poster-*.webp/.jpg`).
+The videos are played on demand only; there is no autoplay. Original poster frames are `alds-vid-01-still.jpg`, `alds-vid-02-still.jpg` and `alds-vid-03-still.jpg`; the pages serve optimized poster derivatives (`alds-live-fragment-0*-poster-*.webp/.jpg`).
 
 ## Documents
 
 | Actual filename | Section | Recommended usage | Status |
 |---|---|---|---|
-| `PRESSKIT EN.pdf` | Contact / press kit | English presskit, linked only as an archival version | Implemented as archival |
-| `PRESSKIT PT.pdf` | Contact / press kit | Portuguese presskit, linked only as an archival version | Implemented as archival |
+| `PRESSKIT EN.pdf` | Contact / press kit | English presskit, retained as archive material | Archived; not linked |
+| `PRESSKIT PT.pdf` | Contact / press kit | Portuguese presskit, retained as archive material | Archived; not linked |
 | `alds-presskit-en.pdf` | — | Duplicate of `PRESSKIT EN.pdf` | Retained; not referenced |
 | `ALDS-PRESSKIT-2026-EN.pdf` | Contact / press kit | Future complete 2026 English press kit | Missing; not linked yet |
 | `ALDS-PRESSKIT-2026-PT.pdf` | Contact / press kit | Future complete 2026 Portuguese press kit | Missing; not linked yet |
 
-The page shows “PRESS KIT 2026 — IN PREPARATION” until these files are supplied. The old PDFs are explicitly labelled archival and are not presented as current technical documents.
+V3.2 does not link the old PDFs. The page states “Press kit 2026 available upon request.” until the new files are supplied.
 
 ## Missing or awaiting confirmation
 
+- Featured session YouTube URL and a 16:9 poster frame. The prepared component is `scripts/featured-video.partial.html`; configuration is `site.config.json → featuredVideo`.
+- Official Spotify, Apple Music, Bandcamp and other platform URLs. Slots are `null` in `site.config.json → platforms`; no search URLs are published.
+- Verified list of North American states visited, for the Archive.
 - Official square album artwork. `presskit-cover.webp` is used as an elegant temporary artwork; replace it when the official cover is supplied.
-- Direct Apple Music and Spotify release URLs. The site currently opens platform search pages.
-- The complete 2026 English and Portuguese press kits. The existing PDFs are linked as archival documents, not as the latest technical package.
-- A confirmed phone / WhatsApp number. The site displays `+55 (11) 9XXXX-XXXX` as plain text, clearly marked as unconfirmed.
-- Confirmed tour dates, cities and venues for the three European tours and the US tour. The site deliberately publishes only the number of tours and the 2022 archive reference.
+- The complete 2026 English and Portuguese press kits. The old PDFs are archived but unlinked.
+- Confirmed tour dates, cities and venues for the three European tours and the North American tour. The site publishes only the number of tours and the 2022 archive reference.
 - Confirmation of the TUYO materials and their relationship to ALD’S.
-- Final photography credits and permissions.
+- Final photography and video credits and permissions.
 
 ## Filename notes
 
 - The artist-supplied originals use spaces and parentheses. They are kept unchanged as archive masters; the served files are slugged derivatives in `assets/images/optimized/` (for example `alds-live-14-hero-1280.avif`), so public URLs contain no spaces.
 - The V2 normalized filenames (`alds-live-05.jpg`, etc.) are not the source of truth in V3. The originals take priority.
-- `alds-vid-01-still.jpg` and `alds-vid-02-still.jpg` are new derivatives created from the supplied videos for use as poster frames. The videos themselves were not altered.
+- `alds-vid-01-still.jpg`, `alds-vid-02-still.jpg` and `alds-vid-03-still.jpg` are derivatives created from the supplied videos for use as poster frames. The videos themselves were not altered.
 - `assets/images/social/alds-social-1200x630.jpg` and `.webp` are the Open Graph / Twitter card crop, derived from `ALDS LIVE (14).jpeg`.

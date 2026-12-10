@@ -3,7 +3,7 @@
 **Technical Optimization V1**
 **Status date:** 6 December 2026
 **Production URL:** `https://designbyfelipe.github.io/alds/` (GitHub Pages project site, no custom domain)
-**Baseline:** V3.1 visual identity, copy, photography and navigation preserved.
+**Baseline:** V3 visual identity, photography and navigation preserved. V3.2 refined the copy and hierarchy and prepared the featured session slot.
 
 This checklist records what is implemented, what was verified locally, and what must still be done manually after deployment. Scores quoted here are Lighthouse **lab** results from a local server, not field data.
 
@@ -22,7 +22,7 @@ This checklist records what is implemented, what was verified locally, and what 
 | Accessibility | Implemented / verified | Lighthouse accessibility 100 on all four runs |
 | Performance | Measured locally | Mobile 99, desktop 100; field data pending deployment |
 | Search Console | Pending | Manual verification, sitemap submission and indexing requests |
-| Content confirmations | Pending | Album art, streaming URLs, phone, credits, press kit, TUYO |
+| Content confirmations | Pending | Featured session URL/poster, streaming URLs, North American states, album art, credits, press kit, TUYO |
 
 ---
 
@@ -129,7 +129,7 @@ This checklist records what is implemented, what was verified locally, and what 
 
 - [x] All 13 content images use responsive `<picture>` markup.
 - [x] AVIF, WebP and JPEG derivatives for every content image.
-- [x] Two local-video posters have optimized JPEG and WebP derivatives.
+- [x] Three local-video posters have optimized JPEG and WebP derivatives.
 - [x] Responsive `srcset` and meaningful `sizes`.
 - [x] Explicit `width` and `height` on every `<img>`.
 - [x] Hero image is preloaded with AVIF `imagesrcset` and `fetchpriority="high"`.
@@ -160,10 +160,12 @@ This checklist records what is implemented, what was verified locally, and what 
 - [x] No autoplay.
 - [x] No player scripts loaded on page load.
 - [x] Jack Daniel’s full performance remains a distinct feature with an outbound link.
-- [x] Two local MP4 archive fragments keep native `controls` and `playsinline`.
+- [x] Three local MP4 archive fragments keep native `controls` and `playsinline`.
 - [x] Local videos use `preload="none"`.
-- [x] Optimized poster images for both local videos.
+- [x] Optimized poster images for all three local videos.
 - [x] Explicit video dimensions reduce layout shift.
+- [x] Channel CTA reads “MORE VIDEOS ON YOUTUBE ↗” and links to the verified channel.
+- [ ] Featured session: component prepared in `scripts/featured-video.partial.html`, styles in `.featured-session`, record in `site.config.json`. Not rendered because the official URL and 16:9 poster are missing. Do not substitute the Jack Daniel’s session.
 - [ ] Optional: add captions or transcripts when supplied. Do not invent them.
 
 ---
@@ -252,9 +254,11 @@ Validated at 360, 390, 430, 768, 1024 and 1440 px on both `/` and `/pt/`:
 - [x] Three `hreflang` links per route.
 - [x] Correct canonical per route.
 - [x] Valid JSON-LD (`WebSite`, `Person`).
-- [x] Two local videos with `preload="none"` and native controls.
+- [x] Three local videos with `preload="none"` and native controls.
 - [x] Five YouTube links present.
-- [x] No contact form fields.
+- [x] No contact form fields, phone number or WhatsApp link.
+- [x] No featured session placeholder rendered while the URL/poster are missing.
+- [x] No streaming links rendered while the official URLs are missing.
 - [x] No console errors.
 - [x] No failed network requests.
 
@@ -322,7 +326,8 @@ Do these steps only after the optimized build is live.
 - [ ] View source and confirm `lang`, title, description, canonical and `hreflang` on both.
 - [ ] Test the language selector, including from a scrolled section with a hash.
 - [ ] Confirm the five YouTube links and the Jack Daniel’s link open the correct works.
-- [ ] Confirm the two local videos show posters and do not preload media.
+- [ ] After the featured session is inserted, confirm it sits after the hero, uses the real poster and opens YouTube without autoplay.
+- [ ] Confirm the three local videos show posters and do not preload media.
 - [ ] Confirm images serve as AVIF/WebP in Chromium, Firefox and Safari, with JPEG fallback.
 - [ ] Confirm the hero is the LCP element and loads with high priority.
 - [ ] Check the social card with the Facebook Sharing Debugger, LinkedIn Post Inspector and X card tooling; refresh cached previews.
@@ -340,13 +345,14 @@ These are content decisions, not technical failures. Do not invent the missing f
 
 1. Production domain decision: keep the GitHub Pages URL or move to a custom domain.
 2. Official square album artwork to replace the current wide press-kit cover.
-3. Direct Spotify and Apple Music release/artist URLs to replace platform search links.
-4. Confirmed phone/WhatsApp number; keep the placeholder and “to be confirmed” note until verified.
-5. Confirmed tour dates, cities, venues and festival appearances, if any are to be published.
-6. Confirmation of the TUYO relationship and credit.
-7. Final photography and video credits, permissions and captions.
-8. `ALDS-PRESSKIT-2026-EN.pdf` and `ALDS-PRESSKIT-2026-PT.pdf`, if the 2026 press kit is to be published.
-9. Approval of the 1200 × 630 social crop.
+3. Official featured session YouTube URL and a 16:9 poster frame.
+4. Official Spotify, Apple Music, Bandcamp and other platform URLs. No search URLs are published.
+5. Verified list of North American states visited, for the Archive.
+6. Confirmed tour dates, cities, venues and festival appearances, if any are to be published.
+7. Confirmation of the TUYO relationship and credit.
+8. Final photography and video credits, permissions and captions.
+9. `ALDS-PRESSKIT-2026-EN.pdf` and `ALDS-PRESSKIT-2026-PT.pdf`, if the 2026 press kit is to be published.
+10. Approval of the 1200 × 630 social crop.
 
 ---
 

@@ -20,6 +20,27 @@
     }
   },
   "socialImage": "https://designbyfelipe.github.io/alds/assets/images/social/alds-social-1200x630.jpg",
+  "platforms": {
+    "streaming": {
+      "spotify": null,
+      "appleMusic": null,
+      "bandcamp": null
+    },
+    "audiovisual": {
+      "youtube": "https://www.youtube.com/@aldsisreal/"
+    },
+    "social": {
+      "instagram": "https://www.instagram.com/aldsisreal/"
+    },
+    "note": "Only verified profile or release URLs belong here. Do not add platform search URLs. Streaming entries stay null until Alex supplies the official destinations; the page must not display unverified links."
+  },
+  "featuredVideo": {
+    "url": null,
+    "poster": null,
+    "status": "awaiting the official YouTube URL and a 16:9 poster frame",
+    "placement": "directly after the hero section and before the project introduction",
+    "note": "Use scripts/featured-video.partial.html when the material is supplied. Do not publish a placeholder, and do not substitute the Jack Daniel's Art Sessions video."
+  },
   "confirmed": true,
   "confirmation": "The GitHub Pages project URL returned HTTP 200 and matches the repository remote. A custom domain is not configured. If one is added, update productionUrl/basePath here and regenerate absolute URLs.",
   "confirmedAt": "2026-11-22"

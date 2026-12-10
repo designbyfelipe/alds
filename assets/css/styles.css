@@ -127,22 +127,39 @@ a.lang-btn:hover { opacity: 1; }
 .experience-card .status-note:hover { color: #f0c8a6; border-color: #f0c8a6; }
 .experience-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 74px; padding-top: 22px; border-top: 1px solid var(--line-light); color: rgba(233,228,216,.6); font: 400 10px/1.7 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 
-/* Archive / project history */
+/* Archive / past tours */
 .archive { padding-block: clamp(95px,12vw,160px); background: var(--paper-light); }
-.archive-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: center; }
-.archive-copy h2 { margin: 19px 0 28px; font: 400 clamp(48px,6.8vw,88px)/.95 var(--serif); letter-spacing: -.055em; }
-.archive-copy p { max-width: 500px; color: #5f5a50; font-size: 15px; line-height: 1.85; }
-.archive-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 40px; padding-top: 23px; border-top: 1px solid var(--line); }
-.archive-facts strong { display: block; color: var(--clay); font: 400 29px/1 var(--serif); }
-.archive-facts span { display: block; max-width: 190px; margin-top: 7px; color: var(--muted); font: 400 10px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.archive-note { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font: 400 11px/1.7 var(--mono); letter-spacing: .02em; }
-.archive-visual { display: flex; flex-direction: column; }
-.archive-image { aspect-ratio: .83; background: #d4cbbb; }
-.archive-image img { object-fit: contain; padding: 7%; }
-.archive-secondary { aspect-ratio: 1; width: 74%; margin: 28px 0 0 auto; background: #d4cbbb; }
-.archive-secondary img { object-fit: cover; }
-.archive-caption { display: flex; justify-content: space-between; gap: 15px; margin-top: 12px; color: var(--muted); font: 400 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.archive-secondary-caption { width: 74%; margin-left: auto; }
+.archive-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,380px); gap: clamp(30px,5vw,70px); align-items: end; padding-bottom: clamp(44px,5.5vw,72px); }
+.archive-head h2 { margin: 18px 0 0; font: 400 clamp(48px,6.4vw,80px)/.95 var(--serif); letter-spacing: -.055em; }
+.archive-head h2 em { color: var(--clay); font-weight: 400; }
+.archive-intro { max-width: 390px; margin: 0 0 7px; color: #5f5a50; font-size: 15px; line-height: 1.8; }
+.archive-year { border-top: 1px solid var(--line); padding-top: 26px; }
+.archive-year + .archive-year { margin-top: clamp(54px,6vw,82px); }
+.archive-year-head { display: flex; align-items: baseline; gap: 20px; margin-bottom: clamp(26px,3.2vw,40px); }
+.archive-year-head h3 { margin: 0; font: 400 clamp(44px,5.4vw,72px)/.9 var(--serif); letter-spacing: -.05em; }
+.archive-year-meta { margin: 0; color: var(--muted); font: 400 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.archive-legs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(30px,4.5vw,68px); }
+.archive-legs--single { grid-template-columns: minmax(0,1fr); max-width: 760px; }
+.tour-leg-title { margin: 0 0 20px; color: var(--clay); font: 500 10px/1.6 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+.tour-month + .tour-month { margin-top: 28px; }
+.tour-month-name { margin: 0 0 8px; color: var(--muted); font: 500 9px/1.5 var(--mono); letter-spacing: .17em; text-transform: uppercase; }
+.tour-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(41,40,36,.14); }
+.tour-list li { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(41,40,36,.14); }
+.tour-date { color: var(--clay); font: 500 10px/1.5 var(--mono); letter-spacing: .08em; white-space: nowrap; }
+.tour-place { color: #3f3b34; font-size: 14.5px; line-height: 1.55; }
+.route-note { margin: 0 0 22px; color: var(--muted); font: 400 11px/1.7 var(--mono); letter-spacing: .03em; }
+.route-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px 28px; }
+.route-country h5 { margin: 0 0 7px; color: var(--clay); font: 500 9px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.route-country p { margin: 0; color: #3f3b34; font-size: 14.5px; line-height: 1.7; }
+.archive-artwork { margin-top: clamp(64px,8vw,112px); padding-top: 26px; border-top: 1px solid var(--line); }
+.archive-artwork-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 22px; }
+.archive-artwork-note { margin: 0; color: var(--muted); font: 400 10px/1.6 var(--mono); letter-spacing: .04em; }
+.archive-gallery { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(14px,1.8vw,24px); }
+.archive-piece { display: flex; flex-direction: column; }
+.archive-piece a { display: block; background: #ded6c7; }
+.archive-piece img { width: 100%; height: auto; transition: opacity .25s ease; }
+.archive-piece a:hover img { opacity: .86; }
+.archive-piece figcaption { margin-top: 9px; color: var(--muted); font: 500 9px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 
 /* Featured session */
 .featured-session { padding-block: clamp(48px,6.5vw,84px) clamp(56px,7.5vw,104px); background: var(--night); color: var(--paper); }
@@ -287,6 +304,12 @@ a.lang-btn:hover { opacity: 1; }
   .footer-main { flex-direction: column; gap: 34px; }
   .experience-card:first-child .media { min-height: 520px; }
   .local-video-grid { grid-template-columns: repeat(2, minmax(0, 300px)); gap: 28px; }
+  .archive-head { grid-template-columns: 1fr; gap: 22px; }
+  .archive-intro { max-width: 520px; margin: 0; }
+  .archive-legs { grid-template-columns: 1fr; gap: 40px; }
+  .archive-legs--single { max-width: none; }
+  .archive-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  .route-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 
 @media (max-width: 700px) {
@@ -319,7 +342,7 @@ a.lang-btn:hover { opacity: 1; }
   .featured-session-head { display: block; }
   .featured-session-link { margin-top: 8px; }
   .intro { padding-block: 84px; }
-  .intro-grid, .archive-grid, .about-grid, .invite-head { grid-template-columns: 1fr; gap: 34px; }
+  .intro-grid, .about-grid, .invite-head { grid-template-columns: 1fr; gap: 34px; }
   .intro-side p { max-width: 320px; margin-top: 16px; font-size: 11px; }
   .intro-main h2 { font-size: clamp(38px,10.5vw,54px); line-height: 1.02; }
   .intro-main p { margin-left: 0; font-size: 16px; line-height: 1.8; }
@@ -327,7 +350,7 @@ a.lang-btn:hover { opacity: 1; }
   .intro-rule span { font-size: 22px; }
   .intro-rule small { font-size: 10px; line-height: 1.5; }
   .section-head, .works-header { display: block; }
-  .section-head h2, .archive-copy h2 { font-size: clamp(40px,11vw,58px); line-height: .98; }
+  .section-head h2, .archive-head h2 { font-size: clamp(40px,11vw,58px); line-height: .98; }
   .section-head p, .works-header p { margin-top: 20px; font-size: 15px; }
   .experiences { padding-block: 80px; }
   .experience-grid { grid-template-columns: 1fr; gap: 38px; }
@@ -339,15 +362,17 @@ a.lang-btn:hover { opacity: 1; }
   .status-note, .experience-card .status-note { font-size: 10.5px; min-height: 44px; }
   .experience-foot { flex-direction: column; align-items: flex-start; margin-top: 44px; font-size: 10px; }
   .archive { padding-block: 84px; }
-  .archive-copy { order: 1; }
-  .archive-visual { order: 2; }
-  .archive-image { aspect-ratio: .87; }
-  .archive-secondary { width: 100%; margin-left: 0; margin-top: 20px; aspect-ratio: 1.1; }
-  .archive-secondary-caption { width: 100%; margin-left: 0; }
-  .archive-facts { grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 30px; }
-  .archive-facts strong { font-size: 26px; }
-  .archive-facts span { font-size: 10px; }
-  .archive-note { font-size: 11px; line-height: 1.7; }
+  .archive-year { padding-top: 20px; }
+  .archive-year-head { display: block; margin-bottom: 24px; }
+  .archive-year-meta { margin-top: 7px; }
+  .archive-legs { gap: 32px; }
+  .tour-list li { grid-template-columns: 78px minmax(0,1fr); gap: 12px; padding: 10px 0; }
+  .tour-place { font-size: 14px; }
+  .route-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+  .archive-artwork { margin-top: 56px; padding-top: 20px; }
+  .archive-artwork-head { display: block; margin-bottom: 16px; }
+  .archive-artwork-note { margin-top: 7px; }
+  .archive-piece figcaption { font-size: 8.5px; letter-spacing: .08em; }
   .works { padding-block: 84px; }
   .album-feature { grid-template-columns: 1fr; }
   .album-art { min-height: 0; aspect-ratio: 1/1; }
@@ -400,7 +425,11 @@ a.lang-btn:hover { opacity: 1; }
   .hero-title { font-size: 80px; }
   .hero-statement { font-size: 29px; }
   .intro-main h2 { font-size: 38px; }
-  .section-head h2, .archive-copy h2 { font-size: 40px; }
+  .section-head h2, .archive-head h2 { font-size: 40px; }
+  .archive-year-head h3 { font-size: 40px; }
+  .tour-list li { grid-template-columns: 70px minmax(0,1fr); gap: 10px; }
+  .tour-place { font-size: 13.5px; }
+  .archive-gallery { gap: 12px; }
   .invite-head h2 { font-size: 44px; }
   .experience-card h3 { font-size: 30px; }
   .album-info h3 { font-size: 38px; }

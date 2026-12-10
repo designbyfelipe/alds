@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>archive audit</title>
+<style>body{margin:0;background:#222;color:#fff;font:12px monospace}.row{display:flex;gap:12px;padding:12px;flex-wrap:wrap}iframe{border:1px solid #555;background:#fff;display:block;flex:0 0 auto}</style>
+</head><body><div class="row" id="row"></div>
+<script>
+const widths = [360, 390, 430, 768, 1024, 1440];
+for (const lang of ['en','pt']) {
+  for (const w of widths) {
+    const f = document.createElement('iframe');
+    f.id = `f-${lang}-${w}`;
+    f.src = lang === 'en' ? `/?audit=${w}` : `/pt/?audit=${w}`;
+    f.width = w; f.height = 6000;
+    f.setAttribute('allow', "autoplay 'none'");
+    document.getElementById('row').append(f);
+  }
+}
+</script></body></html>

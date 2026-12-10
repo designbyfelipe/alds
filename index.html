@@ -127,13 +127,22 @@
       <div class="hero-scroll" data-i18n="scrollLabel">Scroll to explore</div>
     </section>
 
-    <!-- FEATURED SESSION (V3.2)
-         The new session film belongs here, directly after the hero and before the intro.
-         It is intentionally not rendered until the official YouTube URL and a 16:9 poster
-         frame are supplied. Use scripts/featured-video.partial.html as the component and
-         scripts/optimize-images.py for the poster derivatives. Source record:
-         site.config.json → featuredVideo. Do not publish a placeholder and do not reuse
-         the Jack Daniel's Art Sessions video as a substitute. -->
+    <section class="featured-session" id="session" aria-labelledby="sessionTitle">
+      <div class="wrap">
+        <div class="featured-session-head reveal">
+          <h2 class="section-index" id="sessionTitle" data-i18n="sessionIndex">FEATURED SESSION</h2>
+          <a class="featured-session-link" href="https://www.youtube.com/watch?v=P1fXpMh0E8k" target="_blank" rel="noopener noreferrer" data-i18n-aria="sessionLinkAria" aria-label="Watch the full session on YouTube (opens in a new tab)">
+            <span data-i18n="sessionLink">WATCH THE FULL SESSION</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="featured-session-media reveal">
+          <video class="featured-session-video" controls playsinline loop muted preload="metadata" poster="assets/images/optimized/alds-feature-session-poster-1280.jpg" width="1276" height="720" aria-label="Featured session: Alex Vinicius performing on guitar in warm stage light" data-i18n-aria="sessionVideoAria">
+            <source src="assets/video/alds-feature-session.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+        </div>
+      </div>
+    </section>
 
     <section class="intro" aria-labelledby="introTitle">
       <div class="wrap">

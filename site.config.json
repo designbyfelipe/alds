@@ -35,11 +35,12 @@
     "note": "Only verified profile or release URLs belong here. Do not add platform search URLs. Streaming entries stay null until Alex supplies the official destinations; the page must not display unverified links."
   },
   "featuredVideo": {
-    "url": null,
-    "poster": null,
-    "status": "awaiting the official YouTube URL and a 16:9 poster frame",
+    "url": "https://www.youtube.com/watch?v=P1fXpMh0E8k",
+    "local": "assets/video/alds-feature-session.mp4",
+    "poster": "assets/images/optimized/alds-feature-session-poster-1280.jpg",
+    "status": "implemented in V3.3",
     "placement": "directly after the hero section and before the project introduction",
-    "note": "Use scripts/featured-video.partial.html when the material is supplied. Do not publish a placeholder, and do not substitute the Jack Daniel's Art Sessions video."
+    "note": "The local MP4 plays inline with native controls, muted autoplay (disabled for prefers-reduced-motion) and a 1276:720 poster. The full session link opens YouTube in a new tab; there is no iframe."
   },
   "confirmed": true,
   "confirmation": "The GitHub Pages project URL returned HTTP 200 and matches the repository remote. A custom domain is not configured. If one is added, update productionUrl/basePath here and regenerate absolute URLs.",

@@ -51,6 +51,7 @@ POSTERS = {
     "alds-live-fragment-01-poster": ("alds-vid-01-still.jpg", [480], 78),
     "alds-live-fragment-02-poster": ("alds-vid-02-still.jpg", [480, 720], 78),
     "alds-live-fragment-03-poster": ("alds-vid-03-still.jpg", [480, 720], 78),
+    "alds-feature-session-poster": ("alds-feature-session-still.jpg", [640, 960, 1280], 80),
 }
 
 SOCIAL_SOURCE = "ALDS LIVE (14).jpeg"

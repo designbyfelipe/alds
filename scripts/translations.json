@@ -105,11 +105,10 @@
     "backToTop": "Back to top ↑",
     "instagramAria": "ALD’S on Instagram",
     "youtubeAria": "ALD’S on YouTube",
-    "sessionIndex": "Featured session",
-    "sessionTitle": "A new session film.",
-    "sessionIntro": "A recent performance film, presented here as the opening image of the project.",
-    "sessionAria": "Watch the session film on YouTube",
-    "sessionMeta": "Session film / YouTube"
+    "sessionIndex": "FEATURED SESSION",
+    "sessionLink": "WATCH THE FULL SESSION",
+    "sessionLinkAria": "Watch the full session on YouTube (opens in a new tab)",
+    "sessionVideoAria": "Featured session: Alex Vinicius performing on guitar in warm stage light"
   },
   "pt": {
     "navHome": "Início",
@@ -217,10 +216,9 @@
     "backToTop": "Voltar ao topo ↑",
     "instagramAria": "ALD’S no Instagram",
     "youtubeAria": "ALD’S no YouTube",
-    "sessionIndex": "Sessão em destaque",
-    "sessionTitle": "Um novo filme de sessão.",
-    "sessionIntro": "Um filme recente de performance, apresentado aqui como a imagem de abertura do projeto.",
-    "sessionAria": "Assistir ao filme da sessão no YouTube",
-    "sessionMeta": "Filme de sessão / YouTube"
+    "sessionIndex": "SESSION EM DESTAQUE",
+    "sessionLink": "ASSISTIR À SESSION COMPLETA",
+    "sessionLinkAria": "Assistir à session completa no YouTube (abre em uma nova aba)",
+    "sessionVideoAria": "Session em destaque: Alex Vinicius tocando guitarra sob luz quente de palco"
   }
 }

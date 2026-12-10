@@ -82,6 +82,30 @@
     albumArtwork.addEventListener('load', clearAlbumFallback);
   }
 
+  // Featured session: muted autoplay, unless the visitor prefers reduced motion.
+  var featuredVideo = document.querySelector('.featured-session-video');
+  if (featuredVideo) {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var playFeatured = function () {
+      if (reduceMotion.matches) return;
+      featuredVideo.muted = true;
+      var attempt = featuredVideo.play();
+      if (attempt && typeof attempt.catch === 'function') {
+        attempt.catch(function () {
+          // Autoplay may be blocked; the native controls remain available.
+        });
+      }
+    };
+    if (document.readyState === 'complete') playFeatured();
+    else window.addEventListener('load', playFeatured, { once: true });
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener('change', function (event) {
+        if (event.matches) featuredVideo.pause();
+        else playFeatured();
+      });
+    }
+  }
+
   var revealAll = function () {
     document.querySelectorAll('.reveal:not(.visible)').forEach(function (el) {
       el.classList.add('visible');

@@ -1,6 +1,6 @@
-# ALD’S V3.3 — Asset map
+# ALD’S V3.4 — Asset map
 
-Updated for Technical Optimization V1, Editorial Refinement V3.2 and Featured Session V3.3. Original photographs remain untouched in `assets/images/` with their supplied filenames, including spaces and parentheses. No original photograph was renamed or deleted.
+Updated for Technical Optimization V1, Editorial Refinement V3.2, Featured Session V3.3 and the V3.4 Archive rebuild. Original photographs remain untouched in `assets/images/` with their supplied filenames, including spaces and parentheses. No original photograph was renamed or deleted.
 
 The live pages no longer reference those originals directly. Every content image is served from `assets/images/optimized/` through `<picture>` with AVIF, WebP and JPEG derivatives, responsive `srcset` and fixed intrinsic dimensions. Video posters are served from the same folder as optimized JPEG/WebP. The 1200 × 630 social card lives in `assets/images/social/`. The tables below still describe the originals and their intended roles; the derivative filenames mirror the original basename, for example `ALDS LIVE (14).jpeg` → `alds-live-14-hero-{640,960,1280}.{avif,webp,jpg}`. Regenerate with `python scripts/optimize-images.py`; mappings are defined in that script.
 
@@ -16,7 +16,9 @@ The live pages no longer reference those originals directly. Every content image
 | `ALDS LIVE (16).jpeg` | Experiences / Art & cultural contexts | Gallery-like space with plants, screen and warm light, portrait 853×1280 | Implemented |
 | `ALDS PROMO.jpeg` | About | Alex Vinicius portrait with hat and patterned jacket, 1600×1066; displayed at natural 3:2 proportion | Implemented |
 | `tour-map-2022.webp` | Archive | 2022 tour poster with map and city list, 1440×1654 | Implemented |
-| `tour-editorial.webp` | Archive | 2022 tour announcement with dates and cities, 2048×2048 | Implemented |
+| `tour-2026-north-america.png` | Archive | North American Tour 2026 poster, 1080×1350 | Implemented |
+| `tour-2026-europe.png` | Archive | European Tour 2026 poster, 1080×1350 | Implemented |
+| `tour-2025.png` | Archive | Brazil 2025 selected-dates poster, 1080×1350 | Implemented |
 | `presskit-cover.webp` | Works / album | Warm paper artwork with “The Beginning Of All This / ALD’S”, 2048×1134 | Implemented as temporary album artwork; official cover pending |
 | `lost-soul-thumbnail.jpg` | Works / LOST SOUL | Official YouTube thumbnail, 1280×720 | Implemented |
 | `3060-thumbnail.jpg` | Works / 3060 [OVER FEAR] | Official YouTube thumbnail, 1280×720 | Implemented |
@@ -77,8 +79,11 @@ Do not publish the TUYO materials until Alex confirms whether they belong to ALD
 
 | Actual filename | Intended section | Recommended usage | Status |
 |---|---|---|---|
-| `tour-map-2022.webp` | Archive | Primary 2022 tour artwork | Implemented |
-| `tour-editorial.webp` | Archive | Secondary 2022 tour announcement | Implemented |
+| `tour-map-2022.webp` | Archive | Primary 2022 tour artwork (Europe & Brazil route) | Implemented |
+| `tour-2026-north-america.png` | Archive | 2026 North American Tour artwork | Implemented |
+| `tour-2026-europe.png` | Archive | 2026 European Tour artwork | Implemented |
+| `tour-2025.png` | Archive | 2025 selected-dates Brazil artwork | Implemented |
+| `tour-editorial.webp` | Not currently used | Previous 2022 tour announcement; superseded in V3.4 | Available; not referenced |
 | `presskit-cover.webp` | Works / album | Current album artwork placeholder | Implemented |
 | `stage-plot-page.webp` | Not currently used | Stage plot scan; historical, not a current 2026 technical document | Hold |
 | `technical-rider-page.webp` | Not currently used | Technical rider scan; historical, not a current 2026 technical document | Hold |
@@ -147,12 +152,12 @@ V3.3 does not link the old PDFs. The page states “Press kit 2026 available upo
 ## Missing or awaiting confirmation
 
 - Verified artist profiles for Spotify, Apple Music, YouTube Music, Amazon Music, Deezer and Tidal are recorded in `site.config.json → platforms.streaming` and linked beside the album and in the footer. Bandcamp does not exist for the project and is not linked.
-- Verified list of North American states visited, for the Archive.
 - Official square album artwork. `presskit-cover.webp` is used as an elegant temporary artwork; replace it when the official cover is supplied.
 - The complete 2026 English and Portuguese press kits. The old PDFs are archived but unlinked.
-- Confirmed tour dates, cities and venues for the three European tours and the North American tour. The site publishes only the number of tours and the 2022 archive reference.
+- 2025 Brazilian venue names for the dates the supplied list leaves city-only (the poster shows some venues that are not published).
 - Confirmation of the TUYO materials and their relationship to ALD’S.
 - Final photography and video credits and permissions.
+- The Archive now publishes the supplied 2026 North American and European dates, the 2025 selected dates and the 2022 route (see `TECHNICAL-AUDIT.md` section 15).
 
 ## Filename notes
 

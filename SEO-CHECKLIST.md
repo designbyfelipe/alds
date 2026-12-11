@@ -3,7 +3,7 @@
 **Technical Optimization V1**
 **Status date:** 6 December 2026
 **Production URL:** `https://designbyfelipe.github.io/alds/` (GitHub Pages project site, no custom domain)
-**Baseline:** V3 visual identity, photography and navigation preserved. V3.3 adds the supplied featured session film after the hero with native controls and a reduced-motion-aware muted autoplay.
+**Baseline:** V3 visual identity, photography and navigation preserved. V3.3 adds the supplied featured session film after the hero with native controls and a reduced-motion-aware muted autoplay. V3.4 rebuilds Archive as a text-based PAST TOURS timeline (2026, 2025, 2022) with four archival artworks; no other section changed.
 
 This checklist records what is implemented, what was verified locally, and what must still be done manually after deployment. Scores quoted here are Lighthouse **lab** results from a local server, not field data.
 
@@ -22,7 +22,7 @@ This checklist records what is implemented, what was verified locally, and what 
 | Accessibility | Implemented / verified | Lighthouse accessibility 100 on all four runs |
 | Performance | Measured locally | Mobile 99, desktop 100; field data pending deployment |
 | Search Console | Pending | Manual verification, sitemap submission and indexing requests |
-| Content confirmations | Pending | North American states, album art, credits, press kit, TUYO |
+| Content confirmations | Pending | 2025 Brazilian venue names, album art, credits, press kit, TUYO |
 
 ---
 
@@ -127,7 +127,7 @@ This checklist records what is implemented, what was verified locally, and what 
 
 ## 5. Images
 
-- [x] All 13 content images use responsive `<picture>` markup.
+- [x] All 15 content images use responsive `<picture>` markup.
 - [x] AVIF, WebP and JPEG derivatives for every content image.
 - [x] Three archive-video posters have optimized JPEG and WebP derivatives.
 - [x] The featured session poster has optimized 640/960/1280 JPEG and WebP derivatives.
@@ -249,7 +249,7 @@ Validated at 360, 390, 430, 768, 1024 and 1440 px on both `/` and `/pt/`:
 
 - [x] `scrollWidth` equals viewport width at every width.
 - [x] Zero horizontal overflow.
-- [x] All 13 images load successfully.
+- [x] All 15 images load successfully.
 - [x] No bad in-page anchors.
 - [x] One `h1` per route.
 - [x] Three `hreflang` links per route.
@@ -346,8 +346,8 @@ These are content decisions, not technical failures. Do not invent the missing f
 
 1. Production domain decision: keep the GitHub Pages URL or move to a custom domain.
 2. Official square album artwork to replace the current wide press-kit cover.
-3. Verified list of North American states visited, for the Archive.
-4. Confirmed tour dates, cities, venues and festival appearances, if any are to be published.
+3. Confirm the 2025 Brazilian venue names for the dates the supplied list leaves city-only, if they should be published.
+4. Confirm the final biography and any further touring details; the 2026/2025 dates and 2022 route are now published.
 5. Confirmation of the TUYO relationship and credit.
 6. Final photography and video credits, permissions and captions.
 7. `ALDS-PRESSKIT-2026-EN.pdf` and `ALDS-PRESSKIT-2026-PT.pdf`, if the 2026 press kit is to be published.

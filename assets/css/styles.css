@@ -139,7 +139,8 @@ a.lang-btn:hover { opacity: 1; }
 .archive-year-head h3 { margin: 0; font: 400 clamp(44px,5.4vw,72px)/.9 var(--serif); letter-spacing: -.05em; }
 .archive-year-meta { margin: 0; color: var(--muted); font: 400 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .archive-legs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(30px,4.5vw,68px); }
-.archive-legs--single { grid-template-columns: minmax(0,1fr); max-width: 760px; }
+.archive-legs--single { grid-template-columns: minmax(0,1fr); max-width: none; }
+.archive-legs--route { grid-template-columns: minmax(0,1fr); max-width: none; }
 .tour-leg-title { margin: 0 0 20px; color: var(--clay); font: 500 10px/1.6 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
 .tour-month + .tour-month { margin-top: 28px; }
 .tour-month-name { margin: 0 0 8px; color: var(--muted); font: 500 9px/1.5 var(--mono); letter-spacing: .17em; text-transform: uppercase; }
@@ -308,6 +309,7 @@ a.lang-btn:hover { opacity: 1; }
   .archive-intro { max-width: 520px; margin: 0; }
   .archive-legs { grid-template-columns: 1fr; gap: 40px; }
   .archive-legs--single { max-width: none; }
+  .archive-legs--route { max-width: none; }
   .archive-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
   .route-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
@@ -372,7 +374,7 @@ a.lang-btn:hover { opacity: 1; }
   .archive-artwork { margin-top: 56px; padding-top: 20px; }
   .archive-artwork-head { display: block; margin-bottom: 16px; }
   .archive-artwork-note { margin-top: 7px; }
-  .archive-piece figcaption { font-size: 8.5px; letter-spacing: .08em; }
+  .archive-piece figcaption { font-size: 9px; letter-spacing: .07em; }
   .works { padding-block: 84px; }
   .album-feature { grid-template-columns: 1fr; }
   .album-art { min-height: 0; aspect-ratio: 1/1; }

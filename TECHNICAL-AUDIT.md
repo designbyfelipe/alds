@@ -1,6 +1,6 @@
 # ALD’S — Technical Audit
 
-**Scope:** Technical Optimization V1 — SEO, bilingual indexability, performance, accessibility and search visibility. Section 13 records the V3.2 editorial refinement; section 14 records V3.3.
+**Scope:** Technical Optimization V1 - SEO, bilingual indexability, performance, accessibility and search visibility. Section 13 records the V3.2 editorial refinement; section 14 records V3.3; section 15 records the V3.4 archive rebuild.
 **Date:** 22 November 2026 (V1); V3.2 section added 9 December 2026; V3.3 added 10 December 2026
 **Baseline:** V3 visual identity approved; V3.2 and V3.3 are additive refinements, not redesigns.
 
@@ -93,7 +93,9 @@ Used assets and intrinsic dimensions at audit:
 | Experience 02 | `ALDS LIVE (5).jpeg` | 1280 × 720 | JPEG, 89 KB |
 | Experience 03 | `ALDS LIVE (16).jpeg` | 853 × 1280 | JPEG, 157 KB |
 | Archive poster | `tour-map-2022.webp` | 1440 × 1654 | WebP, 91 KB |
-| Archive announcement | `tour-editorial.webp` | 2048 × 2048 | WebP, 69 KB |
+| Archive poster | `tour-2026-north-america.png` | 1080 × 1350 | PNG |
+| Archive poster | `tour-2026-europe.png` | 1080 × 1350 | PNG |
+| Archive poster | `tour-2025.png` | 1080 × 1350 | PNG |
 | Album artwork | `presskit-cover.webp` | 2048 × 1134 | WebP, 102 KB |
 | Video stills (×4) | `*-thumbnail.jpg` | 1280 × 720 | JPEG, 61–198 KB |
 | Jack Daniel’s still | `jack-session.webp` | 1280 × 720 | WebP, 48 KB |
@@ -234,7 +236,7 @@ Gaps:
 
 ### 12.4 Images and video
 
-- All 13 content images and 2 local-video posters now use `<picture>` with AVIF → WebP → JPEG fallbacks, responsive `srcset`, `sizes`, explicit `width`/`height` and descriptive alt text.
+- All 15 content images and 2 local-video posters now use `<picture>` with AVIF → WebP → JPEG fallbacks, responsive `srcset`, `sizes`, explicit `width`/`height` and descriptive alt text.
 - Hero: 640/960/1280 derivatives, `<link rel="preload" as="image" type="image/avif" imagesrcset …>`, `fetchpriority="high"`, not lazy-loaded.
 - Below-the-fold photography uses `loading="lazy" decoding="async"`; the hero remains the only high-priority image.
 - Original photographic crops and aspect ratios are preserved through existing `object-fit` and ratio rules. No source original was overwritten.
@@ -277,7 +279,7 @@ GitHub Pages serves over HTTPS with HTTP/2 and its own caching behaviour, so pro
 
 ### 12.7 Validation performed
 
-- Both routes at 360, 390, 430, 768, 1024 and 1440 px: `scrollWidth` equals viewport width, zero horizontal overflow, 13 images loaded, no broken image or bad anchor, no form fields.
+- Both routes at 360, 390, 430, 768, 1024 and 1440 px: `scrollWidth` equals viewport width, zero horizontal overflow, 15 images loaded, no broken image or bad anchor, no form fields.
 - Both routes: one `h1`, three `hreflang` links, correct canonical, valid JSON-LD (`WebSite`, `Person`), two local videos with `preload="none"` and controls, five YouTube links intact.
 - Language switch EN → PT → EN tested at 360 px with `#works`: URL, `lang`, title and canonical update correctly; hash is preserved.
 - No console errors and no network failures across the width/route matrix.
@@ -288,7 +290,7 @@ GitHub Pages serves over HTTPS with HTTP/2 and its own caching behaviour, so pro
 ### 12.8 Remaining items and caveats
 
 - Not deployed and not committed; review before publishing.
-- Pending content confirmations remain: official square album artwork, verified North American states, tour dates/venues, TUYO relationship, final photo/video credits and permissions, and the 2026 press kit files. The featured session and all six streaming profiles are implemented.
+- Pending content confirmations remain: official square album artwork, 2025 Brazilian venue names for the dates the supplied list leaves city-only, TUYO relationship, final photo/video credits and permissions, and the 2026 press kit files. The featured session, all six streaming profiles and the V3.4 PAST TOURS archive are implemented.
 - Social image crop should receive final approval from Alex before publication.
 - If a custom domain replaces the GitHub Pages project URL, every absolute URL must be updated using the procedure in `README.md`, then the Portuguese page regenerated and Search Console re-verified.
 - Automated scores do not replace a manual keyboard and screen-reader review on real devices.
@@ -339,10 +341,10 @@ GitHub Pages serves over HTTPS with HTTP/2 and its own caching behaviour, so pro
 
 ### 13.5 Still missing after V3.2
 
-- Verified North American states visited.
 - Official square album artwork.
-- 2026 press kits and tour/venue details.
+- 2026 press kits.
 - TUYO relationship, final credits and permissions.
+- Tour/venue detail was supplied later and resolved in V3.4 (see section 15).
 
 ---
 
@@ -388,6 +390,60 @@ GitHub Pages serves over HTTPS with HTTP/2 and its own caching behaviour, so pro
 ### 14.5 Still missing
 
 - Official square album artwork.
-- Verified North American states.
-- 2026 press kits, tour/venue details.
+- 2026 press kits.
 - TUYO relationship, final credits and permissions.
+- 2025 Brazilian venue names that the supplied list omits (poster shows some; not published).
+- Resolved in V3.4 (section 15): the Archive now publishes the supplied 2026/2025 dates and the 2022 route.
+
+---
+
+## 15. Archive rebuild V3.4
+
+**Completed:** 10 December 2026
+**Scope:** Archive only. Palette, typography, spacing, navigation, photography and all other sections preserved.
+
+### 15.1 Concept and structure
+
+- Archive is now a quiet, text-based **PAST TOURS** documentary timeline instead of a flyer grid. It reads as a historical record, not an events calendar.
+- Hierarchy: year → tour leg → month → date and location. Each year is a subsection with an `h3`; each leg is an `h4`; months are labels; each dated row is a `<time datetime>` plus a place `<span>`.
+- A narrow date column holds uppercase month abbreviations, so no ambiguous numeric dates appear. Month groups are separated by fine dividers and whitespace; there are no event cards.
+- Mobile stacks naturally with clear date/location separation and no horizontal scroll.
+
+### 15.2 Entries per year
+
+- **2026 — North American Tour:** 17 dated entries (APR, MAY, SEP), from Chanhassen, Minnesota to Richmond, Virginia. “Sacramento / San Francisco, California, USA” preserved exactly.
+- **2026 — European Tour:** 14 dated entries (JUL, AUG) across Germany, Norway, Sweden, Poland and Romania, including “Homeward Festival” shown alone with no invented city/country.
+- **2025 — Selected dates / Brazil:** 5 dated entries (NOV, DEC). Named events and city-only entries kept distinct; no venues invented for 13/14 December.
+- **2022 — European and Brazilian Tour:** compact geographic route grouped by country (Brazil, Norway, Germany, Poland, Ukraine, Switzerland, France, Netherlands; 18 cities). No dates or performance order implied.
+- Total: 36 dated entries plus the 2022 country route.
+
+### 15.3 Artwork
+
+- Exactly four archival images in a small grid: 4 columns desktop, 2 tablet, 2 mobile; each keeps its original aspect ratio and links to the original file.
+- `tour-2026-north-america.png` (1080×1350), `tour-2026-europe.png` (1080×1350), `tour-2025.png` (1080×1350), `tour-map-2022.webp` (1440×1654).
+- Captions: `NORTH AMERICA / 2026`, `EUROPE / 2026`, `BRAZIL / 2025`, `EUROPE & BRAZIL / 2022`; Portuguese uses localised captions while city and venue names stay untranslated.
+- The three posters were copied into `assets/images/` under stable names; `scripts/optimize-images.py` gained `tour-2026-north-america`, `tour-2026-europe`, `tour-2025` and `tour-2022-map` at 320/480/768. The obsolete announcement mapping was removed. Originals and the existing 2022 map were not renamed or overwritten.
+
+### 15.4 Validation
+
+- Static validator: 0 errors, 0 warnings; 15 `<img>` tags; heading hierarchy valid on both routes.
+- Archive data verifier: EN/PT years, legs, all 36 dated entries, 8 country groups, 18 cities, 4 artworks, captions, dimensions, hrefs and removal of old flyer references all pass.
+- Responsive measurement at 360, 390, 430, 768, 1024 and 1440 px, both routes: zero horizontal overflow, correct 2/4-column gallery, no clipped date/place text, 36 rows, original image ratios preserved.
+- Full-page headless screenshots at 1440 and 390 confirm the timeline, mobile readability and all four artworks.
+- All four archive images load; AVIF/WebP/JPEG derivatives exist.
+
+### 15.5 Factual inconsistencies (reported, not published)
+
+- The 2025 poster visibly names venues for some dates (e.g. “Casa Rockambole” for 13/14 December, “La Casa” for 19 December, “Private Show” for 11 December) that the supplied text list omits. The site follows the supplied list and adds nothing.
+- The 2026 Europe poster still reads “more dates to be announced soon!”, which conflicts with a completed historical archive. It is shown only as archival artwork, not as a live schedule.
+
+### 15.6 Still missing after V3.4
+
+- Official square album artwork.
+- 2026 press kits.
+- 2025 Brazilian venue names for the city-only dates, if they should be published.
+- TUYO relationship, final credits and permissions.
+
+### 15.7 Working state
+
+- No commit and no deployment. Working tree contains uncommitted changes.
